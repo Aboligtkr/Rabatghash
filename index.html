@@ -898,6 +898,22 @@ body{background-image:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--
 .theme-picker-card{cursor:default}.theme-choice-list{display:grid;gap:8px}.theme-choice{width:100%;display:flex;align-items:center;gap:11px;text-align:start;padding:11px 12px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-main);color:var(--text-main);cursor:pointer;font:inherit;transition:border-color .18s,background .18s,transform .18s}.theme-choice:active{transform:scale(.99)}.theme-choice>span:nth-child(2){display:grid;gap:3px;flex:1}.theme-choice b{font-size:13px}.theme-choice small{font-size:10px;color:var(--text-muted);line-height:1.5}.theme-choice-check{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border-color);color:transparent;font-style:normal;font-size:12px}.theme-choice.selected{border-color:var(--primary);background:var(--primary-light)}.theme-choice.selected .theme-choice-check{background:var(--primary);border-color:var(--primary);color:#fff}.theme-swatch{width:34px;height:34px;flex:0 0 34px;border-radius:11px;border:1px solid #ffffff24;box-shadow:inset 0 0 0 1px #0000000c}.theme-swatch-oled{background:linear-gradient(135deg,#000 0 50%,#151515 50%)}.theme-swatch-navy{background:linear-gradient(135deg,#0b1424 0 50%,#229ed9 50%)}.theme-swatch-auto{background:linear-gradient(90deg,#fff 0 50%,#000 50%);border-color:var(--border-color)}.theme-swatch-auto i{display:block;width:9px;height:9px;margin:11px auto;background:#229ed9;border-radius:50%;box-shadow:0 0 0 2px #fff}
 html.theme-oled .bottom-nav{background:#090909e8;border-color:#ffffff20}html.theme-navy .bottom-nav{background:#111f33df;border-color:#ffffff20}
 
+
+/* Softer neutral-blue accents, compact theme selector, and translucent OLED navigation */
+:root{--primary:#668ba5;--primary-hover:#789bb3;--primary-light:#eaf0f4;--primary-border:#c8d6df}
+html.light-mode{--primary:#668ba5;--primary-hover:#789bb3;--primary-light:#edf2f5;--primary-border:#ccd9e1;--bg-main:#fff;--card-bg:#fff;--text-main:#17212b;--text-muted:#697783;--border-color:#e4e9ed}
+html.theme-oled{color-scheme:dark;--primary:#789bb3;--primary-hover:#8eabc0;--primary-light:#18242d;--primary-border:#344956;--bg-main:#000;--card-bg:#090a0c;--text-main:#f1f3f5;--text-muted:#9ba5ad;--border-color:#252a2e}
+html.theme-navy{color-scheme:dark;--primary:#789bb3;--primary-hover:#91aec2;--primary-light:#1a2938;--primary-border:#354b5d;--bg-main:#101a2b;--card-bg:#172438;--text-main:#edf2f6;--text-muted:#a2afbd;--border-color:#2b3a4d}
+.btn{background:linear-gradient(135deg,#668ba5,#587b94)}.btn:hover{background:linear-gradient(135deg,#789bb3,#668ba5)}
+.profile-card{background:linear-gradient(120deg,#405c70,#526f83 65%,#66859a)!important}
+.adhkar-hero{background:linear-gradient(125deg,#405c70,#58778d)!important}
+.adhkar-progress-fill{background:linear-gradient(90deg,#668ba5,#9bb2c2)}
+.bottom-nav{background:rgba(255,255,255,.55);backdrop-filter:blur(34px) saturate(145%);-webkit-backdrop-filter:blur(34px) saturate(145%)}
+html.light-mode .bottom-nav{background:rgba(255,255,255,.54);border-color:rgba(120,135,148,.18);box-shadow:0 12px 38px rgba(20,35,48,.12),inset 0 1px 0 rgba(255,255,255,.7)}
+html.theme-oled .bottom-nav{background:rgba(8,10,13,.34)!important;border-color:rgba(255,255,255,.13)!important;backdrop-filter:blur(38px) saturate(135%)!important;-webkit-backdrop-filter:blur(38px) saturate(135%)!important;box-shadow:0 12px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.10)!important}
+html.theme-navy .bottom-nav{background:rgba(18,30,47,.42)!important;border-color:rgba(190,210,230,.14)!important;backdrop-filter:blur(36px) saturate(140%)!important;-webkit-backdrop-filter:blur(36px) saturate(140%)!important}
+html.theme-oled .header{background:rgba(0,0,0,.28);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)}
+
 </style>
 </head>
 <body>
@@ -1098,15 +1114,16 @@ html.theme-oled .bottom-nav{background:#090909e8;border-color:#ffffff20}html.the
               <div><h4 id="language-setting-title">لغة التطبيق: العربية</h4><p id="language-setting-desc">التبديل بين العربية والإنجليزية</p></div>
             </div>
           </div>
-          <div class="service-card theme-picker-card">
-            <div class="service-header" style="margin-bottom:14px">
-              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
-              <div><h4 id="theme-setting-title">مظهر التطبيق</h4><p id="theme-setting-desc">اختر السمة المناسبة لعينيك وجهازك</p></div>
+          <div class="service-card" id="system-theme-card" role="button" tabindex="0" onclick="useSystemTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useSystemTheme();}">
+            <div class="service-header">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></div>
+              <div><h4 id="system-theme-title">تلقائي حسب الجهاز</h4><p id="system-theme-desc">اتباع الوضع الفاتح أو الداكن في إعدادات جهازك</p></div>
             </div>
-            <div class="theme-choice-list" role="group" aria-label="خيارات المظهر">
-              <button type="button" class="theme-choice" data-theme-choice="oled" onclick="chooseAppTheme('oled')"><span class="theme-swatch theme-swatch-oled"></span><span><b>أسود OLED</b><small>أسود حقيقي وموفّر لشاشات OLED</small></span><i class="theme-choice-check">✓</i></button>
-              <button type="button" class="theme-choice" data-theme-choice="navy" onclick="chooseAppTheme('navy')"><span class="theme-swatch theme-swatch-navy"></span><span><b>كحلي</b><small>كحلي هادئ بلمسات زرقاء</small></span><i class="theme-choice-check">✓</i></button>
-              <button type="button" class="theme-choice" data-theme-choice="auto" onclick="chooseAppTheme('auto')"><span class="theme-swatch theme-swatch-auto"><i></i></span><span><b>حسب الجهاز</b><small>أبيض أو أسود تلقائياً حسب إعدادات الجهاز</small></span><i class="theme-choice-check">✓</i></button>
+          </div>
+          <div class="service-card" id="cycle-theme-card" role="button" tabindex="0" onclick="toggleDarkMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDarkMode();}">
+            <div class="service-header">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/></svg></div>
+              <div><h4 id="cycle-theme-title">تغيير المظهر</h4><p id="cycle-theme-desc">المظهر الحالي: تلقائي حسب الجهاز — اضغط للتغيير</p></div>
             </div>
           </div>
 
@@ -1327,39 +1344,51 @@ html.theme-oled .bottom-nav{background:#090909e8;border-color:#ffffff20}html.the
     function resolveThemeMode(mode) {
       if (mode === 'navy') return 'navy';
       if (mode === 'oled') return 'oled';
+      if (mode === 'light') return 'light';
       const systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       return systemDark ? 'oled' : 'light';
     }
     function updateThemeChoiceUI(mode) {
-      document.querySelectorAll('[data-theme-choice]').forEach(button => {
-        const selected = button.dataset.themeChoice === mode;
-        button.classList.toggle('selected', selected);
-        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
-      });
-      const title = document.getElementById('theme-setting-title');
-      const desc = document.getElementById('theme-setting-desc');
-      const en = localStorage.getItem('app_language') === 'en';
-      const labels = { oled: en ? 'OLED black selected' : 'تم اختيار الأسود OLED', navy: en ? 'Navy selected' : 'تم اختيار الكحلي', auto: en ? 'Following device appearance' : 'يتبع مظهر الجهاز' };
-      if (title) title.textContent = en ? 'App appearance' : 'مظهر التطبيق';
-      if (desc) desc.textContent = labels[mode] || labels.auto;
+      const title = document.getElementById('cycle-theme-title');
+      const desc = document.getElementById('cycle-theme-desc');
+      const autoTitle = document.getElementById('system-theme-title');
+      const autoDesc = document.getElementById('system-theme-desc');
+      const en = (localStorage.getItem('app_language') || 'ar') === 'en';
+      const current = {
+        auto: en ? 'Automatic (device)' : 'تلقائي حسب الجهاز',
+        light: en ? 'White' : 'أبيض',
+        oled: en ? 'OLED black' : 'أسود OLED',
+        navy: en ? 'Navy' : 'كحلي'
+      }[mode] || (en ? 'Automatic (device)' : 'تلقائي حسب الجهاز');
+      if (title) title.textContent = en ? 'Change appearance' : 'تغيير المظهر';
+      if (desc) desc.textContent = en ? `Current appearance: ${current} — tap to cycle` : `المظهر الحالي: ${current} — اضغط للتغيير`;
+      if (autoTitle) autoTitle.textContent = en ? 'Automatic (device)' : 'تلقائي حسب الجهاز';
+      if (autoDesc) autoDesc.textContent = en ? 'Follow your device light or dark setting' : 'اتباع الوضع الفاتح أو الداكن في إعدادات جهازك';
+      const autoCard = document.getElementById('system-theme-card');
+      if (autoCard) {
+        autoCard.setAttribute('aria-label', en ? 'Use device appearance automatically' : 'اتباع مظهر الجهاز تلقائياً');
+        autoCard.setAttribute('aria-pressed', String(mode === 'auto'));
+      }
+      const cycleCard = document.getElementById('cycle-theme-card');
+      if (cycleCard) cycleCard.setAttribute('aria-label', en ? `Current appearance ${current}. Tap to change` : `المظهر الحالي ${current}. اضغط لتغييره`);
     }
     function applyThemeMode(mode) {
-      const safeMode = ['oled','navy','auto'].includes(mode) ? mode : (mode === 'dark' ? 'oled' : 'auto');
+      const safeMode = ['oled','navy','light','auto'].includes(mode) ? mode : (mode === 'dark' ? 'oled' : 'auto');
       const resolved = resolveThemeMode(safeMode), root = document.documentElement;
       root.classList.toggle('light-mode', resolved === 'light');
       root.classList.toggle('theme-oled', resolved === 'oled');
       root.classList.toggle('theme-navy', resolved === 'navy');
       root.dataset.themePreference = safeMode;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = resolved === 'oled' ? '#000000' : resolved === 'navy' ? '#0b1424' : '#ffffff';
+      if (meta) meta.content = resolved === 'oled' ? '#000000' : resolved === 'navy' ? '#101a2b' : '#ffffff';
       updateThemeChoiceUI(safeMode);
     }
     function chooseAppTheme(mode) {
-      const safeMode = ['oled','navy','auto'].includes(mode) ? mode : 'auto';
+      const safeMode = ['oled','navy','light','auto'].includes(mode) ? mode : 'auto';
       try { localStorage.setItem('theme_mode', safeMode); } catch (e) {}
       applyThemeMode(safeMode);
     }
-    function toggleDarkMode() { const current = localStorage.getItem('theme_mode') || 'auto'; chooseAppTheme(current === 'oled' ? 'auto' : 'oled'); }
+    function toggleDarkMode() { const current = localStorage.getItem('theme_mode') || 'auto'; const order = ['light','oled','navy']; const index = order.indexOf(current); chooseAppTheme(order[(index + 1 + order.length) % order.length]); }
     function useSystemTheme() { chooseAppTheme('auto'); }
     const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     if (systemThemeQuery) {
@@ -3221,8 +3250,7 @@ function applyAppLanguage(language){
   translateAppTree(document.body,lang);
   const title=document.getElementById('language-setting-title');if(title)title.textContent=lang==='en'?'App language: English':'لغة التطبيق: العربية';
   const desc=document.getElementById('language-setting-desc');if(desc)desc.textContent=lang==='en'?'Switch between Arabic and English':'التبديل بين العربية والإنجليزية';
-  const themeTitle=document.getElementById('theme-setting-title');if(themeTitle)themeTitle.textContent=lang==='en'?'App appearance':'مظهر التطبيق';
-  const themeDesc=document.getElementById('theme-setting-desc');if(themeDesc){const mode=localStorage.getItem('theme_mode')||'auto';themeDesc.textContent=lang==='en'?(mode==='oled'?'OLED black selected':mode==='navy'?'Navy selected':'Following device appearance'):(mode==='oled'?'تم اختيار الأسود OLED':mode==='navy'?'تم اختيار الكحلي':'يتبع مظهر الجهاز');}
+  updateThemeChoiceUI(localStorage.getItem('theme_mode')||'auto');
   const dailyDate=document.getElementById('daily-challenge-date');if(dailyDate)dailyDate.textContent=new Date().toLocaleDateString(lang==='en'?'en':'ar',{day:'numeric',month:'short'});
   const nav=document.getElementById('app-bottom-nav');if(nav)nav.setAttribute('aria-label',lang==='en'?'Main navigation':'التنقل الرئيسي');
   try{localStorage.setItem('app_language',lang);}catch(e){}
