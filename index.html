@@ -721,13 +721,13 @@ body{background:var(--bg-main);background-image:radial-gradient(ellipse at 90% 0
 .profile-card{position:relative;text-align:right;overflow:hidden;background:linear-gradient(120deg,#176c5b,#23977c 65%,#5eb99a)!important;border:1px solid #ffffff20;color:white;padding:34px 28px;min-height:145px;border-radius:26px;box-shadow:0 14px 35px #14634b25}
 .profile-card:after{content:'✧';position:absolute;left:22px;top:-52px;font-size:180px;color:#ffffff18;pointer-events:none}.profile-card:before{content:'RABATGHASH  •  COMMUNITY';display:block;color:#d9f6e9;letter-spacing:2px;font:700 9px system-ui;margin-bottom:13px;direction:ltr;text-align:right}.profile-card h2{font-size:clamp(22px,4vw,30px);line-height:1.5}.profile-card p{color:#e0f4eb;font-size:13px;line-height:1.8}
 .services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px}.service-card,.citizen-item,.leaderboard-item,.adhkar-card-item{background:var(--card-bg);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);border-radius:21px;padding:20px;transition:transform .2s,border-color .2s,background .2s}.service-card:hover{transform:translateY(-3px);border-color:var(--primary-border);background:var(--primary-light)}.service-icon{width:54px;height:54px;border-radius:17px;background:var(--primary-light);border:1px solid var(--primary-border);font-size:0;color:var(--primary);display:grid;place-items:center;flex-shrink:0}.service-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.service-header h4{font-size:15px;font-weight:800}.service-header p{font-size:12px;line-height:1.8}.bottom-nav{max-width:570px;bottom:max(15px,env(safe-area-inset-bottom));padding:8px 10px;border-radius:23px;background:color-mix(in srgb,var(--card-bg) 91%,transparent);backdrop-filter:blur(18px);border:1px solid var(--border-color);box-shadow:0 12px 35px #0002}.nav-item{padding:8px 2px;border-radius:15px;gap:2px;font-size:11px}.nav-item span:first-child{font-family:system-ui;font-size:22px;font-weight:600;line-height:1.3}.nav-item.active{background:var(--primary-light);color:var(--primary)}.nav-item.active span:first-child{transform:none}
+.service-header h4{font-size:15px;font-weight:800}.service-header p{font-size:12px;line-height:1.8}.bottom-nav{width:min(570px,calc(100% - 28px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 5px);padding:8px 9px;border-radius:999px;background:color-mix(in srgb,var(--card-bg) 57%,transparent);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);border:1px solid color-mix(in srgb,var(--text-main) 13%,transparent);box-shadow:0 14px 42px #0003, inset 0 1px 0 #ffffff35;gap:4px}.nav-item{flex:1;min-width:0;padding:7px 3px;border-radius:999px;gap:3px;font-size:10px;line-height:1.25;background:transparent;color:var(--text-muted);font-weight:800}.nav-item .nav-icon{width:25px;height:25px;display:grid;place-items:center}.nav-item .nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}.nav-item.active{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 12%,transparent)}.nav-item.active .nav-icon svg{transform:translateY(-1px) scale(1.06)}.nav-item:active{transform:scale(.96)}html.light-mode .bottom-nav{background:rgba(255,255,255,.62);border-color:#ffffffb8;box-shadow:0 14px 42px #33415520,inset 0 1px 0 #ffffffd9}html:not(.light-mode) .bottom-nav{background:rgba(15,23,42,.58);border-color:#ffffff24;box-shadow:0 14px 42px #0005,inset 0 1px 0 #ffffff20}
 .btn{background:linear-gradient(135deg,#1a987d,#14745f);color:white;border-radius:14px;box-shadow:none;font-weight:800}.btn:hover{background:linear-gradient(135deg,#28a98c,#16836b)}.logout-btn,.close-chat-btn{border-radius:12px;background:var(--primary-light);color:var(--primary);border:1px solid var(--primary-border)}
-.input-group input,textarea,input[type=text],input[type=password]{font-family:'Cairo',sans-serif}.input-group input:focus,textarea:focus{box-shadow:0 0 0 3px #16866f20}#login-screen{margin:auto;max-width:500px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:28px;padding:35px 30px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}#login-screen:before{content:'';position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#16866f,#80c9a8,#e6c77c)}#login-screen .app-logo{width:108px;height:108px}#login-screen .title{font-size:27px;color:var(--text-main)}#login-screen .subtitle{font-size:12px;color:var(--primary);margin-bottom:32px}
+.input-group input,textarea,input[type=text],input[type=password]{font-family:'Cairo',sans-serif}.input-group input:focus,textarea:focus{box-shadow:0 0 0 3px #16866f20}#login-screen{margin:auto;max-width:500px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:28px;padding:35px 30px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}#login-screen:before{content:'';position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,#229ed9,#75c9ef,#e6c77c)}#login-screen .app-logo{width:108px;height:108px}#login-screen .title{font-size:27px;color:var(--text-main)}#login-screen .subtitle{font-size:12px;color:var(--primary);margin-bottom:32px}
 .modal-header{background:var(--card-bg);box-shadow:none;padding:18px 22px}.modal-header h3{color:var(--text-main)}.fullscreen-modal{background:var(--bg-main)}.chat-box-body{background:var(--bg-main);gap:14px}.chat-msg{border-radius:18px 18px 5px 18px;box-shadow:none;line-height:1.8;padding:12px 17px}.chat-footer{background:var(--card-bg);box-shadow:none;border-color:var(--border-color);gap:8px}.chat-footer input[type=text]{border-radius:16px;background:var(--bg-main)}.chat-footer .btn{border-radius:15px}.img-upload-btn{border-radius:14px;background:var(--primary-light);color:var(--primary)}.profile-modal-card{border-top:3px solid var(--primary);border-radius:22px}.social-btn{border-radius:16px}
 /* Dhikr reader */
 .adhkar-hero{background:linear-gradient(125deg,#176b58,#22977a);color:#fff;border-radius:25px;padding:25px;margin-bottom:18px;position:relative;overflow:hidden}.adhkar-hero:after{content:'۞';position:absolute;left:16px;top:-24px;font-size:130px;color:#ffffff12}.adhkar-hero h2{font-size:25px;margin-bottom:5px}.adhkar-hero p{color:#e0f4eb;font-size:13px;line-height:1.8}.adhkar-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.adhkar-tab{border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-muted);border-radius:14px;padding:12px 7px;font-weight:800;cursor:pointer}.adhkar-tab.active{background:var(--primary-light);color:var(--primary);border-color:var(--primary-border)}.adhkar-progress{background:var(--card-bg);border:1px solid var(--border-color);border-radius:17px;padding:14px 16px;margin-bottom:14px}.adhkar-progress-top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted);margin-bottom:9px}.adhkar-progress-track{height:7px;background:var(--bg-main);border-radius:9px;overflow:hidden}.adhkar-progress-fill{height:100%;background:linear-gradient(90deg,#16866f,#77cba9);border-radius:9px;transition:width .25s}.adhkar-entry{background:var(--card-bg);border:1px solid var(--border-color);border-radius:19px;padding:19px;margin-bottom:12px;box-shadow:var(--shadow-sm)}.adhkar-entry-text{font-size:19px;line-height:2.15;text-align:center;color:var(--text-main);margin:2px 0 14px}.adhkar-entry-meta{display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:11px;margin-bottom:12px}.adhkar-entry-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.adhkar-count{font-size:13px;color:var(--primary);font-weight:800;background:var(--primary-light);padding:8px 12px;border-radius:11px;white-space:nowrap}.adhkar-count-btn{border:0;background:var(--primary);color:white;border-radius:13px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;min-width:112px}.adhkar-count-btn:active{transform:scale(.97)}.adhkar-reset{background:transparent;border:1px solid var(--border-color);color:var(--text-muted);border-radius:11px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer}.adhkar-note{font-size:11px;color:var(--text-muted);line-height:1.8;margin:12px 3px}
-@media(min-width:900px){.app-screen-section{padding-top:40px}.profile-card{padding:40px}.services-grid{gap:20px}}@media(max-width:420px){.app-screen-section{padding:19px 15px 125px}.profile-card{padding:27px 21px}.bottom-nav{width:calc(100% - 18px)}.nav-item{font-size:10px}.modal-body{padding:16px}.chat-footer{padding-inline:10px}.chat-footer .btn{min-width:60px;padding-inline:10px}.adhkar-entry{padding:15px}.adhkar-entry-text{font-size:17px}}
+@media(min-width:900px){.app-screen-section{padding-top:40px}.profile-card{padding:40px}.services-grid{gap:20px}}@media(max-width:420px){.app-screen-section{padding:19px 15px 125px}.profile-card{padding:27px 21px}.bottom-nav{width:calc(100% - 18px);padding:7px 6px}.nav-item{font-size:9px}.modal-body{padding:16px}.chat-footer{padding-inline:10px}.chat-footer .btn{min-width:60px;padding-inline:10px}.adhkar-entry{padding:15px}.adhkar-entry-text{font-size:17px}}
 
 /* Modern messenger experience */
 .private-inline-section{margin-top:22px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:22px;padding:18px;box-shadow:var(--shadow-sm)}
@@ -766,7 +766,23 @@ body{background:var(--bg-main);background-image:radial-gradient(ellipse at 90% 0
 .app-dialog-confirm{background:var(--primary);color:white}
 @keyframes appDialogFade{from{opacity:0}to{opacity:1}}@keyframes appDialogPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
-.message-actions-backdrop{display:none;position:fixed;inset:0;z-index:12000;background:transparent;align-items:flex-start;justify-content:flex-start;padding:0}.message-actions-backdrop.open{display:block}.message-actions-sheet{position:fixed;width:max-content;max-width:min(92vw,330px);background:var(--card-bg);border:1px solid var(--border-color);border-radius:17px;padding:8px 10px;box-shadow:0 10px 35px #0004;animation:messageSheetIn .12s ease}.message-actions-handle{display:none}.message-reaction-row{display:flex;justify-content:center;gap:5px;padding:2px 0 8px;border-bottom:1px solid var(--border-color)}.message-reaction-row button{border:0;background:var(--bg-main);border-radius:50%;width:35px;height:35px;font-size:18px;cursor:pointer}.message-action-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 7px;background:transparent;border:0;border-bottom:1px solid var(--border-color);color:var(--text-main);font:inherit;text-align:right;font-size:13px;cursor:pointer}.message-action-cancel{display:none}.chat-editing-hint{display:none;padding:6px 12px;background:var(--primary-light);color:var(--primary);font-size:11px;align-items:center;justify-content:space-between}.chat-editing-hint.active{display:flex}.chat-editing-hint button{border:0;background:transparent;color:var(--primary);font-size:17px}@media(max-width:420px){.chat-message{max-width:88%;padding:8px 11px}.private-inline-section{padding:14px}.chat-box-body{padding-inline:11px!important}.message-reaction-row button{width:38px;height:38px;font-size:19px}}
+.message-actions-backdrop{display:none;position:fixed;inset:0;z-index:12000;background:transparent;align-items:flex-start;justify-content:flex-start;padding:0}.message-actions-backdrop.open{display:block}.message-actions-sheet{position:fixed;width:max-content;max-width:min(92vw,330px);background:var(--card-bg);border:1px solid var(--border-color);border-radius:17px;padding:8px 10px;box-shadow:0 10px 35px #0004;animation:messageSheetIn .12s ease}.message-actions-handle{display:none}.message-reaction-row{display:flex;justify-content:center;gap:5px;padding:2px 0 8px;border-bottom:1px solid var(--border-color)}.message-reaction-row button{border:0;background:var(--bg-main);border-radius:50%;width:35px;height:35px;font-size:18px;cursor:pointer}.message-action-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 7px;background:transparent;border:0;border-bottom:1px solid var(--border-color);color:var(--text-main);font:inherit;text-align:right;font-size:13px;cursor:pointer}.message-action-cancel{display:none}.chat-editing-hint{display:none;padding:6px 12px;background:var(--primary-light);color:var(--primary);font-size:11px;align-items:center;justify-content:space-between}.chat-editing-hint.active{display:flex}.chat-editing-hint button{border:0;background:transparent;color:var(--primary);font-size:17px}
+/* Editing mode is shown as a separate floating preview above the composer. */
+.fullscreen-modal[id^="chat-modal-"] .chat-editing-hint,
+#private-chat-modal .chat-editing-hint{
+  position:absolute!important;left:12px;right:12px;
+  bottom:calc(max(13px,env(safe-area-inset-bottom)) + 66px);
+  z-index:11;width:min(876px,calc(100% - 24px));margin:0 auto;
+  min-height:48px;padding:8px 12px;border:1px solid var(--primary-border);
+  border-radius:16px;background:color-mix(in srgb,var(--card-bg) 94%,transparent);
+  box-shadow:0 8px 24px #0002;backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);direction:inherit;
+}
+.chat-editing-hint.active{display:flex!important}
+.chat-editing-hint>span{display:flex;align-items:center;gap:8px;font-weight:800}
+.chat-editing-hint .editing-hint-label{font-size:11px;color:var(--primary)}
+.chat-editing-hint button{width:28px;height:28px;flex:0 0 28px;border:1px solid var(--border-color);border-radius:50%;background:var(--primary-light);font-size:20px;line-height:1}
+@media(max-width:420px){.chat-message{max-width:88%;padding:8px 11px}.private-inline-section{padding:14px}.chat-box-body{padding-inline:11px!important}.message-reaction-row button{width:38px;height:38px;font-size:19px}}
 
 
 /* Chat refinements: camera icon, subtle arrival motion, Instagram-like reactions */
@@ -859,6 +875,28 @@ html[dir="ltr"] .nav-item{direction:ltr}
   .fullscreen-modal[id^="chat-modal-"] .chat-reply-preview,
   #private-chat-modal .chat-reply-preview { left:9px !important; right:9px !important; width:calc(100% - 18px) !important; bottom:calc(max(13px, env(safe-area-inset-bottom)) + 61px) !important; }
 }
+
+
+/* Radical games hub redesign */
+.games-hub{max-width:1050px;margin:0 auto}.games-hero{position:relative;overflow:hidden;padding:27px;border-radius:28px;background:linear-gradient(125deg,#071525 0%,#142d45 52%,#263d50 100%);color:#fff;box-shadow:0 18px 45px #07152530;margin-bottom:18px}.games-hero h2{font-size:clamp(27px,5vw,38px);margin:18px 0 7px;font-weight:950;letter-spacing:-.8px}.games-hero p{max-width:520px;color:#d5e1e9;font-size:13px;line-height:1.8}.games-hero-top,.games-hero-stats{display:flex;align-items:center;justify-content:space-between;gap:12px}.games-kicker,.games-eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#d5b66b}.games-live{font-size:11px;border:1px solid #ffffff30;border-radius:30px;padding:7px 11px;background:#ffffff12}.games-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8bd4a0;margin-inline-end:5px}.games-hero-stats{justify-content:flex-start;margin-top:20px;gap:28px}.games-hero-stats div{display:grid;gap:3px}.games-hero-stats b{font-size:16px;color:#f2d58c}.games-hero-stats small{font-size:10px;color:#c3d0d8}.games-hero-orb{position:absolute;border-radius:50%;pointer-events:none;background:#d5b66b12;border:1px solid #ffffff12}.orb-one{width:220px;height:220px;right:-60px;top:-95px}.orb-two{width:145px;height:145px;right:85px;bottom:-110px}.daily-challenge-card,.game-panel{background:var(--card-bg);border:1px solid var(--border-color);border-radius:23px;padding:19px;box-shadow:var(--shadow-sm);margin-bottom:20px}.daily-challenge-card{border-color:#c6a65c55;background:linear-gradient(130deg,var(--card-bg),#c7a85b0c)}.daily-challenge-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.daily-challenge-head h3,.games-section-heading h3,.games-tournament-strip h3{font-size:19px;margin:4px 0;font-weight:900;color:var(--text-main)}.daily-challenge-head h3 span{color:#d2ad5c}.daily-date{font-size:11px;border-radius:12px;padding:8px 10px;background:var(--primary-light);color:var(--primary);font-weight:800}.daily-challenge-card>p,.games-tournament-strip p{font-size:12px;line-height:1.8;color:var(--text-muted)}.daily-progress{height:6px;border-radius:10px;background:var(--border-color);overflow:hidden;margin:15px 0}.daily-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b58b38,#f0d58d);transition:width .2s}.daily-challenge-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--text-muted)}.games-primary-btn{border:0;border-radius:13px;padding:11px 17px;background:linear-gradient(135deg,#b58b38,#dfc47d);color:#17202b;font-weight:900;font-size:12px;cursor:pointer;box-shadow:0 5px 16px #b58b3828}.daily-play{margin-top:18px;border-top:1px solid var(--border-color);padding-top:15px}.daily-question-meta,.math-meta{display:flex;justify-content:space-between;color:var(--text-muted);font-size:12px}.daily-question-meta b{color:var(--primary)}.daily-play h3{font-size:27px;text-align:center;margin:20px 0}.daily-answers,.math-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.daily-answers button,.math-answers button{padding:13px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-main);color:var(--text-main);font-weight:900;font-size:16px}.games-section-heading{display:flex;justify-content:space-between;align-items:end;margin:25px 2px 13px;gap:10px}.games-section-note{font-size:10px;color:var(--text-muted)}.games-catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.game-tile{position:relative;text-align:start;min-height:176px;padding:16px;border-radius:20px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-main);display:flex;flex-direction:column;align-items:flex-start;gap:7px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .2s,border-color .2s}.game-tile:active{transform:scale(.98)}.game-tile.featured{background:linear-gradient(145deg,#10243a,#24435a);color:white;border-color:#b58b3866}.game-tile-icon{font-size:25px}.game-tile-tag{position:absolute;top:14px;inset-inline-end:13px;font-size:9px;font-weight:900;color:#bd994c;background:#bd994c18;border-radius:20px;padding:5px 8px}.game-tile b{font-size:14px;font-weight:900}.game-tile small{font-size:10px;line-height:1.7;color:var(--text-muted)}.game-tile.featured small{color:#c5d2dc}.game-tile-action{margin-top:auto;font-size:10px;color:var(--primary);font-weight:900}.game-tile.featured .game-tile-action{color:#f0d58d}.games-tournament-strip{position:relative;overflow:hidden;margin-top:18px;padding:20px;border-radius:22px;background:linear-gradient(110deg,#182b40,#30465a);color:white;display:flex;align-items:center;justify-content:space-between;gap:15px}.games-tournament-strip h3{color:white}.games-tournament-strip p{color:#c7d2dc;max-width:420px}.games-tournament-strip .games-eyebrow{color:#e2c77f}.games-outline-btn{border:1px solid #dfc47d99;border-radius:12px;background:#ffffff10;color:#f0d58d;padding:10px 13px;font-weight:800;white-space:nowrap}.tournament-glow{font-size:55px;opacity:.2;position:absolute;inset-inline-end:20px;bottom:-15px;pointer-events:none}.games-leaderboard-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-radius:17px;border:1px solid #c6a65c66;background:var(--card-bg);color:var(--text-main);font-weight:900;margin-top:13px}.games-leaderboard-btn span{font-size:10px;color:var(--primary)}.game-panels{margin-top:17px}.game-panel{display:none}.game-panel-heading{display:flex;align-items:center;gap:11px;margin-bottom:15px}.game-panel-heading>span{font-size:25px}.game-panel-heading div{display:grid;gap:3px;flex:1}.game-panel-heading b{font-size:15px}.game-panel-heading small{font-size:10px;color:var(--text-muted)}.game-panel-heading>button{border:0;background:var(--bg-main);color:var(--text-muted);border-radius:10px;width:31px;height:31px}.big-game-score{text-align:center;font-size:48px;color:var(--primary);margin:20px}.game-main-action{display:block;margin:10px auto 0;min-width:160px}.sequence-level,.math-meta{padding:10px 12px;background:var(--bg-main);border-radius:12px;font-size:12px;color:var(--text-muted);display:flex;justify-content:space-around}.sequence-grid{display:grid;grid-template-columns:repeat(2,90px);justify-content:center;gap:10px;margin:20px auto}.sequence-grid button{height:90px;border:0;border-radius:20px;background:#28445a;box-shadow:inset 0 0 0 1px #ffffff22}.sequence-grid button:nth-child(2){background:#805b36}.sequence-grid button:nth-child(3){background:#526c58}.sequence-grid button:nth-child(4){background:#66547d}.sequence-grid button.active{filter:brightness(1.8);transform:scale(.94);box-shadow:0 0 20px #d5b66b88}.math-question{text-align:center;font-size:32px;margin:22px 0;color:var(--primary)}.math-answers button.correct{background:#2f855a;color:white}.math-answers button.wrong{background:#b94b4b;color:white}.arcade-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.arcade-tabs .btn{width:auto;margin:0;padding:8px 12px}.leaderboard-tabs{padding:12px;border-radius:13px;background:var(--primary-light);color:var(--primary);font-size:12px;margin-bottom:13px}.leaderboard-game{padding:13px;margin:12px 0;border:1px solid var(--border-color);border-radius:16px;background:var(--card-bg)}.leaderboard-game h4,.leaderboard-subtitle{font-size:13px;font-weight:900;margin:0 0 10px;color:var(--text-main)}.rank-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--border-color);font-size:12px}.rank-row:last-child{border-bottom:0}.rank-row b{flex:1}.rank-row strong{color:var(--primary)}.rank-number{width:23px;height:23px;border-radius:8px;background:var(--primary-light);display:grid;place-items:center;color:var(--primary);font-weight:900}.leaderboard-empty{font-size:11px;color:var(--text-muted);padding:9px 2px}.scoreboard{display:flex;justify-content:space-around;margin-bottom:12px;font-size:12px;color:var(--text-muted)}#overlay{position:absolute;inset:0;background:rgba(15,23,42,.85);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:var(--radius-sm)}#overlay h2{font-size:20px}#overlay p{font-size:12px;margin-bottom:12px;opacity:.85}
+@media(max-width:720px){.games-catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-tile{min-height:160px;padding:13px}.games-hero{padding:21px;border-radius:23px}.games-hero-stats{gap:18px}.games-tournament-strip{align-items:flex-start;flex-direction:column}.games-outline-btn{position:relative;z-index:1}.games-section-note{max-width:110px;text-align:end}.daily-challenge-foot{align-items:flex-start;flex-direction:column}.daily-challenge-foot button{width:100%}.sequence-grid{grid-template-columns:repeat(2,75px)}.sequence-grid button{height:75px}}
+
+
+/* Unified calm blue palette + OLED / navy / system themes */
+:root{--primary:#229ed9;--primary-hover:#1687bd;--primary-light:#e7f5fc;--primary-border:#b7e1f4;--bg-main:#ffffff;--card-bg:#ffffff;--text-main:#17212b;--text-muted:#6b7785;--border-color:#e5eaf0;--shadow-sm:0 5px 18px #172b3d0b;--shadow-md:0 18px 45px #172b3d12}
+html.light-mode{--primary:#229ed9;--primary-hover:#1687bd;--primary-light:#e7f5fc;--primary-border:#b7e1f4;--bg-main:#ffffff;--card-bg:#ffffff;--text-main:#17212b;--text-muted:#6b7785;--border-color:#e5eaf0;--shadow-sm:0 5px 18px #172b3d0b;--shadow-md:0 18px 45px #172b3d12}
+html.theme-oled{color-scheme:dark;--primary:#42b8f2;--primary-hover:#70cbf8;--primary-light:#102b3a;--primary-border:#1b526d;--bg-main:#000;--card-bg:#0b0b0d;--text-main:#f4f7fa;--text-muted:#9ba7b2;--border-color:#24272b;--shadow-sm:0 5px 18px #000;--shadow-md:0 18px 45px #000}
+html.theme-navy{color-scheme:dark;--primary:#48b4e8;--primary-hover:#70c8f0;--primary-light:#142b42;--primary-border:#254968;--bg-main:#0b1424;--card-bg:#111f33;--text-main:#edf4fb;--text-muted:#9aabc0;--border-color:#26384e;--shadow-sm:0 5px 18px #0003;--shadow-md:0 18px 45px #0004}
+html,body,.container{background-color:var(--bg-main);color:var(--text-main)}
+body{background-image:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--primary) 7%,transparent),transparent 44%)}
+.header{background:color-mix(in srgb,var(--bg-main) 78%,transparent)}
+.btn{background:linear-gradient(135deg,#229ed9,#1687bd);color:#fff}.btn:hover{background:linear-gradient(135deg,#35afe8,#1687bd)}
+.profile-card{background:linear-gradient(120deg,#145b86,#187db1 65%,#3e91bd)!important}
+.adhkar-hero{background:linear-gradient(125deg,#145b86,#187db1)!important}
+.adhkar-count-btn{background:var(--primary)}.adhkar-progress-fill{background:linear-gradient(90deg,#229ed9,#75c9ef)}
+.input-group input:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.theme-picker-card{cursor:default}.theme-choice-list{display:grid;gap:8px}.theme-choice{width:100%;display:flex;align-items:center;gap:11px;text-align:start;padding:11px 12px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-main);color:var(--text-main);cursor:pointer;font:inherit;transition:border-color .18s,background .18s,transform .18s}.theme-choice:active{transform:scale(.99)}.theme-choice>span:nth-child(2){display:grid;gap:3px;flex:1}.theme-choice b{font-size:13px}.theme-choice small{font-size:10px;color:var(--text-muted);line-height:1.5}.theme-choice-check{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--border-color);color:transparent;font-style:normal;font-size:12px}.theme-choice.selected{border-color:var(--primary);background:var(--primary-light)}.theme-choice.selected .theme-choice-check{background:var(--primary);border-color:var(--primary);color:#fff}.theme-swatch{width:34px;height:34px;flex:0 0 34px;border-radius:11px;border:1px solid #ffffff24;box-shadow:inset 0 0 0 1px #0000000c}.theme-swatch-oled{background:linear-gradient(135deg,#000 0 50%,#151515 50%)}.theme-swatch-navy{background:linear-gradient(135deg,#0b1424 0 50%,#229ed9 50%)}.theme-swatch-auto{background:linear-gradient(90deg,#fff 0 50%,#000 50%);border-color:var(--border-color)}.theme-swatch-auto i{display:block;width:9px;height:9px;margin:11px auto;background:#229ed9;border-radius:50%;box-shadow:0 0 0 2px #fff}
+html.theme-oled .bottom-nav{background:#090909e8;border-color:#ffffff20}html.theme-navy .bottom-nav{background:#111f33df;border-color:#ffffff20}
 
 </style>
 </head>
@@ -953,62 +991,45 @@ html[dir="ltr"] .nav-item{direction:ltr}
         </div>
       </div>
 
-      <!-- 2. قسم الألعاب -->
-      <div id="tab-games" class="app-screen-section">
-        <div class="profile-card" style="background: linear-gradient(135deg, #0f172a, #334155);">
-          <h2>ميدان التحديات</h2>
-          <p>تحدى أصدقاءك وحقق أفضل النتائج وسجلها في لوحة الصدارة</p>
+      <!-- 2. مركز الألعاب - تصميم جديد -->
+      <div id="tab-games" class="app-screen-section games-hub">
+        <section class="games-hero">
+          <div class="games-hero-orb orb-one"></div><div class="games-hero-orb orb-two"></div>
+          <div class="games-hero-top"><span class="games-kicker">RABATGHASH ARCADE</span><span class="games-live"><i></i> <span>ساحة اللعب</span></span></div>
+          <h2>مركز التحديات</h2>
+          <p>العب، تطوّر، وتصدّر ترتيب المواطنين. جميع الألعاب تعمل دون اتصال.</p>
+          <div class="games-hero-stats"><div><b>06+</b><small>ألعاب</small></div><div><b>24H</b><small>تحدٍ يومي</small></div><div><b>OFFLINE</b><small>اللعب محلياً</small></div></div>
+        </section>
+
+        <section class="daily-challenge-card">
+          <div class="daily-challenge-head"><div><span class="games-eyebrow">تحدي اليوم</span><h3>اختبار الذكاء اليومي <span>✦</span></h3></div><div class="daily-date" id="daily-challenge-date">اليوم</div></div>
+          <p>10 أسئلة حسابية سريعة. حاول تحصد أعلى عدد من النقاط قبل انتهاء الوقت.</p>
+          <div class="daily-progress"><span id="daily-progress-fill"></span></div>
+          <div class="daily-challenge-foot"><span id="daily-challenge-status">10 أسئلة · 60 ثانية</span><button class="games-primary-btn" id="daily-start-btn" onclick="startDailyChallenge()">ابدأ التحدي <span>↗</span></button></div>
+          <div id="daily-challenge-play" class="daily-play" hidden><div class="daily-question-meta"><span id="daily-question-count">السؤال 1 / 10</span><b id="daily-time-left">60</b></div><h3 id="daily-question">7 × 8 = ؟</h3><div id="daily-answers" class="daily-answers"></div></div>
+        </section>
+
+        <div class="games-section-heading"><div><span class="games-eyebrow">اختر لعبتك</span><h3>الألعاب المتاحة</h3></div><span class="games-section-note">تقدمك يُحفظ على جهازك</span></div>
+        <div class="games-catalog">
+          <button class="game-tile featured" onclick="showGame('clicker')"><span class="game-tile-icon">⚡</span><span class="game-tile-tag">سرعة</span><b>النقر الخاطف</b><small>15 ثانية لاختبار سرعة استجابتك</small><span class="game-tile-action">العب الآن ↗</span></button>
+          <button class="game-tile" onclick="showGame('sequence')"><span class="game-tile-icon">🧩</span><span class="game-tile-tag">جديدة</span><b>تسلسل الذاكرة</b><small>احفظ ترتيب الأضواء واجتز المراحل</small><span class="game-tile-action">العب الآن ↗</span></button>
+          <button class="game-tile" onclick="showGame('math')"><span class="game-tile-icon">🧮</span><span class="game-tile-tag">جديدة</span><b>سباق الحساب</b><small>حل أكبر عدد من المسائل خلال 30 ثانية</small><span class="game-tile-action">العب الآن ↗</span></button>
+          <button class="game-tile" onclick="showGame('memory')"><span class="game-tile-icon">🧠</span><span class="game-tile-tag">تركيز</span><b>مطابقة الرموز</b><small>اكشف الأزواج بأقل وقت ممكن</small><span class="game-tile-action">العب الآن ↗</span></button>
+          <button class="game-tile" onclick="showGame('rps')"><span class="game-tile-icon">✊</span><span class="game-tile-tag">مواجهة</span><b>حجر ورقة مقص</b><small>تغلّب على خصمك الافتراضي</small><span class="game-tile-action">العب الآن ↗</span></button>
+          <button class="game-tile" onclick="showGame('arcade')"><span class="game-tile-icon">🕹️</span><span class="game-tile-tag">أركيد</span><b>عالم الأركيد</b><small>Flappy Bird وتحدي الديناصور</small><span class="game-tile-action">العب الآن ↗</span></button>
         </div>
 
-        <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
-          <button class="btn" style="font-size:12px; padding:9px; flex:1; margin:0;" onclick="showGame('clicker')">تحدي النقر⚡</button>
-          <button class="btn" style="font-size:12px; padding:9px; background:#475569; flex:1; margin:0;" onclick="showGame('memory')">الذاكرة🧠</button>
-          <button class="btn" style="font-size:12px; padding:9px; background:#334155; flex:1; margin:0;" onclick="showGame('rps')">حجر ورقة مقص✊</button>
-          <button class="btn" style="font-size:12px; padding:9px; background:#0f172a; flex:1; margin:0;" onclick="openLeaderboard()">الصدارة🏆</button>
-        </div>
+        <section class="games-tournament-strip"><div><span class="games-eyebrow">موسم المنافسة</span><h3>بطولة الأسبوع 🏆</h3><p>اجمع أفضل نتائجك خلال الأسبوع وتنافس مع بقية المواطنين.</p></div><button onclick="openLeaderboard()" class="games-outline-btn citizen-only">عرض الترتيب ↗</button><div class="tournament-glow">🏆</div></section>
+        <div class="games-citizen-actions citizen-only"><button class="games-leaderboard-btn" onclick="openLeaderboard()">🏆 لوحة صدارة اللاعبين <span>عرض الترتيب الكامل ←</span></button></div>
 
-        <div id="game-clicker" style="text-align:center; display:block; background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-          <p style="font-size:14px; margin-bottom:10px; color:var(--text-muted); font-weight:600;">اضغط أكبر عدد من المرات خلال 15 ثانية!</p>
-          <h2 id="clicker-score" style="margin:12px 0; color:var(--primary); font-size:36px; font-weight:800;">0</h2>
-          <button class="btn" id="clicker-btn" onclick="handleClickGame()">ابدأ التحدي!</button>
-        </div>
-
-        <div id="game-memory" style="text-align:center; display:none; background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-          <p style="font-size:14px; font-weight:700; color:var(--text-main);" id="memory-status">طابق الرموز المتشابهة! (الوقت: 0 ثانية)</p>
-          <div class="memory-grid" id="memory-board"></div>
-          <button class="btn" style="padding:8px 16px; font-size:13px; width:auto; margin-top:10px;" onclick="initMemoryGame()">إعادة اللعبة</button>
-        </div>
-
-        <div id="game-rps" style="text-align:center; display:none; background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-          <p style="font-size:14px; font-weight:700; color:var(--text-main); margin-bottom:10px;" id="rps-status">اختر سلاحك لتحدي النظام:</p>
-          <div class="rps-choices">
-            <button class="rps-btn" onclick="playRPS('rock')">✊</button>
-            <button class="rps-btn" onclick="playRPS('paper')">✋</button>
-            <button class="rps-btn" onclick="playRPS('scissors')">✌️</button>
-          </div>
-          <h4 id="rps-result" style="color:var(--primary); margin-top:10px; font-weight:800;"></h4>
-        </div>
-
-        <div id="game-arcade" style="text-align:center; margin-top: 20px; background:var(--card-bg); padding:16px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
-          <div id="game-tabs" style="display: flex; gap: 8px; margin-bottom: 12px; justify-content: center;">
-              <button class="btn" style="font-size:12px; padding:8px 16px; background:var(--primary); margin:0;" onclick="switchGame('bird', this)">Flappy Bird</button>
-              <button class="btn" style="font-size:12px; padding:8px 16px; background:#475569; margin:0;" onclick="switchGame('dino', this)">الديناصور والطيور</button>
-          </div>
-
-          <div class="scoreboard" style="display:flex; justify-content:space-around; margin-bottom:12px; font-weight:700; font-size:13px; color:var(--text-muted);">
-              <div class="score-box">النقاط: <span id="current-score" style="color:var(--primary);">0</span></div>
-              <div class="score-box">أعلى نتيجة: <span id="high-score" style="color:var(--primary);">0</span></div>
-          </div>
-
-          <div class="game-container" style="position:relative; display:inline-block; width:100%;">
-              <canvas id="gameCanvas" width="400" height="300"></canvas>
-              <div id="overlay" class="game-overlay" style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(15,23,42,0.85); color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; border-radius:var(--radius-sm);">
-                  <h2 id="overlay-title" style="font-weight:800; font-size:20px;">Flappy Bird</h2>
-                  <p id="overlay-desc" style="font-size:12px; margin-bottom:12px; opacity:0.85;">اضغط للقفز وتفادي العقبات</p>
-                  <button class="btn" style="width:auto; padding:10px 24px; margin:0; font-size:14px;" onclick="startGame()">ابدأ اللعب</button>
-              </div>
-          </div>
-        </div>
+        <section id="game-panels" class="game-panels">
+          <div id="game-clicker" class="game-panel" style="display:block"><div class="game-panel-heading"><span>⚡</span><div><b>النقر الخاطف</b><small>اضغط أكبر عدد ممكن خلال 15 ثانية</small></div><button onclick="closeGamePanel()">✕</button></div><h2 id="clicker-score" class="big-game-score">0</h2><button class="games-primary-btn game-main-action" id="clicker-btn" onclick="handleClickGame()">ابدأ التحدي</button></div>
+          <div id="game-sequence" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧩</span><div><b>تسلسل الذاكرة</b><small id="sequence-status">شاهد التسلسل ثم أعده بالترتيب</small></div><button onclick="closeGamePanel()">✕</button></div><div class="sequence-level">المرحلة <b id="sequence-level">1</b> · النقاط <b id="sequence-score">0</b></div><div id="sequence-grid" class="sequence-grid"><button data-pad="0"></button><button data-pad="1"></button><button data-pad="2"></button><button data-pad="3"></button></div><button class="games-primary-btn game-main-action" id="sequence-start" onclick="startSequenceGame()">ابدأ المرحلة الأولى</button></div>
+          <div id="game-math" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧮</span><div><b>سباق الحساب</b><small>30 ثانية · اختر الإجابة الصحيحة</small></div><button onclick="closeGamePanel()">✕</button></div><div class="math-meta"><span>النقاط <b id="math-score">0</b></span><span>الوقت <b id="math-time">30</b></span></div><h2 id="math-question" class="math-question">اضغط ابدأ</h2><div id="math-answers" class="math-answers"></div><button class="games-primary-btn game-main-action" id="math-start" onclick="startMathGame()">ابدأ اللعب</button></div>
+          <div id="game-memory" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧠</span><div><b>مطابقة الرموز</b><small id="memory-status">طابق الرموز المتشابهة! (الوقت: 0 ثانية)</small></div><button onclick="closeGamePanel()">✕</button></div><div class="memory-grid" id="memory-board"></div><button class="games-primary-btn game-main-action" onclick="initMemoryGame()">إعادة اللعبة</button></div>
+          <div id="game-rps" class="game-panel" style="display:none"><div class="game-panel-heading"><span>✊</span><div><b>حجر ورقة مقص</b><small id="rps-status">اختر سلاحك لتحدي النظام</small></div><button onclick="closeGamePanel()">✕</button></div><div class="rps-choices"><button class="rps-btn" onclick="playRPS('rock')">✊</button><button class="rps-btn" onclick="playRPS('paper')">✋</button><button class="rps-btn" onclick="playRPS('scissors')">✌️</button></div><h4 id="rps-result" class="rps-result"></h4></div>
+          <div id="game-arcade" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🕹️</span><div><b>عالم الأركيد</b><small>اختر اللعبة وابدأ المغامرة</small></div><button onclick="closeGamePanel()">✕</button></div><div id="game-tabs" class="arcade-tabs"><button class="btn" onclick="switchGame('bird', this)">Flappy Bird</button><button class="btn" onclick="switchGame('dino', this)">الديناصور والطيور</button></div><div class="scoreboard"><span>النقاط: <b id="current-score">0</b></span><span>أعلى نتيجة: <b id="high-score">0</b></span></div><div class="game-container" style="position:relative;display:inline-block;width:100%"><canvas id="gameCanvas" width="400" height="300"></canvas><div id="overlay" class="game-overlay"><h2 id="overlay-title">Flappy Bird</h2><p id="overlay-desc">اضغط للقفز وتفادي العقبات</p><button class="games-primary-btn" onclick="startGame()">ابدأ اللعب</button></div></div></div>
+        </section>
       </div>
 
       <!-- 3. قسم خيارات الدردشة -->
@@ -1077,19 +1098,15 @@ html[dir="ltr"] .nav-item{direction:ltr}
               <div><h4 id="language-setting-title">لغة التطبيق: العربية</h4><p id="language-setting-desc">التبديل بين العربية والإنجليزية</p></div>
             </div>
           </div>
-          <div class="service-card" onclick="useSystemTheme()">
-            <div class="service-header">
-              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></div>
-              <div><h4 id="system-theme-title">اتباع مظهر الجهاز تلقائياً</h4><p id="system-theme-desc">مزامنة الوضع الفاتح والداكن مع إعدادات الجهاز</p></div>
+          <div class="service-card theme-picker-card">
+            <div class="service-header" style="margin-bottom:14px">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div>
+              <div><h4 id="theme-setting-title">مظهر التطبيق</h4><p id="theme-setting-desc">اختر السمة المناسبة لعينيك وجهازك</p></div>
             </div>
-          </div>
-          <div class="service-card" onclick="toggleDarkMode()">
-            <div class="service-header">
-              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg></div>
-              <div>
-                <h4>تبديل الوضع (ليلي / نهاري)</h4>
-                <p>تغيير مظهر السمة بين الوضع الفاتح والداكن</p>
-              </div>
+            <div class="theme-choice-list" role="group" aria-label="خيارات المظهر">
+              <button type="button" class="theme-choice" data-theme-choice="oled" onclick="chooseAppTheme('oled')"><span class="theme-swatch theme-swatch-oled"></span><span><b>أسود OLED</b><small>أسود حقيقي وموفّر لشاشات OLED</small></span><i class="theme-choice-check">✓</i></button>
+              <button type="button" class="theme-choice" data-theme-choice="navy" onclick="chooseAppTheme('navy')"><span class="theme-swatch theme-swatch-navy"></span><span><b>كحلي</b><small>كحلي هادئ بلمسات زرقاء</small></span><i class="theme-choice-check">✓</i></button>
+              <button type="button" class="theme-choice" data-theme-choice="auto" onclick="chooseAppTheme('auto')"><span class="theme-swatch theme-swatch-auto"><i></i></span><span><b>حسب الجهاز</b><small>أبيض أو أسود تلقائياً حسب إعدادات الجهاز</small></span><i class="theme-choice-check">✓</i></button>
             </div>
           </div>
 
@@ -1120,28 +1137,28 @@ html[dir="ltr"] .nav-item{direction:ltr}
   </div>
 
   <!-- الشريط السفلي العائم والثابت -->
-  <div id="app-bottom-nav" class="bottom-nav">
-    <button class="nav-item active" onclick="switchNavTab('services', this)">
-      <span>⌂</span>
+  <nav id="app-bottom-nav" class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-item active" aria-label="الخدمات" onclick="switchNavTab('services', this)">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>
       <span>الخدمات</span>
     </button>
-    <button class="nav-item" onclick="switchNavTab('games', this)">
-      <span>◈</span>
+    <button type="button" class="nav-item" aria-label="الألعاب" onclick="switchNavTab('games', this)">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8h11a4.5 4.5 0 0 1 4.4 5.4l-1 4.2a2.5 2.5 0 0 1-4.1 1.3L14 16H10l-2.8 2.9a2.5 2.5 0 0 1-4.1-1.3l-1-4.2A4.5 4.5 0 0 1 6.5 8Z"/><path d="M7 11v4m-2-2h4m7-1h.01M18 14h.01"/></svg></span>
       <span>الألعاب</span>
     </button>
-    <button class="nav-item" id="nav-chat-item" onclick="switchNavTab('chat', this)">
-      <span>◉</span>
+    <button type="button" class="nav-item" id="nav-chat-item" aria-label="الدردشة" onclick="switchNavTab('chat', this)">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span>
       <span>الدردشة</span>
     </button>
-    <button class="nav-item" onclick="switchNavTab('adhkar', this)">
-      <span>✦</span>
+    <button type="button" class="nav-item" aria-label="الأذكار" onclick="switchNavTab('adhkar', this)">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5H3v13h2m4-11h6m-6 4h8m-8 4h5"/></svg></span>
       <span>الأذكار</span>
     </button>
-    <button class="nav-item" onclick="switchNavTab('settings', this)">
-      <span>☷</span>
+    <button type="button" class="nav-item" aria-label="الإعدادات" onclick="switchNavTab('settings', this)">
+      <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></span>
       <span>الإعدادات</span>
     </button>
-  </div>
+  </nav>
 
   <div id="citizens-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
@@ -1228,7 +1245,7 @@ html[dir="ltr"] .nav-item{direction:ltr}
   <div id="private-chat-modal" class="fullscreen-modal">
     <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closePrivateChat()" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
     <div id="private-chat-box" class="chat-box-body" aria-live="polite"></div>
-    <div id="private-editing-hint" class="chat-editing-hint">تعديل الرسالة <button onclick="cancelChatEdit()">×</button></div>
+    <div id="private-editing-hint" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="private-reply-preview" class="chat-reply-preview" hidden></div>
     <div id="typing-indicator-private" class="typing-indicator-bar"></div>
     <div class="chat-footer"><label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><input type="file" accept="image/*" style="display:none" onchange="sendPrivateImage(event)"></label><input type="text" id="private-chat-input" placeholder="اكتب رسالة خاصة…" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button></div>
@@ -1240,7 +1257,7 @@ html[dir="ltr"] .nav-item{direction:ltr}
       <div class="chat-msg"><b>النظام:</b> أهلاً بك في الدردشة العامة للمملكة 👑</div>
     </div>
 
-    <div id="editing-hint-public" class="chat-editing-hint">تعديل الرسالة <button onclick="cancelChatEdit()">×</button></div>
+    <div id="editing-hint-public" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-public" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
       <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
@@ -1259,7 +1276,7 @@ html[dir="ltr"] .nav-item{direction:ltr}
       <div class="chat-msg"><b>النظام:</b> مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️</div>
     </div>
 
-    <div id="editing-hint-shura" class="chat-editing-hint">تعديل الرسالة <button onclick="cancelChatEdit()">×</button></div>
+    <div id="editing-hint-shura" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-shura" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
       <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
@@ -1301,25 +1318,49 @@ html[dir="ltr"] .nav-item{direction:ltr}
       <button class="close-chat-btn" onclick="closeLeaderboard()">إغلاق ✕</button>
     </div>
     <div class="modal-body" style="background: var(--bg-main);">
-      <h4 style="color:var(--primary); margin-bottom: 14px; font-weight:700;">أفضل النتائج المسجلة للمواطنين والزوار:</h4>
+      <h4 style="color:var(--primary); margin-bottom: 14px; font-weight:700;">ترتيب اللاعبين المواطنين · أفضل النتائج والبطولة الأسبوعية</h4>
       <div id="leaderboard-list-content"></div>
     </div>
   </div>
 
   <script>
+    function resolveThemeMode(mode) {
+      if (mode === 'navy') return 'navy';
+      if (mode === 'oled') return 'oled';
+      const systemDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      return systemDark ? 'oled' : 'light';
+    }
+    function updateThemeChoiceUI(mode) {
+      document.querySelectorAll('[data-theme-choice]').forEach(button => {
+        const selected = button.dataset.themeChoice === mode;
+        button.classList.toggle('selected', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+      const title = document.getElementById('theme-setting-title');
+      const desc = document.getElementById('theme-setting-desc');
+      const en = localStorage.getItem('app_language') === 'en';
+      const labels = { oled: en ? 'OLED black selected' : 'تم اختيار الأسود OLED', navy: en ? 'Navy selected' : 'تم اختيار الكحلي', auto: en ? 'Following device appearance' : 'يتبع مظهر الجهاز' };
+      if (title) title.textContent = en ? 'App appearance' : 'مظهر التطبيق';
+      if (desc) desc.textContent = labels[mode] || labels.auto;
+    }
     function applyThemeMode(mode) {
-      const resolved = mode === 'auto' ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
-      document.documentElement.classList.toggle('light-mode', resolved !== 'dark');
-      document.documentElement.dataset.themePreference = mode;
+      const safeMode = ['oled','navy','auto'].includes(mode) ? mode : (mode === 'dark' ? 'oled' : 'auto');
+      const resolved = resolveThemeMode(safeMode), root = document.documentElement;
+      root.classList.toggle('light-mode', resolved === 'light');
+      root.classList.toggle('theme-oled', resolved === 'oled');
+      root.classList.toggle('theme-navy', resolved === 'navy');
+      root.dataset.themePreference = safeMode;
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.content = resolved === 'dark' ? '#101b19' : '#f4f8f6';
+      if (meta) meta.content = resolved === 'oled' ? '#000000' : resolved === 'navy' ? '#0b1424' : '#ffffff';
+      updateThemeChoiceUI(safeMode);
     }
-    function toggleDarkMode() {
-      const current = document.documentElement.classList.contains('light-mode') ? 'light' : 'dark';
-      const next = current === 'light' ? 'dark' : 'light';
-      localStorage.setItem('theme_mode', next); applyThemeMode(next);
+    function chooseAppTheme(mode) {
+      const safeMode = ['oled','navy','auto'].includes(mode) ? mode : 'auto';
+      try { localStorage.setItem('theme_mode', safeMode); } catch (e) {}
+      applyThemeMode(safeMode);
     }
-    function useSystemTheme() { localStorage.setItem('theme_mode', 'auto'); applyThemeMode('auto'); }
+    function toggleDarkMode() { const current = localStorage.getItem('theme_mode') || 'auto'; chooseAppTheme(current === 'oled' ? 'auto' : 'oled'); }
+    function useSystemTheme() { chooseAppTheme('auto'); }
     const systemThemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
     if (systemThemeQuery) {
       const onSystemThemeChange = () => { if ((localStorage.getItem('theme_mode') || 'auto') === 'auto') applyThemeMode('auto'); };
@@ -1522,7 +1563,10 @@ html[dir="ltr"] .nav-item{direction:ltr}
       if (!container) return;
       const items = adhkarData[activeAdhkarCategory] || [];
       const completed = items.filter(item => (adhkarCounts[item.id] || 0) >= item.count && item.count > 0).length;
-      progress.innerHTML = `<div class="adhkar-progress-top"><strong>${activeAdhkarCategory === 'morning' ? 'ورد الصباح' : activeAdhkarCategory === 'evening' ? 'ورد المساء' : 'أذكار متنوعة'}</strong><span>${completed} من ${items.filter(x=>x.count>0).length} مكتملة</span></div><div class="adhkar-progress-track"><div class="adhkar-progress-fill" style="width:${items.filter(x=>x.count>0).length ? completed/items.filter(x=>x.count>0).length*100 : 0}%"></div></div>`;
+      const total = items.filter(x=>x.count>0).length;
+      const en = appEnglish();
+      const categoryTitle = activeAdhkarCategory === 'morning' ? (en ? 'Morning Remembrance' : 'ورد الصباح') : activeAdhkarCategory === 'evening' ? (en ? 'Evening Remembrance' : 'ورد المساء') : (en ? 'Various Remembrances' : 'أذكار متنوعة');
+      progress.innerHTML = `<div class="adhkar-progress-top" dir="${en?'ltr':'rtl'}"><strong>${categoryTitle}</strong><span>${en ? `${completed} of ${total} completed` : `${completed} من ${total} مكتملة`}</span></div><div class="adhkar-progress-track"><div class="adhkar-progress-fill" style="width:${total ? completed/total*100 : 0}%"></div></div>`;
       container.innerHTML = items.map(item => {
         const count = adhkarCounts[item.id] || 0;
         const target = item.count || 'مفتوح';
@@ -1810,40 +1854,49 @@ localStorage.removeItem('rg_dm_token');
       }
     }
 
+    const CITIZEN_EN_NAMES = {
+      baybars:'Baybars 👑', marwan:'Marwan 🛡️', tareq:'Tareq 👁️', abdulrahman:'Abdulrahman ⚔️',
+      'mohammed khatteb':'Mohammad Khatib 📜', shehab:'Shehab 🔄', ziyad:'Ziyad 🤝',
+      'mohammed alg':'Mohammad Al-Jaradi ✨', moaz:'Moaz 🦅', abdulaziz:'Abdulaziz Dark 🌑'
+    };
+    const CITIZEN_COUNTRY_EN = {'سوريا 🇸🇾':'Syria 🇸🇾','السودان 🇸🇩':'Sudan 🇸🇩','مصر 🇪🇬':'Egypt 🇪🇬','اليمن 🇾🇪':'Yemen 🇾🇪','السعودية 🇸🇦':'Saudi Arabia 🇸🇦','فلسطين 🇵🇸':'Palestine 🇵🇸','الجزائر 🇩🇿':'Algeria 🇩🇿'};
+    function appEnglish(){ return (localStorage.getItem('app_language') || 'ar') === 'en'; }
+    function citizenText(value){ return appEnglish() ? (translateAppString(value) || value) : value; }
     function renderCitizens() {
       const listContainer = document.getElementById('citizens-list');
       if (!listContainer) return;
       listContainer.innerHTML = '';
-
+      const en = appEnglish();
       for (let key in citizensData) {
         const c = citizensData[key];
         const div = document.createElement('div');
         div.className = 'citizen-item';
+        const name = en ? (CITIZEN_EN_NAMES[key] || c.name) : c.name;
+        const title = citizenText(c.title);
         div.innerHTML = `
           <div>
-            <strong style="color:var(--text-main); font-size:14px;">${c.name}</strong>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${c.title} (السمعة: <span>${c.rep}</span>)</div>
+            <strong style="color:var(--text-main); font-size:14px;">${name}</strong>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${title} (${en ? 'Reputation:' : 'السمعة:'} <span>${c.rep}</span>)</div>
           </div>
           <div>
-            <button class="logout-btn" style="background:var(--primary-light); color:var(--primary); padding:6px 14px; font-size:12px;" onclick="viewProfile('${key}')">عرض السيرة 📜</button>
-          </div>
-        `;
+            <button class="logout-btn" style="background:var(--primary-light); color:var(--primary); padding:6px 14px; font-size:12px;" onclick="viewProfile('${key}')">${en ? 'View profile 📜' : 'عرض السيرة 📜'}</button>
+          </div>`;
         listContainer.appendChild(div);
       }
     }
 
     function viewProfile(key) {
       const c = citizensData[key];
-      
-      document.getElementById('prof-name').innerText = c.name;
-      document.getElementById('prof-title').innerText = c.title;
-      document.getElementById('prof-origin').innerText = c.origin;
-      document.getElementById('prof-loc').innerText = c.loc;
-      document.getElementById('prof-year').innerText = c.year;
+      if (!c) return;
+      const en = appEnglish();
+      document.getElementById('prof-name').innerText = en ? (CITIZEN_EN_NAMES[key] || c.name) : c.name;
+      document.getElementById('prof-title').innerText = citizenText(c.title);
+      document.getElementById('prof-origin').innerText = en ? (CITIZEN_COUNTRY_EN[c.origin] || c.origin) : c.origin;
+      document.getElementById('prof-loc').innerText = en ? (CITIZEN_COUNTRY_EN[c.loc] || c.loc) : c.loc;
+      document.getElementById('prof-year').innerText = en ? (c.year === 'المؤسس' ? 'Founder' : c.year.replace('عائد حديثاً','Recently returned').replace('متخفي','Undercover').replace('وعاد في','and returned in')) : c.year;
       document.getElementById('prof-rep').innerText = c.rep;
-      document.getElementById('prof-bio').innerText = c.bio;
-
-      document.getElementById('prof-badges').innerHTML = c.badges.map(b => `<span class="badge-tag">${b}</span>`).join('');
+      document.getElementById('prof-bio').innerText = citizenText(c.bio);
+      document.getElementById('prof-badges').innerHTML = c.badges.map(b => `<span class="badge-tag">${citizenText(b)}</span>`).join('');
       document.getElementById('profile-detail-card').style.display = 'block';
     }
 
@@ -1853,68 +1906,37 @@ localStorage.removeItem('rg_dm_token');
       document.getElementById('game-rps').style.display = gameType === 'rps' ? 'block' : 'none';
     }
 
+    let playerLeaderboardState = { games:{}, weekly:[], daily:[] };
     function openLeaderboard() {
+      if (!isCitizenUser || !currentUser || currentUser === 'الضيف') { const modal=document.getElementById('leaderboard-modal'); if(modal) modal.classList.remove('open'); if (typeof showToast === 'function') showToast('لوحة الصدارة متاحة للمواطنين فقط'); return; }
       openFullscreenModal('leaderboard-modal');
-      if (typeof socket !== 'undefined' && socket.connected) {
-        socket.emit("fetch_leaderboard");
-      }
-      renderLeaderboardContent();
-    }
-
-    function closeLeaderboard() {
-      closeFullscreenModal('leaderboard-modal');
-    }
-
-    let globalLeaderboard = {
-      clicker: { name: 'لا يوجد', score: 0 },
-      memory: { name: 'لا يوجد', score: 999999 },
-      bird: { name: 'لا يوجد', score: 0 },
-      dino: { name: 'لا يوجد', score: 0 }
-    };
-
-    function renderLeaderboardContent() {
       const container = document.getElementById('leaderboard-list-content');
-      if (!container) return;
-      
-      const cName = globalLeaderboard.clicker ? globalLeaderboard.clicker.name : 'لا يوجد';
-      const cScore = globalLeaderboard.clicker ? globalLeaderboard.clicker.score : 0;
-      
-      const mName = globalLeaderboard.memory ? globalLeaderboard.memory.name : 'لا يوجد';
-      const mScore = (globalLeaderboard.memory && globalLeaderboard.memory.score !== 999999) ? `${globalLeaderboard.memory.score} ثانية` : 'لا يوجد';
-
-      const bName = globalLeaderboard.bird ? globalLeaderboard.bird.name : 'لا يوجد';
-      const bScore = globalLeaderboard.bird ? globalLeaderboard.bird.score : 0;
-
-      const dName = globalLeaderboard.dino ? globalLeaderboard.dino.name : 'لا يوجد';
-      const dScore = globalLeaderboard.dino ? globalLeaderboard.dino.score : 0;
-
-      container.innerHTML = `
-        <div class="leaderboard-item"><span>🧠 الأفضل في الذاكرة (الأسرع زمنيّاً):</span> <span style="color:var(--primary);">${mName} (${mScore})</span></div>
-        <div class="leaderboard-item"><span>⚡ أفضل نتيجة في النقر السريع:</span> <span style="color:var(--primary);">${cName} (${cScore})</span></div>
-        <div class="leaderboard-item"><span>🐦 أفضل نتيجة في Flappy Bird:</span> <span style="color:var(--primary);">${bName} (${bScore})</span></div>
-        <div class="leaderboard-item"><span>🦖 أفضل نتيجة في الديناصور والطيور:</span> <span style="color:var(--primary);">${dName} (${dScore})</span></div>
-      `;
+      if (container) container.innerHTML = '<p class="leaderboard-empty">جارٍ تحميل ترتيب اللاعبين...</p>';
+      if (typeof socket !== 'undefined' && socket.connected) socket.emit('fetch_leaderboard');
+      else if (container) container.innerHTML = '<p class="leaderboard-empty">اتصل بالإنترنت لعرض ترتيب اللاعبين</p>';
     }
-
-    function submitScoreToLeaderboard(gameName, scoreValue) {
-      if (!currentUser) return;
-
-      if (gameName === 'memory') {
-        const currentBest = globalLeaderboard.memory ? globalLeaderboard.memory.score : 999999;
-        if (scoreValue < currentBest) {
-          globalLeaderboard.memory = { name: currentUser, score: scoreValue };
-          if (typeof socket !== 'undefined' && socket.connected) {
-            socket.emit("update_leaderboard", globalLeaderboard);
-          }
-        }
-      } else {
-        if (!globalLeaderboard[gameName] || scoreValue > globalLeaderboard[gameName].score) {
-          globalLeaderboard[gameName] = { name: currentUser, score: scoreValue };
-          if (typeof socket !== 'undefined' && socket.connected) {
-            socket.emit("update_leaderboard", globalLeaderboard);
-          }
-        }
+    function closeLeaderboard() { closeFullscreenModal('leaderboard-modal'); }
+    function renderLeaderboardContent() {
+      const container = document.getElementById('leaderboard-list-content'); if (!container) return;
+      if (!isCitizenUser) { container.innerHTML = '<p class="leaderboard-empty">لوحة الصدارة متاحة للمواطنين المسجلين فقط.</p>'; return; }
+      const labels = { clicker:'⚡ النقر الخاطف', bird:'🐦 Flappy Bird', dino:'🦖 الديناصور', memory:'🧠 مطابقة الرموز', sequence:'🧩 تسلسل الذاكرة', math:'🧮 سباق الحساب' };
+      const playerLabel = p => appEnglish() ? (CITIZEN_EN_NAMES[p.user] || p.name) : p.name;
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      let html = `<div class="leaderboard-tabs"><b>بطولة الأسبوع · ${esc(playerLeaderboardState.week || '')}</b></div><div class="leaderboard-ranking">`;
+      const weekly = playerLeaderboardState.weekly || [];
+      html += weekly.length ? weekly.map((p,i)=>`<div class="rank-row"><span class="rank-number">${i+1}</span><b>${esc(playerLabel(p))}</b><strong>${p.score} نقطة</strong></div>`).join('') : '<p class="leaderboard-empty">لا توجد نتائج في بطولة هذا الأسبوع بعد.</p>';
+      html += '</div><h4 class="leaderboard-subtitle">أفضل اللاعبين حسب اللعبة</h4>';
+      for (const [game,label] of Object.entries(labels)) {
+        const rows = playerLeaderboardState.games?.[game] || [];
+        html += `<section class="leaderboard-game"><h4>${label}</h4>` + (rows.length ? rows.slice(0,10).map((p,i)=>`<div class="rank-row"><span class="rank-number">${i+1}</span><b>${esc(playerLabel(p))}</b><strong>${p.score}${game==='memory'?' ث':' نقطة'}</strong></div>`).join('') : '<p class="leaderboard-empty">لا توجد نتائج مسجلة بعد.</p>') + '</section>';
       }
+      html += `<section class="leaderboard-game"><h4>🎯 التحدي اليومي · ${esc(playerLeaderboardState.day || '')}</h4>` + ((playerLeaderboardState.daily||[]).length ? playerLeaderboardState.daily.slice(0,10).map((p,i)=>`<div class="rank-row"><span class="rank-number">${i+1}</span><b>${esc(playerLabel(p))}</b><strong>${p.score} نقطة</strong></div>`).join('') : '<p class="leaderboard-empty">لم يسجل أحد نتيجة اليوم بعد.</p>') + '</section>';
+      container.innerHTML = html;
+    }
+    function beginGameScoreSession(gameName){ if(isCitizenUser && typeof socket!=='undefined' && socket.connected) socket.emit('game_session_start',{game:gameName}); }
+    function submitScoreToLeaderboard(gameName, scoreValue) {
+      if (!isCitizenUser || !currentUser || currentUser === 'الضيف' || !Number.isFinite(Number(scoreValue))) return;
+      if (typeof socket !== 'undefined' && socket.connected) socket.emit('submit_game_score', { game:gameName, score:Math.floor(Number(scoreValue)) }, res => { if (!res?.ok && res?.error) console.warn('Score rejected:', res.error); });
     }
 
     let clickCount = 0;
@@ -1926,6 +1948,7 @@ localStorage.removeItem('rg_dm_token');
       const scoreEl = document.getElementById('clicker-score');
 
       if (!isPlayingClicker) {
+        beginGameScoreSession('clicker');
         isPlayingClicker = true;
         clickCount = 0;
         scoreEl.innerText = clickCount;
@@ -1934,7 +1957,7 @@ localStorage.removeItem('rg_dm_token');
         clickTimer = setTimeout(() => {
           isPlayingClicker = false;
           btn.innerText = "إعادة التحدي 🔄";
-          alert(`انتهى الوقت! عدد النقرات: ${clickCount}`);
+          alert(appEnglish() ? `Time is up! Total taps: ${clickCount}` : `انتهى الوقت! عدد النقرات: ${clickCount}`);
           submitScoreToLeaderboard('clicker', clickCount);
         }, 15000);
       } else {
@@ -1974,6 +1997,7 @@ localStorage.removeItem('rg_dm_token');
 
     function flipMemoryCard(card) {
       if (!memoryStartTime) {
+        beginGameScoreSession('memory');
         memoryStartTime = Date.now();
         memoryTimerInterval = setInterval(() => {
           elapsedTime = Math.floor((Date.now() - memoryStartTime) / 1000);
@@ -2026,12 +2050,49 @@ localStorage.removeItem('rg_dm_token');
         (playerChoice === 'scissors' && computerChoice === 'paper')
       ) {
         resultText += "لقد فزت! 🎉";
-        submitScoreToLeaderboard('rps', 1);
+
       } else {
         resultText += "خسرت، حاول مجدداً! ❌";
       }
       document.getElementById('rps-result').innerText = resultText;
     }
+
+    function showGame(gameType) {
+      const ids = ['clicker','sequence','math','memory','rps','arcade'];
+      ids.forEach(id => { const el=document.getElementById('game-'+id); if(el) el.style.display = id===gameType ? 'block':'none'; });
+      const panel=document.getElementById('game-panels'); if(panel) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      if(gameType==='memory' && !document.querySelector('#memory-board .memory-card')) initMemoryGame();
+    }
+    function closeGamePanel(){ document.querySelectorAll('#game-panels .game-panel').forEach(el=>el.style.display='none'); }
+
+    // New offline game: four-pad sequence memory with progressive stages.
+    let sequenceOrder=[], sequenceInput=[], sequenceLevel=1, sequencePoints=0, sequenceLocked=false;
+    const sequencePads=()=>Array.from(document.querySelectorAll('#sequence-grid button'));
+    const sequenceWait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    async function startSequenceGame(){ beginGameScoreSession('sequence'); sequenceOrder=[];sequenceInput=[];sequenceLevel=1;sequencePoints=0;sequenceLocked=false; document.getElementById('sequence-start').textContent='اعرض التسلسل'; await playSequenceStage(); }
+    async function playSequenceStage(){
+      sequenceLocked=true;sequenceInput=[];document.getElementById('sequence-level').textContent=sequenceLevel;document.getElementById('sequence-score').textContent=sequencePoints;document.getElementById('sequence-status').textContent='احفظ الأضواء بالترتيب...';
+      sequenceOrder=Array.from({length:sequenceLevel+2},()=>Math.floor(Math.random()*4)); await sequenceWait(450);
+      for(const n of sequenceOrder){const b=sequencePads()[n];b.classList.add('active');await sequenceWait(430);b.classList.remove('active');await sequenceWait(180);}
+      sequenceLocked=false;document.getElementById('sequence-status').textContent='دورك! أعد التسلسل بالترتيب';
+    }
+    sequencePads().forEach((b)=>b.addEventListener('click',async()=>{if(sequenceLocked||!sequenceOrder.length)return;const n=Number(b.dataset.pad);b.classList.add('active');setTimeout(()=>b.classList.remove('active'),160);const i=sequenceInput.length;if(n!==sequenceOrder[i]){sequenceLocked=true;document.getElementById('sequence-status').textContent='انتهت المحاولة! نتيجتك '+sequencePoints;document.getElementById('sequence-start').textContent='العب من جديد';submitScoreToLeaderboard('sequence',sequencePoints);return;}sequenceInput.push(n);if(sequenceInput.length===sequenceOrder.length){sequencePoints+=sequenceLevel*10;sequenceLevel++;document.getElementById('sequence-score').textContent=sequencePoints;await sequenceWait(400);playSequenceStage();}}));
+
+    // New offline game: 30-second arithmetic sprint.
+    let mathScore=0,mathTime=30,mathTimer=null,mathActive=false,mathAnswer=0;
+    function nextMathQuestion(){const a=2+Math.floor(Math.random()*19),b=2+Math.floor(Math.random()*12),op=Math.random()<.5?'×':'+';mathAnswer=op==='×'?a*b:a+b;document.getElementById('math-question').textContent=`${a} ${op} ${b} = ؟`;const opts=new Set([mathAnswer]);while(opts.size<4)opts.add(Math.max(0,mathAnswer+Math.floor(Math.random()*19)-9));document.getElementById('math-answers').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button onclick="answerMath(${v},this)">${v}</button>`).join('');}
+    function startMathGame(){beginGameScoreSession('math');clearInterval(mathTimer);mathScore=0;mathTime=30;mathActive=true;document.getElementById('math-score').textContent='0';document.getElementById('math-time').textContent='30';document.getElementById('math-start').disabled=true;nextMathQuestion();mathTimer=setInterval(()=>{mathTime--;document.getElementById('math-time').textContent=mathTime;if(mathTime<=0){clearInterval(mathTimer);mathActive=false;document.getElementById('math-question').textContent='انتهى الوقت! نتيجتك '+mathScore;document.getElementById('math-answers').innerHTML='';document.getElementById('math-start').disabled=false;document.getElementById('math-start').textContent='العب مجدداً';submitScoreToLeaderboard('math',mathScore);}},1000);}
+    function answerMath(value,button){if(!mathActive)return;if(Number(value)===mathAnswer){mathScore+=10;document.getElementById('math-score').textContent=mathScore;button.classList.add('correct');}else{button.classList.add('wrong');mathTime=Math.max(0,mathTime-2);document.getElementById('math-time').textContent=mathTime;}nextMathQuestion();}
+
+    // Deterministic daily challenge: same questions for all players on the same UTC day.
+    let dailyQuestions=[],dailyIndex=0,dailyScore=0,dailySeconds=60,dailyTimer=null,dailyActive=false;
+    function dailySeed(){return new Date().toISOString().slice(0,10).split('-').join('');}
+    function makeDailyQuestions(){let seed=Number(dailySeed());const rand=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};return Array.from({length:10},()=>{const a=4+Math.floor(rand()*16),b=2+Math.floor(rand()*12),mul=rand()>.45;const answer=mul?a*b:a+b;const choices=new Set([answer]);while(choices.size<4)choices.add(Math.max(1,answer+Math.floor(rand()*17)-8));return {q:`${a} ${mul?'×':'+'} ${b} = ؟`,answer,choices:[...choices].sort((x,y)=>x-y)};});}
+    function startDailyChallenge(){if(isCitizenUser&&socket?.connected)socket.emit('daily_challenge_start');clearInterval(dailyTimer);dailyQuestions=makeDailyQuestions();dailyIndex=0;dailyScore=0;dailySeconds=60;dailyActive=true;document.getElementById('daily-start-btn').hidden=true;document.getElementById('daily-challenge-play').hidden=false;document.getElementById('daily-challenge-status').textContent='التحدي جارٍ';renderDailyQuestion();dailyTimer=setInterval(()=>{dailySeconds--;document.getElementById('daily-time-left').textContent=dailySeconds;if(dailySeconds<=0)finishDailyChallenge();},1000);}
+    function renderDailyQuestion(){const q=dailyQuestions[dailyIndex];if(!q){finishDailyChallenge();return;}document.getElementById('daily-question-count').textContent=`السؤال ${dailyIndex+1} / 10`;document.getElementById('daily-question').textContent=q.q;document.getElementById('daily-answers').innerHTML=q.choices.map(v=>`<button onclick="answerDailyChallenge(${v})">${v}</button>`).join('');document.getElementById('daily-progress-fill').style.width=(dailyIndex*10)+'%';}
+    function answerDailyChallenge(v){if(!dailyActive)return;if(Number(v)===dailyQuestions[dailyIndex].answer)dailyScore+=10;dailyIndex++;renderDailyQuestion();}
+    function finishDailyChallenge(){if(!dailyActive)return;dailyActive=false;clearInterval(dailyTimer);document.getElementById('daily-question').textContent=`انتهى التحدي · ${dailyScore} / 100 نقطة`;document.getElementById('daily-answers').innerHTML='';document.getElementById('daily-progress-fill').style.width='100%';document.getElementById('daily-challenge-status').textContent=`نتيجتك اليوم: ${dailyScore} نقطة`;document.getElementById('daily-start-btn').hidden=false;document.getElementById('daily-start-btn').textContent='إعادة المحاولة';if(isCitizenUser&&socket?.connected)socket.emit('submit_daily_challenge',{day:dailySeed().replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3'),score:dailyScore});}
+    document.getElementById('daily-challenge-date').textContent=new Date().toLocaleDateString(localStorage.getItem('app_language')==='en'?'en':'ar',{day:'numeric',month:'short'});
 
     function sendComplaintEmail() {
       const text = document.getElementById('complaint-text').value.trim();
@@ -2298,6 +2359,7 @@ localStorage.removeItem('rg_dm_token');
     }
 
     function startGame() {
+        beginGameScoreSession(currentGame);
         score = 0; updateScore(); overlay.style.display = 'none'; isRunning = true;
         if (currentGame === 'bird') initBird(); else initDino();
         if (gameLoop) cancelAnimationFrame(gameLoop);
@@ -2361,11 +2423,12 @@ localStorage.removeItem('rg_dm_token');
       hideLoadingMessage(); 
 
       requestChatHistory("public");
-      socket.emit("fetch_leaderboard");
+      if (isCitizenUser) socket.emit("fetch_leaderboard");
 
       if (isCitizenUser && typeof authenticatePrivate === 'function') {
         authenticatePrivate(ok => {
           if (!ok) return;
+          socket.emit('fetch_leaderboard');
           const token = (typeof cachedFcmToken !== 'undefined' && cachedFcmToken) || window.savedFcmToken;
           if (token) socket.emit('register_fcm_token', { token });
           syncExistingBrowserPush();
@@ -2377,12 +2440,7 @@ localStorage.removeItem('rg_dm_token');
       console.log("محاولة الاتصال بالسيرفر جارية...", err);
     });
 
-    socket.on("update_leaderboard_state", (serverLeaderboard) => {
-      if (serverLeaderboard) {
-        globalLeaderboard = serverLeaderboard;
-        renderLeaderboardContent();
-      }
-    });
+    socket.on('player_leaderboard_state', data => { if (data && isCitizenUser) { playerLeaderboardState = data; renderLeaderboardContent(); } });
 
     socket.on("update_streak_state", (streak) => {
       const streakEl = document.getElementById("streak-counter");
@@ -2674,7 +2732,7 @@ socket.on('user_stop_typing', data => { if(!data?.type)return;const set=typingUs
 
       if (!grouped || !isMe) {
         const meta = document.createElement('div'); meta.className = 'chat-message-meta';
-        const sender = document.createElement('strong'); sender.className = 'chat-sender'; sender.textContent = isMe ? 'أنت' : (data.sender || 'مواطن');
+        const sender = document.createElement('strong'); sender.className = 'chat-sender'; sender.textContent = isMe ? ((localStorage.getItem('app_language') || 'ar') === 'en' ? 'You' : 'أنت') : (data.sender || 'مواطن');
         const time = document.createElement('span'); time.textContent = new Date(data.createdAt || Date.now()).toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
         meta.append(sender, time);
         if (data.editedAt) { const edited = document.createElement('span'); edited.className = 'chat-edited'; edited.textContent = 'معدّلة'; meta.appendChild(edited); }
@@ -3084,16 +3142,103 @@ const APP_TRANSLATIONS={
 'الاسم الثلاثي (مطلوب)':'Full name (required)','سبب الطلب والخبرات...':'Reason for request and experience…','إرسال الطلب':'Submit request',
 'إرفاق صورة':'Attach image','تعديل الرسالة':'Edit message','رسالة صوتية':'Voice message','من شاهد الرسالة؟':'Who viewed this message?',
 'حسابات المملكة الربطخشاوية':'Kingdom social accounts','حسابك وتفضيلاتك':'Account & Preferences',
-'المملكة الربطخشاوية':'The Rabatghash Kingdom','مجتمع واحد، تاريخ واحد، راية واحدة':'One community, one history, one banner','اسم المستخدم':'Username','كود المرور الخاص':'Access code','دخول المواطنين':'Citizen login','دخول كضيف 👤':'Continue as guest 👤','اسم المستخدم أو الكود غير صحيح!':'Incorrect username or access code!','مرحباً بك 👋':'Welcome 👋','مواطن':'Citizen','خروج':'Log out','ديوان المملكة':'Kingdom portal','مساحتك الرسمية في المملكة الإسلامية الربطخشاوية':'Your official space in the Islamic Rabatghash Kingdom','الخدمات المتاحة:':'Available services:','التقديم على الجواز الربطخشاوي':'Apply for a Rabatghash passport','طلب إصدار أو تجديد الجواز الرسمي':'Request a new or renewed official passport','الشكاوى والمقترحات':'Complaints and suggestions','مراسلة الإدارة عبر البريد الإلكتروني مباشرة':'Contact the administration directly by email','طلب الانضمام':'Request to join','تفاصيل الطلب':'Request details','ميدان التحديات':'Challenge arena','تحدى أصدقاءك وحقق أفضل النتائج وسجلها في لوحة الصدارة':'Challenge your friends, achieve top scores and appear on the leaderboard','تحدي النقر⚡':'Tap challenge ⚡','الذاكرة🧠':'Memory 🧠','حجر ورقة مقص✊':'Rock Paper Scissors ✊','الصدارة🏆':'Leaderboard 🏆','اضغط أكبر عدد من المرات خلال 15 ثانية!':'Tap as many times as possible in 15 seconds!','ابدأ التحدي!':'Start challenge!','طابق الرموز المتشابهة! (الوقت: 0 ثانية)':'Match the identical symbols! (Time: 0 seconds)','إعادة اللعبة':'Restart game','اختر سلاحك لتحدي النظام:':'Choose your move to challenge the system:','الديناصور والطيور':'Dinosaur and birds','النقاط:':'Score:','أعلى نتيجة:':'Best score:','اضغط للقفز وتفادي العقبات':'Tap to jump and avoid obstacles','ابدأ اللعب':'Start playing','مجالس المملكة':'Kingdom councils','تواصل مع أبناء المملكة وانضم للمجالس المباشرة':'Connect with community members and join live councils','دردشة المملكة المباشرة':'Kingdom live chat','المجلس العام لجميع المواطنين (شاشة كاملة وإرسال صور)':'Public council for all citizens (full screen and image sharing)','شات مجلس الشورى الخاص':'Private Shura Council chat','مخصص لأعضاء المجلس الاربعة فقط (مغلق ومحمي)':'For the four council members only (private and protected)','المحادثات الخاصة':'Private conversations','محادثاتك مع المواطنين — تظهر هنا مباشرة':'Your conversations with citizens appear here','سجّل الدخول كمواطن لعرض المحادثات':'Log in as a citizen to view conversations','الأذكار اليومية':'Daily remembrances','وردك من الذكر والطمأنينة؛ أذكار الصباح والمساء وأذكار متنوعة في مكان واحد.':'Daily words of remembrance and peace: morning, evening and other remembrances in one place.','اسم العضو':'Member name','المنصب':'Position','الأصل:':'Origin:','الإقامة:':'Residence:','سنة الانضمام:':'Year joined:','السمعة:':'Reputation:','الأوسمة والانجازات:':'Honors and achievements:','السيرة التاريخية داخل المملكة:':'History within the Kingdom:','الاسم الكامل للمتقدم:':'Applicant full name:','إرسال الطلب عبر البريد':'Send request by email','نص الرسالة أو الشكوى:':'Message or complaint:','إرسال عبر البريد الإلكتروني':'Send by email','تويتر: @RabatghashEN':'X: @RabatghashEN','إنستغرام: @rabatghash':'Instagram: @rabatghash','تيك توك: @rabatghash':'TikTok: @rabatghash','إرسال الطلب':'Submit request','أهلاً بك في الدردشة العامة للمملكة 👑':'Welcome to the Kingdom public chat 👑','مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️':'Welcome, respected Shura Council members 🏛️','الرد على الرسالة':'Reply to message','نسخ النص':'Copy text','حذف الرسالة':'Delete message','أفضل النتائج المسجلة للمواطنين والزوار:':'Top scores recorded by citizens and guests:','إغلاق ✕':'Close ✕','الاسم الثلاثي (مطلوب)':'Full name (required)','سبب الطلب والخبرات...':'Reason for request and experience…','الرسالة':'Message'
+'المملكة الربطخشاوية':'The Rabatghash Kingdom','مجتمع واحد، تاريخ واحد، راية واحدة':'One community, one history, one banner','اسم المستخدم':'Username','كود المرور الخاص':'Access code','دخول المواطنين':'Citizen login','دخول كضيف 👤':'Continue as guest 👤','اسم المستخدم أو الكود غير صحيح!':'Incorrect username or access code!','مرحباً بك 👋':'Welcome 👋','مواطن':'Citizen','خروج':'Log out','ديوان المملكة':'Kingdom portal','مساحتك الرسمية في المملكة الإسلامية الربطخشاوية':'Your official space in the Islamic Rabatghash Kingdom','الخدمات المتاحة:':'Available services:','التقديم على الجواز الربطخشاوي':'Apply for a Rabatghash passport','طلب إصدار أو تجديد الجواز الرسمي':'Request a new or renewed official passport','الشكاوى والمقترحات':'Complaints and suggestions','مراسلة الإدارة عبر البريد الإلكتروني مباشرة':'Contact the administration directly by email','طلب الانضمام':'Request to join','تفاصيل الطلب':'Request details','ميدان التحديات':'Challenge arena','تحدى أصدقاءك وحقق أفضل النتائج وسجلها في لوحة الصدارة':'Challenge your friends, achieve top scores and appear on the leaderboard','تحدي النقر⚡':'Tap challenge ⚡','الذاكرة🧠':'Memory 🧠','حجر ورقة مقص✊':'Rock Paper Scissors ✊','الصدارة🏆':'Leaderboard 🏆','اضغط أكبر عدد من المرات خلال 15 ثانية!':'Tap as many times as possible in 15 seconds!','ابدأ التحدي!':'Start challenge!','طابق الرموز المتشابهة! (الوقت: 0 ثانية)':'Match the identical symbols! (Time: 0 seconds)','إعادة اللعبة':'Restart game','· النقاط':'· Points','🏆 لوحة صدارة اللاعبين':'🏆 Player Leaderboard','اضغط أكبر عدد ممكن خلال 15 ثانية':'Tap as many times as possible in 15 seconds','اختر سلاحك لتحدي النظام:':'Choose your move to challenge the system:','الديناصور والطيور':'Dinosaur and birds','النقاط:':'Score:','أعلى نتيجة:':'Best score:','اضغط للقفز وتفادي العقبات':'Tap to jump and avoid obstacles','ابدأ اللعب':'Start playing','مجالس المملكة':'Kingdom councils','تواصل مع أبناء المملكة وانضم للمجالس المباشرة':'Connect with community members and join live councils','دردشة المملكة المباشرة':'Kingdom live chat','المجلس العام لجميع المواطنين (شاشة كاملة وإرسال صور)':'Public council for all citizens (full screen and image sharing)','شات مجلس الشورى الخاص':'Private Shura Council chat','مخصص لأعضاء المجلس الاربعة فقط (مغلق ومحمي)':'For the four council members only (private and protected)','المحادثات الخاصة':'Private conversations','محادثاتك مع المواطنين — تظهر هنا مباشرة':'Your conversations with citizens appear here','سجّل الدخول كمواطن لعرض المحادثات':'Log in as a citizen to view conversations','الأذكار اليومية':'Daily remembrances','وردك من الذكر والطمأنينة؛ أذكار الصباح والمساء وأذكار متنوعة في مكان واحد.':'Daily words of remembrance and peace: morning, evening and other remembrances in one place.','اسم العضو':'Member name','المنصب':'Position','الأصل:':'Origin:','الإقامة:':'Residence:','سنة الانضمام:':'Year joined:','السمعة:':'Reputation:','الأوسمة والانجازات:':'Honors and achievements:','السيرة التاريخية داخل المملكة:':'History within the Kingdom:','الاسم الكامل للمتقدم:':'Applicant full name:','إرسال الطلب عبر البريد':'Send request by email','نص الرسالة أو الشكوى:':'Message or complaint:','إرسال عبر البريد الإلكتروني':'Send by email','تويتر: @RabatghashEN':'X: @RabatghashEN','إنستغرام: @rabatghash':'Instagram: @rabatghash','تيك توك: @rabatghash':'TikTok: @rabatghash','إرسال الطلب':'Submit request','أهلاً بك في الدردشة العامة للمملكة 👑':'Welcome to the Kingdom public chat 👑','مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️':'Welcome, respected Shura Council members 🏛️','الرد على الرسالة':'Reply to message','نسخ النص':'Copy text','حذف الرسالة':'Delete message','أفضل النتائج المسجلة للمواطنين والزوار:':'Top scores recorded by citizens and guests:','إغلاق ✕':'Close ✕','الاسم الثلاثي (مطلوب)':'Full name (required)','سبب الطلب والخبرات...':'Reason for request and experience…','الرسالة':'Message'
 };
-function applyAppLanguage(language){const lang=language==='en'?'en':'ar';const root=document.documentElement;root.lang=lang;root.dir=lang==='en'?'ltr':'rtl';const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){if(node.parentElement?.closest('script,style'))continue;const raw=node.nodeValue;const trimmed=raw.trim();if(!trimmed)continue;if(lang==='en'&&APP_TRANSLATIONS[trimmed])node.nodeValue=raw.replace(trimmed,APP_TRANSLATIONS[trimmed]);else if(lang==='ar'){const reverse=Object.entries(APP_TRANSLATIONS).find(([,v])=>v===trimmed);if(reverse)node.nodeValue=raw.replace(trimmed,reverse[0]);}}
- document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el=>{const ar=el.dataset.placeholderAr||el.getAttribute('placeholder');if(!el.dataset.placeholderAr)el.dataset.placeholderAr=ar;if(lang==='en'&&APP_TRANSLATIONS[ar])el.placeholder=APP_TRANSLATIONS[ar];else if(lang==='ar')el.placeholder=el.dataset.placeholderAr;});
- const title=document.getElementById('language-setting-title');if(title)title.textContent=lang==='en'?'App language: English':'لغة التطبيق: العربية';const desc=document.getElementById('language-setting-desc');if(desc)desc.textContent=lang==='en'?'Switch between Arabic and English':'التبديل بين العربية والإنجليزية';
- localStorage.setItem('app_language',lang);}
+// Translation engine: keeps the original Arabic text on each node so switching back is exact.
+const APP_TRANSLATION_EXTRA={
+'أو':'Or','إدارة المظهر واللغة والحسابات الرسمية والسجلات':'Manage appearance, language, official accounts and records','إرسال الطلب عبر البريد':'Submit request by email','إرسال عبر البريد الإلكتروني':'Send by email','إعادة اللعبة':'Restart game','ابدأ التحدي!':'Start challenge!','ابدأ اللعب':'Start playing','اختر سلاحك لتحدي النظام:':'Choose your move to challenge the system:','اسم المستخدم أو الكود غير صحيح!':'Incorrect username or access code!','اضغط أكبر عدد من المرات خلال 15 ثانية!':'Tap as many times as possible in 15 seconds!','اضغط للقفز وتفادي العقبات':'Tap to jump and avoid obstacles','الأوسمة والانجازات:':'Honors and achievements:','الاسم الكامل للمتقدم:':'Applicant full name:','الخدمات المتاحة:':'Available services:','الديناصور والطيور':'Dinosaur and birds','الرد على الرسالة':'Reply to message','الصدارة🏆':'Leaderboard 🏆','المجلس العام لجميع المواطنين (شاشة كاملة وإرسال صور)':'Public council for all citizens (full screen and image sharing)','المحادثات الخاصة':'Private conversations','المملكة الربطخشاوية':'The Rabatghash Kingdom','النظام:':'System:','أنت:':'You:','أنت':'You','اختر سلاحك لتحدي النظام':'Choose your move to challenge the system','اختر اللعبة وابدأ المغامرة':'Choose a game and start the adventure','أعلى نتيجة':'Best score','إعادة اللعبة':'Restart game','تعديل الرسالة':'Editing message','إلغاء التعديل':'Cancel edit','ورد الصباح':'Morning Remembrance','ورد المساء':'Evening Remembrance','أذكار متنوعة':'Various Remembrances','مكتملة':'completed','من':'of','عرض السيرة 📜':'View profile 📜','السمعة:':'Reputation:','التكرار:':'Repeat:','تسبيح · +1':'Count · +1','إعادة':'Reset','النقاط:':'Score:','تحدى أصدقاءك وحقق أفضل النتائج وسجلها في لوحة الصدارة':'Challenge your friends, achieve top scores and appear on the leaderboard','تويتر: @RabatghashEN':'X: @RabatghashEN','حسابات المملكة الربطخشاوية':'Kingdom social accounts','حذف الرسالة':'Delete message','خروج':'Log out','دخول المواطنين':'Citizen login','دخول كضيف 👤':'Continue as guest 👤','دردشة المملكة المباشرة':'Kingdom live chat','سجّل الدخول كمواطن لعرض المحادثات':'Log in as a citizen to view conversations','سنة الانضمام:':'Year joined:','شات مجلس الشورى الخاص':'Private Shura Council chat','طابق الرموز المتشابهة! (الوقت: 0 ثانية)':'Match the identical symbols! (Time: 0 seconds)','طلب إصدار أو تجديد الجواز الرسمي':'Request a new or renewed official passport','كود المرور الخاص':'Access code','متابعة الحسابات الرسمية على المنصات':'Follow official accounts on social platforms','مجالس المملكة':'Kingdom councils','مجتمع واحد، تاريخ واحد، راية واحدة':'One community, one history, one banner','محادثاتك مع المواطنين — تظهر هنا مباشرة':'Your conversations with citizens appear here','مخصص لأعضاء المجلس الاربعة فقط (مغلق ومحمي)':'For the four Shura Council members only (private and protected)','مراسلة الإدارة عبر البريد الإلكتروني مباشرة':'Contact the administration directly by email','مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️':'Welcome, respected Shura Council members 🏛️','مزامنة الوضع الفاتح والداكن مع إعدادات الجهاز':'Sync light and dark mode with your device settings','مساحتك الرسمية في المملكة الإسلامية الربطخشاوية':'Your official space in the Islamic Rabatghash Kingdom','نص الرسالة أو الشكوى:':'Message or complaint:','وردك من الذكر والطمأنينة؛ أذكار الصباح والمساء وأذكار متنوعة في مكان واحد.':'Daily remembrance and tranquility: morning, evening and other remembrances in one place.','⚙️ حسابك وتفضيلاتك':'⚙️ Account & Preferences','🌐 حسابات المملكة الربطخشاوية':'🌐 Kingdom social accounts','🎖️ سجل السيرة الملكية والأوسمة':'🎖️ Royal history and honors','🏆 لوحة صدارة الألعاب والبطولات':'🏆 Games and tournaments leaderboard','🏛️ تقديم طلب رسمي للمملكة':'🏛️ Submit an official request','📜 التقديم على الجواز الربطخشاوي':'📜 Apply for a Rabatghash passport','📩 الشكاوى والمقترحات':'📩 Complaints and suggestions','🔔 تفعيل إشعارات المتصفح':'🔔 Enable browser notifications','السجل':'History','حفظ':'Save','تأكيد':'Confirm','بحث':'Search','تحميل':'Download','رفع صورة':'Upload image','المزيد':'More','التالي':'Next','السابق':'Previous','ابدأ':'Start','متابعة':'Continue','تم':'Done','نجاح':'Success','خطأ':'Error','تنبيه':'Notice','جار التحميل...':'Loading...','لا توجد نتائج':'No results','لا توجد رسائل':'No messages','أرسل رسالة':'Send a message','المستخدمون':'Users','النتيجة':'Result','الوقت':'Time','المستوى':'Level','المرحلة':'Stage','إعادة المحاولة':'Try again','تعذر الاتصال':'Connection failed','يرجى المحاولة لاحقاً':'Please try again later','الرجاء إدخال اسم المستخدم وكلمة المرور!':'Please enter your username and password!','لا يوجد اتصال بالسيرفر حالياً!':'No connection to the server right now!','لا يوجد اتصال بالسيرفر حالياً.':'No connection to the server right now.','الاتصال بالسيرفر غير متاح حالياً.':'The server is currently unavailable.','محاولة الاتصال بالسيرفر جارية...':'Attempting to connect to the server...','تسجيل الصوت غير مدعوم في هذا المتصفح.':'Audio recording is not supported in this browser.','تعذر إرسال الرسالة الصوتية':'Could not send the voice message','تعذر إرسال الرسالة.':'Could not send the message.','تعذر إرسال الصورة.':'Could not send the image.','تعذر الوصول إلى الميكروفون. تحقق من أذونات الموقع.':'Could not access the microphone. Check site permissions.','تعذرت قراءة الصورة.':'Could not read the image.','تعذر الاتصال':'Connection failed','لا توجد تفاعلات بعد':'No reactions yet','لا توجد رسائل':'No messages','لا توجد نتائج':'No results','لا توجد أسماء محفوظة بعد؛ اتصل بالإنترنت مرة واحدة لتحميل قائمة المواطنين':'No saved names yet. Connect to the internet once to load the citizens list.','لا توجد محادثات خاصة محفوظة بعد':'No saved private conversations yet','لسا ما حدا شاف هالرسالة.':'No one has seen this message yet.','متأكد إنك بدك تحذف هالرسالة؟ ما رح تقدر ترجعها بعد الحذف.':'Are you sure you want to delete this message? This cannot be undone.','احذف الرسالة':'Delete message','إلغاء الرد':'Cancel reply','اكتب رسالتك لأعضاء المجلس...':'Write a message to council members...','اكتب شكواك أو اقتراحك هنا...':'Write your complaint or suggestion here...','أدخل اسم المستخدم':'Enter username','أدخل كودك':'Enter your access code','الاسم الكامل':'Full name','أقسام الأذكار':'Remembrance categories','ذكر الصباح':'Morning remembrance','ذكر المساء':'Evening remembrance','ذكر مأثور':'Traditional remembrance','ذكر مطلق':'General remembrance','ذكر وتهليل':'Remembrance and praise','خيارات الرسالة':'Message options','تنزيل الصورة':'Download image','تشغيل الرسالة الصوتية':'Play voice message','صورة مرسلة':'Sent image','عدد المشاهدات:':'Views:','عدّل رسالتك ثم اضغط حفظ':'Edit your message, then tap Save','مفتوح':'Open','معدّلة':'Edited','موافق':'OK','✓ تم الإرسال':'✓ Sent','تمام':'Done','انتهت اللعبة!':'Game over!','أحسنت! فزت في لعبة الذاكرة خلال':'Well done! You won the memory game in','خسرت، حاول مجدداً! ❌':'You lost. Try again! ❌','لقد فزت! 🎉':'You won! 🎉','الرجاء اختيار صورة لا يتجاوز حجمها 4 ميغابايت.':'Please choose an image no larger than 4 MB.','يرجى اختيار صورة PNG أو JPG أو WEBP أو GIF لا يتجاوز حجمها 4 ميغابايت.':'Please choose a PNG, JPG, WEBP, or GIF image no larger than 4 MB.','تعذر تحديث ذاكرة الشات المحلية:':'Could not update the local chat cache:','بيئة المتصفح لا تدعم إشعارات Capacitor المحلية:':'This browser environment does not support Capacitor local notifications:','النظام:':'System:','أنت:':'You:','أنت':'You','تعديل الرسالة':'Editing message','إلغاء التعديل':'Cancel edit','ورد الصباح':'Morning Remembrance','ورد المساء':'Evening Remembrance','أذكار متنوعة':'Various Remembrances','مكتملة':'completed','من':'of','عرض السيرة 📜':'View profile 📜','السمعة:':'Reputation:','التكرار:':'Repeat:','تسبيح · +1':'Count · +1','إعادة':'Reset','أرسل رسالة':'Send a message','متابعة':'Continue','بحث':'Search','السجل':'History','تأكيد':'Confirm','تحميل':'Download','رفع صورة':'Upload image','التالي':'Next','السابق':'Previous','المزيد':'More','المستخدمون':'Users','النتيجة':'Result','الوقت':'Time','المستوى':'Level','المرحلة':'Stage','إعادة المحاولة':'Try again','جار التحميل...':'Loading...','تم':'Done','خطأ':'Error','تنبيه':'Notice','نجاح':'Success','حفظ':'Save','ابدأ':'Start','المؤسس':'Founder','مؤسس المجموعة الحديثة ومديرها العام، القائد الذي أرسى دعائم المملكة الربطخشاوية وقاد تنظيمها وإدارتها.':'Founder of the modern community and its director, who established the foundations of the Rabatghash Kingdom and led its organization and administration.','المواطن الصلب وحصن المملكة الحصين':'The steadfast citizen and stronghold of the Kingdom','المواطن العائد للديار':'The citizen who returned home','مواطن مخضرم ورمز الذكريات':'Veteran citizen and symbol of memories','مواطن ربطخشاوي':'Rabatghash citizen','مواطن ربطخشاوي جديد':'New Rabatghash citizen','قائد الرواشنة السابق والعائد التائب':'Former Rawashna leader who returned','مواطن المملكة العتيد':'Longstanding citizen of the Kingdom','ملك المملكة الربطخشاوية والمؤسس الحديث':'King of the Rabatghash Kingdom and modern founder','وزير الداخلية الربطخشاوي':'Rabatghash Minister of the Interior','وزير الدفاع وعرّاب الاستخبارات':'Minister of Defense and intelligence chief','مشرف في مجلس الشورى':'Shura Council moderator','انضم للمملكة عام 2024 ثم انشق لاحقاً وأسس جماعة «الرواشنة» المنافسة وقاد ضدنا أعتى الحروب كأحد أكبر أعداء المملكة، قبل أن يراجع موقفه ويعود تائباً ومستغفراً إلى أسوار المملكة الربطخشاوية في عام 2026.':'Joined the Kingdom in 2024, later broke away to establish the rival Rawashna group and led major wars against the Kingdom. In 2026, he reconsidered and returned to the Kingdom.','أحد الأعمدة الأساسية والأركان الرصينة في صفوف المملكة سابقا. عُرف بشجاعته الفائقة ودفاعه المستميت وفخره الدائم براية الربطخشاوية. عاد حديثاً في عام 2026 ليأخذ مكانه الطبيعي بين إخوانه كدرع حصين وسند لا يُشق له غبار.':'One of the Kingdom’s foundational pillars, known for exceptional courage, steadfast defense, and loyalty to its banner. He returned in 2026 to resume his place among fellow citizens.','أحد أركان المملكة وأكثر الأعضاء ثباتاً وصموداً أمام موجات التقلبات والهجر. صاحب الدور المباشر والحاسم في تحقيق النصر الإستراتيجي ضد مجموعة الرواشنة.':'One of the Kingdom’s pillars and most steadfast members. Played a direct and decisive role in securing the strategic victory against the Rawashna group.','عضو استخباراتي عمل في الخفاء، كشف عن هويته من جديد ليقود الدفاع. يعتبر الورقة الرابحة والعامل الرئيسي المشترك في كسب وحسم جميع حروب المملكة التاريخية.':'An intelligence member who worked in secrecy and later revealed his identity to lead defense. A decisive asset in the Kingdom’s historic wars.','من قدامى الأعضاء ومؤسسي الهيبة. لعب دوراً جوهرياً ومحورياً في انتصار المملكة خلال الحرب الربطخشاوية الأولى.':'One of the veteran members and founders of the Kingdom’s prestige. Played a pivotal role in its victory during the First Rabatghash War.','أحدث انضمام للمملكة في عام 2026، دخل الديار برعاية ودعوة شخصية من العضو المخضرم محمد خطيب الفلسطيني.':'The Kingdom’s newest member in 2026, welcomed through a personal invitation from veteran member Mohammad Khatib.','عضو سابق قديم غادر صفوف المملكة لفترة، ثم عاد من جديد ليكمل مسيرته بين إخوانه المواطنين.':'A former member who left the Kingdom for a time and later returned to continue his journey among fellow citizens.','عضو قديم انضم للمملكة عام 2024، شقيق وزير الداخلية مروان. دخل بدعم وواسطة مباشرة من أخيه الوزير!':'A longtime member who joined in 2024 and is the brother of Interior Minister Marwan. He joined with his brother’s direct support!','عضو قديم وصادق من الرعيل الأول، صنعت معه أجمل ذكريات المملكة التاريخية، والداعي الرسمي لأعضاء من الجيل الجديد.':'An honest early member who helped create the Kingdom’s finest memories and officially invited members of the new generation.','🦅 زعيم الرواشنة الأسبق':'🦅 Former Rawashna leader','⚔️ بطل الحرب الأولى':'⚔️ Hero of the First War','⚔️ حاسم الحروب':'⚔️ War decider','⚔️ قاهر الرواشنة':'⚔️ Conqueror of the Rawashna','⚔️ مواطن المملكة العتيد':'⚔️ Veteran citizen of the Kingdom','⚡ الخصم اللدود سابقاً':'⚡ Former fierce rival','⚡ رأس الهرم':'⚡ At the top','✨ العهد الجديد':'✨ The new era','🌑 راكون الأسوار':'🌑 Raccoon of the walls','🌟 أخ الوزير':'🌟 The minister’s brother','🌟 الجيل الذهبي':'🌟 The golden generation','🏛️ عضو شورى':'🏛️ Shura member','🏛️ قائد الشورى':'🏛️ Shura leader','👁️ ثعلب الاستخبارات':'👁️ Intelligence fox','👑 المؤسس والملك':'👑 Founder and King','📜 رفيق الذكريات':'📜 Companion of memories','📜 مخضرم الشورى':'📜 Shura veteran','📩 سفير خطيب':'📩 Khatib’s ambassador','🔄 العائد إلى الديار':'🔄 The one who returned home','🔙 التائب العائد':'🔙 The returning penitent','🛡️ الفخور الصنديد':'🛡️ The proud and steadfast','🛡️ صخرة الثبات':'🛡️ Rock of stability','🛡️ وفيّ المملكة':'🛡️ Loyal to the Kingdom','🤝 واسطة ملكية':'🤝 Royal connection'
+};
+Object.assign(APP_TRANSLATIONS,APP_TRANSLATION_EXTRA);
+Object.assign(APP_TRANSLATIONS, {
+'مركز التحديات':'Challenge Hub','ساحة اللعب':'PLAY ARENA','العب، تطوّر، وتصدّر ترتيب المواطنين. جميع الألعاب تعمل دون اتصال.':'Play, improve, and climb the citizens’ rankings. All games work offline.','ألعاب':'Games','تحدٍ يومي':'Daily challenge','اللعب محلياً':'Offline play','تحدي اليوم':'TODAY’S CHALLENGE','اختبار الذكاء اليومي':'Daily Brain Test','10 أسئلة حسابية سريعة. حاول تحصد أعلى عدد من النقاط قبل انتهاء الوقت.':'10 quick math questions. Score as many points as possible before time runs out.','10 أسئلة · 60 ثانية':'10 questions · 60 seconds','ابدأ التحدي':'Start challenge','اختر لعبتك':'Choose your game','الألعاب المتاحة':'Available games','تقدمك يُحفظ على جهازك':'Your progress is saved on this device','سرعة':'SPEED','تركيز':'FOCUS','مواجهة':'DUEL','أركيد':'ARCADE','جديدة':'NEW','النقر الخاطف':'Rapid Tap','15 ثانية لاختبار سرعة استجابتك':'15 seconds to test your reflexes','تسلسل الذاكرة':'Memory Sequence','احفظ ترتيب الأضواء واجتز المراحل':'Memorize the lights sequence and clear the stages','سباق الحساب':'Math Sprint','حل أكبر عدد من المسائل خلال 30 ثانية':'Solve as many problems as possible in 30 seconds','مطابقة الرموز':'Symbol Match','اكشف الأزواج بأقل وقت ممكن':'Find matching pairs in the shortest time','حجر ورقة مقص':'Rock Paper Scissors','تغلّب على خصمك الافتراضي':'Defeat your virtual opponent','عالم الأركيد':'Arcade World','Flappy Bird وتحدي الديناصور':'Flappy Bird and Dino challenge','العب الآن ↗':'Play now ↗','موسم المنافسة':'COMPETITION SEASON','بطولة الأسبوع 🏆':'Weekly Tournament 🏆','اجمع أفضل نتائجك خلال الأسبوع وتنافس مع بقية المواطنين.':'Combine your best scores this week and compete with other citizens.','عرض الترتيب ↗':'View rankings ↗','لوحة صدارة اللاعبين':'Player Leaderboard','عرض الترتيب الكامل ←':'View full rankings ←','ابدأ المرحلة الأولى':'Start Stage 1','شاهد التسلسل ثم أعده بالترتيب':'Watch the sequence, then repeat it in order','المرحلة':'Stage','النقاط':'Points','دورك! أعد التسلسل بالترتيب':'Your turn! Repeat the sequence','احفظ الأضواء بالترتيب...':'Memorize the lights in order...','انتهت المحاولة!':'Run over!','ابدأ اللعب':'Start game','30 ثانية · اختر الإجابة الصحيحة':'30 seconds · Choose the correct answer','اضغط ابدأ':'Press Start','العب مجدداً':'Play again','انتهى الوقت!':'Time is up!','ترتيب اللاعبين المواطنين · أفضل النتائج والبطولة الأسبوعية':'Citizen player rankings · Best scores and weekly tournament','بطولة الأسبوع':'Weekly Tournament','أفضل اللاعبين حسب اللعبة':'Top players by game','لا توجد نتائج في بطولة هذا الأسبوع بعد.':'No results in this week’s tournament yet.','لا توجد نتائج مسجلة بعد.':'No scores recorded yet.','التحدي اليومي':'Daily Challenge','لم يسجل أحد نتيجة اليوم بعد.':'No one has submitted a score today yet.','لوحة الصدارة متاحة للمواطنين المسجلين فقط.':'The leaderboard is available to registered citizens only.','اتصل بالإنترنت لعرض ترتيب اللاعبين':'Connect to the internet to view player rankings','جارٍ تحميل ترتيب اللاعبين...':'Loading player rankings...','نقطة':'points','طابق الرموز المتشابهة! (الوقت: 0 ثانية)':'Match the identical symbols! (Time: 0 seconds)','تعادل! 🤝':'It’s a draw! 🤝','لقد فزت! 🎉':'You won! 🎉','خسرت، حاول مجدداً! ❌':'You lost, try again! ❌','النظام':'System','أنت':'You','انتهى التحدي':'Challenge complete','نتيجتك اليوم':'Your score today','السؤال':'Question','ث':'s','مظهر التطبيق':'App appearance','اختر السمة المناسبة لعينيك وجهازك':'Choose the appearance that suits your eyes and device','أسود OLED':'OLED black','أسود حقيقي وموفّر لشاشات OLED':'True black, ideal for OLED screens','كحلي':'Navy','كحلي هادئ بلمسات زرقاء':'Calm navy with blue accents','حسب الجهاز':'System default','أبيض أو أسود تلقائياً حسب إعدادات الجهاز':'Automatically switches between white and black based on your device','التحدي جارٍ':'Challenge in progress','انتهت المحاولة!':'Game over!','نتيجتك':'Your score','اعرض التسلسل':'Show sequence','احفظ الأضواء بالترتيب...':'Memorize the lights in the order shown...','دورك! أعد التسلسل بالترتيب':'Your turn! Repeat the sequence in order','العب من جديد':'Play again','إعادة التحدي 🔄':'Restart challenge 🔄','انقر بأسرع ما يمكن! ⚡':'Tap as fast as you can! ⚡','العب مجدداً':'Play again','انتهى الوقت!':'Time is up!','ابدأ التحدي':'Start challenge','إعادة المحاولة':'Try again','نقطة':'points'
+});
+
+const APP_DYNAMIC_TRANSLATIONS=[
+  [/^(\d+) أشخاص يكتبون الآن$/, '$1 people are typing'],
+  [/^(\d+) شخص يكتب الآن$/, '$1 person is typing'],
+  [/^(.+) و (.+) يكتبان الآن$/, '$1 and $2 are typing'],
+  [/^أهلاً (.+) 👋$/, 'Hello $1 👋'],
+  [/^الرد على (.+)$/, 'Reply to $1'],
+  [/^عدد المشاهدات: (\d+)$/, 'Views: $1'],
+  [/^👁️ شاهده (\d+)$/, '👁️ Seen by $1'],
+  [/^👁️ شاهده (.+)$/, '👁️ Seen by $1'],
+  [/^طابق الرموز المتشابهة! \(الوقت: (\d+) ثانية\)$/, 'Match the identical symbols! (Time: $1 seconds)'],
+  [/^أحسنت! فزت في لعبة الذاكرة خلال (\d+) ثانية 🎉$/, 'Well done! You won the memory game in $1 seconds 🎉'],
+  [/^تم الاتصال بالسيرفر بنجاح، رقم الجلسة: (.+)$/, 'Connected to the server. Session ID: $1'],
+  [/^تعذر تحديث ذاكرة الشات المحلية: (.+)$/, 'Could not update the local chat cache: $1'],
+  [/^انتهى التحدي · (\d+) \/ 100 نقطة$/, 'Challenge complete · $1 / 100 points'],
+  [/^نتيجتك اليوم: (\d+) نقطة$/, 'Your score today: $1 points'],
+  [/^انتهى الوقت! نتيجتك (\d+)$/, 'Time is up! Your score: $1'],
+  [/^انتهت المحاولة! نتيجتك (\d+)$/, 'Game over! Your score: $1'],
+  [/^السؤال (\d+) \/ 10$/, 'Question $1 / 10'],
+  [/^(\d+) ([×+]) (\d+) = ؟$/, '$1 $2 $3 = ?'],
+  [/^المرحلة (\d+)$/, 'Stage $1'],
+  [/^انتهى الوقت! عدد النقرات: (\d+)$/, 'Time is up! Total taps: $1'],
+  [/^طابق الرموز المتشابهة! \(الوقت: (\d+) ثانية\)$/, 'Match the identical symbols! (Time: $1 seconds)'],
+  [/^أحسنت! فزت في لعبة الذاكرة خلال (\d+) ثانية 🎉$/, 'Well done! You won the memory game in $1 seconds 🎉'],
+  [/^أنت: (.+) \| النظام: (.+) -> (.*)$/, 'You: $1 | System: $2 -> $3']
+];
+function translateAppString(value){
+  if(Object.prototype.hasOwnProperty.call(APP_TRANSLATIONS,value))return APP_TRANSLATIONS[value];
+  for(const [pattern,replacement] of APP_DYNAMIC_TRANSLATIONS){if(pattern.test(value))return value.replace(pattern,replacement);}
+  return null;
+}
+const APP_TEXT_ATTRS=['placeholder','title','aria-label','alt'];
+function translateAppNode(node,lang){
+  if(!node || node.nodeType!==Node.TEXT_NODE || !node.nodeValue.trim()) return;
+  const parent=node.parentElement;
+  if(parent?.closest('script,style,code,pre,[data-no-translate]')) return;
+  if(node.__appArabicOriginal===undefined){node.__appArabicOriginal=node.nodeValue;}
+  const original=node.__appArabicOriginal;
+  const trimmed=original.trim();
+  if(lang==='ar'){if(node.nodeValue!==original)node.nodeValue=original;return;}
+  const translated=translateAppString(trimmed);
+  if(translated){const leading=original.match(/^\s*/)?.[0]||'';const trailing=original.match(/\s*$/)?.[0]||'';node.nodeValue=leading+translated+trailing;}
+}
+function translateAppElementAttributes(root,lang){
+  const elements=[];
+  if(root.nodeType===Node.ELEMENT_NODE)elements.push(root);
+  if(root.querySelectorAll)elements.push(...root.querySelectorAll('*'));
+  for(const el of elements){
+    for(const attr of APP_TEXT_ATTRS){
+      if(!el.hasAttribute(attr))continue;
+      const key='__appOriginal_'+attr;
+      if(el[key]===undefined)el[key]=el.getAttribute(attr);
+      const original=el[key];
+      if(lang==='ar'){if(el.getAttribute(attr)!==original)el.setAttribute(attr,original);}
+      else {const translated=translateAppString(original);if(translated && el.getAttribute(attr)!==translated)el.setAttribute(attr,translated);}
+    }
+  }
+}
+function translateAppTree(root,lang){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;while((node=walker.nextNode()))translateAppNode(node,lang);
+  translateAppElementAttributes(root,lang);
+}
+function applyAppLanguage(language){
+  const lang=language==='en'?'en':'ar';
+  const root=document.documentElement;root.lang=lang;root.dir=lang==='en'?'ltr':'rtl';
+  translateAppTree(document.body,lang);
+  const title=document.getElementById('language-setting-title');if(title)title.textContent=lang==='en'?'App language: English':'لغة التطبيق: العربية';
+  const desc=document.getElementById('language-setting-desc');if(desc)desc.textContent=lang==='en'?'Switch between Arabic and English':'التبديل بين العربية والإنجليزية';
+  const themeTitle=document.getElementById('theme-setting-title');if(themeTitle)themeTitle.textContent=lang==='en'?'App appearance':'مظهر التطبيق';
+  const themeDesc=document.getElementById('theme-setting-desc');if(themeDesc){const mode=localStorage.getItem('theme_mode')||'auto';themeDesc.textContent=lang==='en'?(mode==='oled'?'OLED black selected':mode==='navy'?'Navy selected':'Following device appearance'):(mode==='oled'?'تم اختيار الأسود OLED':mode==='navy'?'تم اختيار الكحلي':'يتبع مظهر الجهاز');}
+  const dailyDate=document.getElementById('daily-challenge-date');if(dailyDate)dailyDate.textContent=new Date().toLocaleDateString(lang==='en'?'en':'ar',{day:'numeric',month:'short'});
+  const nav=document.getElementById('app-bottom-nav');if(nav)nav.setAttribute('aria-label',lang==='en'?'Main navigation':'التنقل الرئيسي');
+  try{localStorage.setItem('app_language',lang);}catch(e){}
+  if(typeof renderAdhkar==='function' && document.getElementById('adhkar-list-container')) renderAdhkar();
+  if(document.getElementById('citizens-list') && document.getElementById('citizens-list').children.length) renderCitizens();
+}
 function toggleAppLanguage(){applyAppLanguage((localStorage.getItem('app_language')||'ar')==='ar'?'en':'ar');}
-// Translate content inserted later by chat updates and modal rendering.
-const languageObserver=new MutationObserver(()=>{const lang=localStorage.getItem('app_language')||'ar';if(lang==='en'){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(n.parentElement?.closest('script,style'))continue;const t=n.nodeValue.trim();if(APP_TRANSLATIONS[t])n.nodeValue=n.nodeValue.replace(t,APP_TRANSLATIONS[t]);}}});
-languageObserver.observe(document.body,{childList:true,subtree:true});
+// Translate content rendered later by chat, games, modals and server responses.
+const languageObserver=new MutationObserver(records=>{
+  const lang=localStorage.getItem('app_language')||'ar';
+  for(const record of records){
+    if(record.type==='childList')record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)translateAppNode(node,lang);else if(node.nodeType===Node.ELEMENT_NODE)translateAppTree(node,lang);});
+    else if(record.type==='attributes')translateAppElementAttributes(record.target,lang);
+  }
+});
+languageObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:APP_TEXT_ATTRS});
 </script>
 
 </body>
