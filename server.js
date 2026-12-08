@@ -122,6 +122,31 @@ let globalLeaderboard = {
   memory: { name: 'لا يوجد', score: 999999 }
 };
 
+
+// Player-based leaderboards. Scores are accepted only from authenticated citizen sockets.
+let playerLeaderboard = { games: {}, weekly: {}, daily: {} };
+const allowedGameScores = { clicker: 1000, bird: 10000, dino: 10000, memory: 3600, sequence: 1000, math: 1000 };
+const scoreSubmitCooldown = new Map();
+const weekKey = (date = new Date()) => {
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  const day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return `${d.getUTCFullYear()}-W${String(Math.ceil((((d - yearStart) / 86400000) + 1) / 7)).padStart(2, '0')}`;
+};
+async function savePlayerLeaderboard() {
+  await GameState.findOneAndUpdate({ key: 'playerLeaderboardV2' }, { data: playerLeaderboard }, { upsert: true, new: true });
+}
+function buildLeaderboardSnapshot() {
+  const games = {};
+  for (const [game, scores] of Object.entries(playerLeaderboard.games || {})) {
+    games[game] = [...(Array.isArray(scores) ? scores : [])].sort((a,b) => game === 'memory' ? a.score-b.score : b.score-a.score).slice(0, 50).map(row => ({...row, user:row.name, name:citizensDB[row.name]?.name || row.name}));
+  }
+  const weekly = Object.entries(playerLeaderboard.weekly?.[weekKey()] || {}).map(([user, games]) => ({ user, name: citizensDB[user]?.name || user, score: Object.values(games || {}).reduce((sum, n) => sum + Number(n || 0), 0) }))
+    .sort((a,b) => b.score-a.score).slice(0, 50);
+  const daily = Object.entries(playerLeaderboard.daily?.[utcDay()] || {}).map(([user, score]) => ({ user, name: citizensDB[user]?.name || user, score: Number(score || 0) })).sort((a,b) => b.score-a.score).slice(0, 50);
+  return { games, weekly, daily, week: weekKey(), day: utcDay() };
+}
+
 let streakData = { count: 0, lastActiveDay: null, trackingDay: null, participants: [], todayParticipants: [] };
 const utcDay = (date = new Date()) => date.toISOString().slice(0, 10);
 const dayBefore = (day) => new Date(Date.parse(day + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
@@ -162,6 +187,8 @@ async function loadPersistentState() {
   try {
     const savedLb = await GameState.findOne({ key: 'globalLeaderboard' });
     if (savedLb) globalLeaderboard = savedLb.data;
+    const savedPlayerLb = await GameState.findOne({ key: 'playerLeaderboardV2' });
+    if (savedPlayerLb?.data) playerLeaderboard = { games: {}, weekly: {}, daily: {}, ...savedPlayerLb.data };
 
     const savedStreak = await GameState.findOne({ key: 'streakData' });
     if (savedStreak) streakData = { count: 0, lastActiveDay: null, trackingDay: null, participants: [], todayParticipants: [], ...savedStreak.data };
@@ -323,25 +350,13 @@ const configuredShuraCitizens = String(process.env.SHURA_CITIZENS || '')
 const canAccessShura = citizen =>
   !!citizen && configuredShuraCitizens.length > 0 && configuredShuraCitizens.includes(String(citizen).toLowerCase());
 
-// Web Push (Safari/iOS Home Screen web apps and supported browsers).
+// Web Push (Safari/iOS Home Screen web apps and supported desktop/mobile browsers).
 const vapidPublicKey = String(process.env.VAPID_PUBLIC_KEY || '').trim();
 const vapidPrivateKey = String(process.env.VAPID_PRIVATE_KEY || '').trim();
-const vapidSubject = String(process.env.VAPID_SUBJECT || 'mailto:baybars@gmail.com').trim();
-
-console.log('[WebPush Debug]', {
-  packageLoaded: !!webPush,
-  publicKeyExists: !!vapidPublicKey,
-  privateKeyExists: !!vapidPrivateKey,
-  subjectExists: !!vapidSubject
-});
-
+const vapidSubject = String(process.env.VAPID_SUBJECT || 'mailto:admin@example.com').trim();
 if (webPush && vapidPublicKey && vapidPrivateKey) {
-  try {
-    webPush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey);
-    console.log('[WebPush] VAPID configured.');
-  } catch (err) {
-    console.error('[WebPush] VAPID configuration error:', err.message);
-  }
+  try { webPush.setVapidDetails(vapidSubject, vapidPublicKey, vapidPrivateKey); console.log('[WebPush] VAPID configured.'); }
+  catch (err) { console.error('[WebPush] VAPID configuration error:', err.message); }
 }
 
 const webPushSchema = new mongoose.Schema({
@@ -391,8 +406,8 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
   }
   if (!recipients.length) return;
 
-  const title = chatType === 'private' ? `Private Message From ${sender}` : chatType === 'shura' ? `New Shura Message From ${sender}` : `New Message From ${sender} `;
-  const body = image === 'audio' ? ' Sent A New Voice Message' : (image ? 'Sent A New ' : String(text || 'New Message').slice(0, 180));
+  const title = chatType === 'private' ? `رسالة خاصة من ${sender}` : chatType === 'shura' ? `رسالة في مجلس الشورى من ${sender}` : `رسالة جديدة من ${sender} 👑`;
+  const body = image === 'audio' ? '🎙️ أرسل رسالة صوتية' : (image ? '📷 أرسل صورة جديدة' : String(text || 'رسالة جديدة').slice(0, 180));
   const pushPayload = { title, body, url: '/', chatType };
   sendWebPushToUsers(recipients, pushPayload).catch(err => console.error('[WebPush] send error:', err));
 
@@ -460,7 +475,7 @@ io.on('connection', (socket) => {
     socket.emit("update_reputation_state", citizensDB);
     refreshStreakDay();
     socket.emit("update_streak_state", streakData);
-    socket.emit("update_leaderboard_state", globalLeaderboard);
+    if (socket.data.citizen && validCitizen(socket.data.citizen)) socket.emit("player_leaderboard_state", buildLeaderboardSnapshot());
 
     socket.on('citizen_auth', async (payload, ack) => {
       try {
@@ -781,8 +796,69 @@ io.on('connection', (socket) => {
         socket.emit("update_poll_state", pollVotes);
     });
 
-    socket.on("fetch_leaderboard", () => {
-        socket.emit("update_leaderboard_state", globalLeaderboard);
+    socket.on("fetch_leaderboard", (_payload, ack) => {
+      if (!socket.data.citizen || !validCitizen(socket.data.citizen)) {
+        if (typeof ack === 'function') ack({ ok:false, error:'لوحة الصدارة متاحة للمواطنين فقط' });
+        return;
+      }
+      const snapshot = buildLeaderboardSnapshot();
+      socket.emit('player_leaderboard_state', snapshot);
+      if (typeof ack === 'function') ack({ ok:true, data:snapshot });
+    });
+
+    socket.on('game_session_start', (payload, ack) => {
+      const user = String(socket.data.citizen || '').trim().toLowerCase();
+      const game = String(payload?.game || '');
+      if (!user || !validCitizen(user) || !Object.prototype.hasOwnProperty.call(allowedGameScores, game)) {
+        if (typeof ack === 'function') ack({ok:false}); return;
+      }
+      socket.data.gameSessions ||= {};
+      socket.data.gameSessions[game] = { startedAt: Date.now(), used:false };
+      if (typeof ack === 'function') ack({ok:true});
+    });
+
+    socket.on('submit_game_score', async (payload, ack) => {
+      const user = String(socket.data.citizen || '').trim().toLowerCase();
+      const game = String(payload?.game || '');
+      const score = Number(payload?.score);
+      const max = allowedGameScores[game];
+      if (!user || !validCitizen(user)) { if (typeof ack === 'function') ack({ok:false,error:'تسجيل الدخول كمواطن مطلوب'}); return; }
+      if (max === undefined || !Number.isInteger(score) || score < 0 || score > max || (game === 'memory' && score < 1)) { if (typeof ack === 'function') ack({ok:false,error:'نتيجة غير صالحة'}); return; }
+      const session = socket.data.gameSessions?.[game];
+      const minimumDuration = {clicker:14000,bird:2500,dino:2500,memory:2000,sequence:2500,math:5000}[game] || 2000;
+      if (!session || session.used || Date.now()-session.startedAt < minimumDuration) { if (typeof ack === 'function') ack({ok:false,error:'جلسة اللعب غير مكتملة'}); return; }
+      session.used = true;
+      const now = Date.now(), cooldownKey = `${user}:${game}`, last = scoreSubmitCooldown.get(cooldownKey) || 0;
+      if (now-last < 1000) { if (typeof ack === 'function') ack({ok:false,error:'انتظر قليلاً قبل إرسال نتيجة جديدة'}); return; }
+      scoreSubmitCooldown.set(cooldownKey,now);
+      const list = playerLeaderboard.games[game] || [];
+      const existing = list.find(x=>x.name===user);
+      const better = !existing || (game==='memory' ? score<existing.score : score>existing.score);
+      if (better) { const next=list.filter(x=>x.name!==user);next.push({name:user,score,updatedAt:new Date().toISOString()});playerLeaderboard.games[game]=next.sort((a,b)=>game==='memory'?a.score-b.score:b.score-a.score).slice(0,200); }
+      const wk=weekKey();playerLeaderboard.weekly[wk] ||= {};playerLeaderboard.weekly[wk][user] ||= {};
+      const weeklyPoints = game==='memory' ? Math.max(0,3600-score) : score;
+      const old=playerLeaderboard.weekly[wk][user][game];
+      if(old===undefined || weeklyPoints>old) playerLeaderboard.weekly[wk][user][game]=weeklyPoints;
+      await savePlayerLeaderboard();const snapshot=buildLeaderboardSnapshot();socket.emit('player_leaderboard_state',snapshot);
+      if(typeof ack==='function')ack({ok:true,improved:better});
+    });
+
+    socket.on('daily_challenge_start', (_payload, ack) => {
+      const user=String(socket.data.citizen||'').trim().toLowerCase();
+      if(!user||!validCitizen(user)){if(typeof ack==='function')ack({ok:false});return;}
+      socket.data.dailyChallengeStartedAt=Date.now();
+      if(typeof ack==='function')ack({ok:true});
+    });
+
+    socket.on('submit_daily_challenge', async (payload, ack) => {
+      const user=String(socket.data.citizen||'').trim().toLowerCase();const score=Number(payload?.score);const day=utcDay();
+      if(!user||!validCitizen(user)){if(typeof ack==='function')ack({ok:false,error:'التحدي اليومي متاح للمواطنين فقط'});return;}
+      const started=Number(socket.data.dailyChallengeStartedAt||0);socket.data.dailyChallengeStartedAt=0;
+      if(payload?.day!==day||!Number.isInteger(score)||score<0||score>100||!started||Date.now()-started<15000){if(typeof ack==='function')ack({ok:false,error:'نتيجة التحدي غير صالحة أو أُرسلت بسرعة'});return;}
+      playerLeaderboard.daily[day] ||= {};const old=playerLeaderboard.daily[day][user] ?? -1;
+      if(score>old)playerLeaderboard.daily[day][user]=score;
+      await savePlayerLeaderboard();const snapshot=buildLeaderboardSnapshot();socket.emit('player_leaderboard_state',snapshot);
+      if(typeof ack==='function')ack({ok:true,improved:score>old});
     });
 
     socket.on("cast_poll_vote", (data) => {
@@ -799,12 +875,9 @@ io.on('connection', (socket) => {
         }
     });
 
-    socket.on("update_leaderboard", async (newLeaderboard) => {
-        if (newLeaderboard) {
-            globalLeaderboard = newLeaderboard;
-            await saveLeaderboardToDB();
-            io.emit("update_leaderboard_state", globalLeaderboard);
-        }
+    // Legacy client-controlled leaderboard writes are intentionally disabled.
+    socket.on("update_leaderboard", (_data, ack) => {
+      if (typeof ack === 'function') ack({ ok:false, error:'استخدم نظام النتائج الموثق الجديد' });
     });
 
     socket.on('send_message', async (data, ack) => {
