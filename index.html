@@ -1167,6 +1167,8 @@ body{background-image:radial-gradient(ellipse at 92% -4%,color-mix(in srgb,var(-
       <div id="tab-feed" class="app-screen-section community-feed-section active-tab">
 
 
+        <div id="feed-composer-home-anchor" aria-hidden="true"></div>
+        <button type="button" id="home-compose-fab" class="home-compose-fab" aria-label="إنشاء منشور" title="إنشاء منشور" onclick="openFeedComposerModal()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <section id="feed-composer" class="feed-composer citizen-only" style="display:none">
           <div class="feed-composer-top"><span class="feed-avatar" id="feed-current-avatar">م</span><div><strong id="feed-current-name">مواطن</strong><small>مشاركة جديدة</small></div><span class="feed-composer-lock">للمواطنين</span></div>
           <textarea id="feed-post-text" rows="3" maxlength="1500" placeholder="بماذا تفكر اليوم؟ شارك المجتمع..." dir="auto"></textarea>
@@ -1673,6 +1675,7 @@ body{background-image:radial-gradient(ellipse at 92% -4%,color-mix(in srgb,var(-
       } else if (tab === 'settings') {
         document.getElementById('tab-settings').classList.add('active-tab');
       }
+      if(typeof updateHomeComposeFab==='function')updateHomeComposeFab();
     }
 
     
@@ -3842,6 +3845,7 @@ function removeCitizenAvatar(){if(!isCitizenUser)return;socket.emit('profile_ava
 const feedCategoryLabels = {
   update: 'حديث المملكة', question: 'سؤال ونقاش', achievement: 'إنجاز', announcement: 'إعلان'
 };
+function updateHomeComposeFab(){const fab=document.getElementById('home-compose-fab');const home=document.getElementById('tab-feed');if(!fab||!home)return;const guest=!isCitizenUser||!currentUser||currentUser==='الضيف';fab.hidden=guest||!home.classList.contains('active-tab');}
 function feedT(value) { return appEnglish() ? (translateAppString(value) || value) : value; }
 function feedUserLabel(user) {
   const key = String(user || '').toLowerCase();
@@ -3966,6 +3970,7 @@ function renderCommunityFeed() {
     box.appendChild(empty);
     appendFeedLoadMore(box);
     translateAppTree(box, appEnglish() ? 'en' : 'ar');
+    if(typeof updateHomeComposeFab==='function')updateHomeComposeFab();
     return;
   }
   posts.forEach(post => box.appendChild(buildCommunityPostCard(post)));
@@ -3975,6 +3980,7 @@ function renderCommunityFeed() {
     if (again) { again.focus({ preventScroll: true }); try { again.setSelectionRange(selStart, selEnd); } catch (_) {} }
   }
   translateAppTree(box, appEnglish() ? 'en' : 'ar');
+  if(typeof updateHomeComposeFab==='function')updateHomeComposeFab();
 }
 function feedIcon(name){const paths={heart:'<path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/>', 'heart-filled':'<path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z" fill="currentColor"/>',comment:'<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-7.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 10h8M8 14h5"/>',bookmark:'<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z"/>','bookmark-filled':'<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4Z" fill="currentColor"/>',share:'<path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',trash:'<path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/>'};const node=document.createElementNS('http://www.w3.org/2000/svg','svg');node.setAttribute('viewBox','0 0 24 24');node.setAttribute('aria-hidden','true');node.innerHTML=paths[name]||paths.comment;return node;}
 
@@ -4061,8 +4067,18 @@ function buildCommunityPostCard(post) {
     const name = feedUserLabel(comment.user);
     const commentAvatar=feedElement('span','feed-avatar');applyAvatar(commentAvatar,comment.user);row.appendChild(commentAvatar);
     const body = feedElement('div', 'feed-comment-body');
-    body.appendChild(feedElement('strong', '', name, true));
+    const commentHead=feedElement('div','feed-comment-head');
+    commentHead.appendChild(feedElement('strong', '', name, true));
+    if(isCitizenUser){
+      const tools=feedElement('div','feed-comment-tools');
+      const replyBtn=feedElement('button','feed-comment-tool',appEnglish()?'Reply':'رد');replyBtn.type='button';replyBtn.addEventListener('click',()=>{const input=comments.querySelector('.feed-comment-form input, .feed-comment-form textarea');if(input){input.value='@'+name+' ';input.dataset.replyTo=String(comment._id||'');input.focus();}});tools.appendChild(replyBtn);
+      if(String(comment.user||'').toLowerCase()===String(currentUser||'').toLowerCase() && comment._id){const del=feedElement('button','feed-comment-tool danger',appEnglish()?'Delete':'حذف');del.type='button';del.addEventListener('click',()=>deleteCommunityComment(id,String(comment._id)));tools.appendChild(del);}
+      commentHead.appendChild(tools);
+    }
+    body.appendChild(commentHead);
     body.appendChild(feedElement('p', '', comment.text || '', true));
+    const replies=Array.isArray(comment.replies)?comment.replies:[];
+    if(replies.length){const replyList=feedElement('div','feed-reply-list');replies.forEach(reply=>{const rr=feedElement('div','feed-reply');const rb=feedElement('div','feed-reply-body');rb.appendChild(feedElement('strong','',feedUserLabel(reply.user),true));rb.appendChild(feedElement('p','',reply.text||'',true));if(isCitizenUser&&String(reply.user||'').toLowerCase()===String(currentUser||'').toLowerCase()&&reply._id){const rd=feedElement('button','feed-comment-tool danger',appEnglish()?'Delete':'حذف');rd.type='button';rd.addEventListener('click',()=>deleteCommunityCommentReply(id,String(comment._id),String(reply._id)));rb.appendChild(rd);}rr.appendChild(rb);replyList.appendChild(rr);});body.appendChild(replyList);}
     row.appendChild(body); commentList.appendChild(row);
   });
   comments.appendChild(commentList);
@@ -4070,12 +4086,21 @@ function buildCommunityPostCard(post) {
     const form = feedElement('div', 'feed-comment-form');
     const input = feedElement('input'); input.type = 'text'; input.maxLength = 500; input.placeholder = 'اكتب تعليقاً...'; input.setAttribute('aria-label', 'اكتب تعليقاً'); input.value = feedCommentDrafts.get(id) || ''; input.addEventListener('input', () => feedCommentDrafts.set(id, input.value));
     const send = feedElement('button', '', 'إرسال'); send.type = 'button';
-    const submit = () => { const text = input.value.trim(); if (text) addCommunityComment(id, text, () => { feedCommentDrafts.delete(id); document.querySelectorAll('.feed-post[data-post-id="' + id + '"] .feed-comment-form input').forEach(el => { el.value = ''; }); }); };
+    const submit = () => { const text = input.value.trim(); if (text) {const replyTo=input.dataset.replyTo||''; if(replyTo)addCommunityCommentReply(id,replyTo,text,()=>{feedCommentDrafts.delete(id);input.value='';delete input.dataset.replyTo;}); else addCommunityComment(id, text, () => { feedCommentDrafts.delete(id); document.querySelectorAll('.feed-post[data-post-id="' + id + '"] .feed-comment-form input').forEach(el => { el.value = ''; }); });} };
     send.addEventListener('click', submit); input.addEventListener('keydown', event => { if (event.key === 'Enter') submit(); });
     form.append(input, send); comments.appendChild(form);
   } else comments.appendChild(feedElement('p', 'feed-post-guest-hint', 'سجّل الدخول كمواطن لإضافة تعليق.'));
-  commentsBtn.addEventListener('click', () => { comments.hidden = !comments.hidden; if (comments.hidden) feedOpenComments.delete(id); else feedOpenComments.add(id); if (!comments.hidden) comments.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+  commentsBtn.addEventListener('click', (event) => {
+    event.preventDefault(); event.stopPropagation();
+    openCommunityComments(id, comments, article);
+  });
   article.appendChild(comments);
+  article.addEventListener('click', event => {
+    if (event.target.closest('button,a,input,textarea,label,.feed-post-image,.feed-post-menu')) return;
+    openCommunityPostDetail(id, article);
+  });
+  article.setAttribute('role','article');
+  article.style.cursor='pointer';
   return article;
 }
 async function shareCommunityPost(post) {
@@ -4103,6 +4128,22 @@ function likeCommunityPost(postId) {
 function addCommunityComment(postId, text, onSuccess) {
   if (!requireFeedConnection()) return;
   socket.emit('feed_comment', { postId, text }, result => { if (!result?.ok) showAppNotice(result?.error || 'تعذر إضافة التعليق.'); else if (typeof onSuccess === 'function') onSuccess(); });
+}
+function addCommunityCommentReply(postId, commentId, text, onSuccess) {
+  if (!requireFeedConnection()) return;
+  socket.emit('feed_comment_reply', { postId, commentId, text }, result => { if (!result?.ok) showAppNotice(result?.error || 'تعذر إضافة الرد.'); else if (typeof onSuccess === 'function') onSuccess(); });
+}
+async function deleteCommunityComment(postId, commentId) {
+  if (!requireFeedConnection()) return;
+  const ok=await appConfirm(appEnglish()?'Delete your comment?':'هل تريد حذف تعليقك؟',{title:appEnglish()?'Delete comment':'حذف التعليق',confirmText:appEnglish()?'Delete':'حذف'});
+  if(!ok)return;
+  socket.emit('feed_comment_delete',{postId,commentId},result=>{if(!result?.ok)showAppNotice(result?.error||'تعذر حذف التعليق.');});
+}
+async function deleteCommunityCommentReply(postId, commentId, replyId) {
+  if (!requireFeedConnection()) return;
+  const ok=await appConfirm(appEnglish()?'Delete your reply?':'هل تريد حذف ردك؟',{title:appEnglish()?'Delete reply':'حذف الرد',confirmText:appEnglish()?'Delete':'حذف'});
+  if(!ok)return;
+  socket.emit('feed_comment_reply_delete',{postId,commentId,replyId},result=>{if(!result?.ok)showAppNotice(result?.error||'تعذر حذف الرد.');});
 }
 async function deleteCommunityPost(postId) {
   if (!requireFeedConnection()) return;
@@ -4174,6 +4215,7 @@ function publishCommunityPost() {
     if (document.getElementById('feed-post-category')) document.getElementById('feed-post-category').value = 'update';
     const categoryControl=document.getElementById('feed-category-control');if(categoryControl)chooseRgValue('feed-post-category','feed-category-control','حديث المملكة','update');
     showAppNotice('تم نشر مشاركتك في المجتمع.');
+    if (typeof closeFeedComposerModal === 'function') closeFeedComposerModal();
   });
 }
 function openFeedImage(src) {
@@ -4262,7 +4304,380 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   },true);
 })();
 </script>
+
+  <div id="feed-compose-modal" class="fullscreen-modal feed-compose-modal" role="dialog" aria-modal="true" aria-labelledby="feed-compose-title">
+    <div class="modal-header feed-compose-header"><div><h3 id="feed-compose-title">إنشاء منشور</h3><small>شارك أفكارك مع المجتمع</small></div><button type="button" class="close-chat-btn" onclick="closeFeedComposerModal()" aria-label="إغلاق">إغلاق ×</button></div>
+    <div class="modal-body feed-compose-modal-body" id="feed-compose-modal-body"></div>
+  </div>
+
+<script id="feed-fullscreen-navigation-controller">
+(function(){
+  let detailState=null, commentsState=null, lastY=0, scrollTick=false;
+  const $=id=>document.getElementById(id);
+  function makeLayer(id, title){
+    let layer=$(id); if(layer)return layer;
+    layer=document.createElement('section');layer.id=id;layer.className='feed-fullscreen-layer';
+    layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');
+    layer.innerHTML=`<header class="feed-fullscreen-header"><button type="button" class="feed-back-btn" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><strong>${title}</strong><span></span></header><div class="feed-fullscreen-content"></div>`;
+    layer.querySelector('.feed-back-btn').addEventListener('click',()=>id==='feed-comments-fullscreen'?closeCommunityComments():closeCommunityPostDetail());
+    document.body.appendChild(layer);return layer;
+  }
+  window.openCommunityPostDetail=function(postId, article){
+    if(detailState)return;
+    const layer=makeLayer('feed-post-fullscreen',appEnglish()?'Post':'المنشور');
+    const content=layer.querySelector('.feed-fullscreen-content');
+    const placeholder=document.createComment('post-position');
+    article.parentNode?.insertBefore(placeholder,article);
+    detailState={postId,article,placeholder,layer};
+    content.appendChild(article);
+    article.classList.add('feed-post-in-detail');
+    layer.classList.add('open');
+    document.body.classList.add('feed-detail-open');
+    history.pushState({feedDetail:true},'','#post-'+encodeURIComponent(postId));
+  };
+  window.closeCommunityPostDetail=function(){
+    if(!detailState)return;
+    if(commentsState)closeCommunityComments();
+    const {article,placeholder,layer}=detailState;
+    placeholder.parentNode?.insertBefore(article,placeholder);placeholder.remove();
+    article.classList.remove('feed-post-in-detail');
+    layer.classList.remove('open');layer.remove();
+    detailState=null;document.body.classList.remove('feed-detail-open');
+    if(location.hash.startsWith('#post-'))history.replaceState(null,'',location.pathname+location.search);
+  };
+  window.openCommunityComments=function(postId, comments, article){
+    if(commentsState)return;
+    if(!detailState)openCommunityPostDetail(postId,article);
+    const layer=makeLayer('feed-comments-fullscreen',appEnglish()?'Comments':'التعليقات');
+    const content=layer.querySelector('.feed-fullscreen-content');
+    const placeholder=document.createComment('comments-position');
+    comments.parentNode?.insertBefore(placeholder,comments);
+    commentsState={comments,placeholder,layer};
+    comments.hidden=false;comments.classList.add('feed-comments-in-detail');
+    content.appendChild(comments);
+    layer.classList.add('open');
+    document.body.classList.add('feed-comments-open');
+    const composer=comments.querySelector('.feed-comment-form input');
+    if(composer){composer.placeholder=appEnglish()?'Write a comment…':'اكتب تعليقك…';}
+  };
+  window.closeCommunityComments=function(){
+    if(!commentsState)return;
+    const {comments,placeholder,layer}=commentsState;
+    placeholder.parentNode?.insertBefore(comments,placeholder);placeholder.remove();
+    comments.classList.remove('feed-comments-in-detail');
+    layer.classList.remove('open');layer.remove();commentsState=null;
+    document.body.classList.remove('feed-comments-open');
+  };
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if(commentsState)closeCommunityComments();else if(detailState)closeCommunityPostDetail();}
+  });
+  window.addEventListener('popstate',()=>{if(commentsState)closeCommunityComments();else if(detailState)closeCommunityPostDetail();});
+  // X-like compact navigation while scrolling down the home timeline.
+  function onScroll(){
+    if(scrollTick)return;scrollTick=true;
+    requestAnimationFrame(()=>{
+      const home=$('tab-feed')?.classList.contains('active-tab');
+      const y=window.scrollY||document.documentElement.scrollTop||0;
+      const down=y>lastY+5 && y>100, up=y<lastY-5;
+      if(home&&!document.body.classList.contains('is-typing')&&!detailState){
+        if(down)document.body.classList.add('feed-scroll-compact');
+        else if(up||y<50)document.body.classList.remove('feed-scroll-compact');
+      }else document.body.classList.remove('feed-scroll-compact');
+      lastY=y;scrollTick=false;
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  document.addEventListener('click',e=>{
+    const tab=e.target.closest('.nav-item');
+    if(tab){document.body.classList.remove('feed-scroll-compact');lastY=window.scrollY||0;}
+  });
+})();
+</script>
+<style id="feed-x-comfort-overrides">
+/* Calm X-inspired reading rhythm and true full-screen post/comment pages. */
+#home-compose-fab.home-compose-fab{
+  right:max(15px,env(safe-area-inset-right));
+  bottom:calc(max(14px,env(safe-area-inset-bottom)) + 76px);
+  width:54px;height:54px;background:#5b91b5!important;
+  box-shadow:0 6px 20px rgba(72,125,160,.28)!important;
+}
+.feed-fullscreen-layer{position:fixed;inset:0;z-index:14000;display:none;flex-direction:column;background:var(--bg-main);color:var(--text-main);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.feed-fullscreen-layer.open{display:flex;animation:feed-page-in .2s ease-out}
+@keyframes feed-page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.feed-fullscreen-header{height:56px;min-height:56px;display:grid;grid-template-columns:42px 1fr 42px;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--border-color);background:color-mix(in srgb,var(--card-bg) 90%,transparent);backdrop-filter:blur(18px)}
+.feed-fullscreen-header strong{font-size:16px;font-weight:850;text-align:center}
+.feed-back-btn{width:38px;height:38px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--text-main)}
+.feed-back-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feed-fullscreen-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 30px}
+.feed-post-in-detail{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:16px 0!important;cursor:default!important}
+.feed-post-in-detail .feed-post-text{font-size:15px!important;line-height:1.85!important;margin:13px 0!important}
+.feed-post-in-detail .feed-post-image{max-height:58vh!important;object-fit:contain!important}
+.feed-post-in-detail .feed-post-actions{margin-top:10px!important;padding:10px 0!important;border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color)}
+.feed-comments-in-detail{display:block!important;margin:0!important;padding:14px 0 20px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.feed-comments-in-detail .feed-comment-list{gap:13px!important}
+.feed-comments-in-detail .feed-comment{padding:5px 0!important}
+.feed-comments-in-detail .feed-comment .feed-avatar{width:38px!important;height:38px!important;flex-basis:38px!important}
+.feed-comments-in-detail .feed-comment-body{padding:11px 13px!important;border-radius:15px!important}
+.feed-comments-in-detail .feed-comment-body strong{font-size:13px!important}
+.feed-comments-in-detail .feed-comment-body p{font-size:14px!important;line-height:1.75!important}
+.feed-comments-in-detail .feed-comment-form{position:sticky;bottom:0;margin:18px -14px 0!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important;background:color-mix(in srgb,var(--card-bg) 94%,transparent);backdrop-filter:blur(18px);border-top:1px solid var(--border-color)}
+.feed-comments-in-detail .feed-comment-form input{height:46px!important;font-size:14px!important;border-radius:99px!important}
+.feed-comments-in-detail .feed-comment-form button{height:46px!important;border-radius:99px!important;padding:0 18px!important}
+body.feed-detail-open #app-bottom-nav,body.feed-detail-open #home-compose-fab{display:none!important}
+/* Minimal composer: one clear writing area and two quiet actions. */
+.feed-compose-header{min-height:60px!important;padding:10px 15px!important}
+.feed-compose-header h3{font-size:16px!important}
+.feed-compose-header small{font-size:10px!important}
+.feed-compose-modal-body #feed-post-text{min-height:145px!important;max-height:38vh!important;border:0!important;background:var(--surface-2)!important;font-size:15px!important;padding:15px!important}
+.feed-compose-modal-body #feed-composer .feed-composer-lock{display:none!important}
+.feed-compose-modal-body #feed-composer .feed-attach-btn{height:40px!important;border-radius:99px!important;padding:0 14px!important}
+.feed-compose-modal-body #feed-composer .feed-publish-btn{height:40px!important;min-height:40px!important;border-radius:99px!important;padding:0 20px!important;background:#5b91b5!important}
+
+body.feed-scroll-compact #app-bottom-nav{
+  position:fixed!important;left:max(13px,env(safe-area-inset-left))!important;right:auto!important;
+  bottom:calc(max(12px,env(safe-area-inset-bottom)) + 5px)!important;
+  width:52px!important;height:52px!important;min-height:52px!important;padding:4px!important;
+  border-radius:50%!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  transform:translateY(0) scale(1)!important;animation:feed-nav-pop .22s ease both;
+}
+@keyframes feed-nav-pop{from{transform:translateY(15px) scale(.7);opacity:.3}to{transform:translateY(0) scale(1);opacity:1}}
+body.feed-scroll-compact #app-bottom-nav .nav-item{display:none!important}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child{display:flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;align-items:center!important;justify-content:center!important}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child>span:not(.nav-icon){display:none!important}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child .nav-icon{width:26px!important;height:26px!important}
+body.feed-scroll-compact #home-compose-fab.home-compose-fab{
+  display:grid!important;position:fixed!important;right:max(13px,env(safe-area-inset-right))!important;
+  bottom:calc(max(12px,env(safe-area-inset-bottom)) + 5px)!important;width:52px!important;height:52px!important;
+  animation:feed-nav-pop .22s ease both;
+}
+body.feed-scroll-compact.is-typing #app-bottom-nav,body.feed-scroll-compact.is-typing #home-compose-fab{display:none!important}
+@media(max-width:520px){
+  .feed-fullscreen-content{padding-inline:12px}
+  .feed-post-in-detail .feed-post-image{max-height:52vh!important}
+  .feed-comments-in-detail .feed-comment-form{margin-inline:-12px!important;padding-inline:12px!important}
+}
+@media(prefers-reduced-motion:reduce){.feed-fullscreen-layer.open,body.feed-scroll-compact #app-bottom-nav,body.feed-scroll-compact #home-compose-fab{animation:none!important}}
+</style>
+
+
+<style id="feed-compose-and-comments-v7">
+/* Compact, modern post composer */
+#feed-compose-modal .feed-compose-header{min-height:54px!important;padding:8px 14px!important}
+#feed-compose-modal .feed-compose-header small{display:none!important}
+#feed-compose-modal .feed-compose-modal-body{display:flex!important;flex-direction:column!important;flex:1!important;min-height:0!important;padding:10px 14px calc(12px + env(safe-area-inset-bottom))!important;overflow:auto!important}
+#feed-compose-modal-body #feed-composer{display:flex!important;flex-direction:column!important;flex:1!important;min-height:0!important}
+#feed-compose-modal-body #feed-composer .feed-composer-top{margin:0 0 8px!important}
+#feed-compose-modal-body #feed-composer .feed-composer-top small,
+#feed-compose-modal-body #feed-composer .feed-composer-lock,
+#feed-compose-modal-body #feed-composer #feed-category-control{display:none!important}
+#feed-compose-modal-body #feed-post-text{
+  flex:1 1 auto!important;width:100%!important;min-height:120px!important;max-height:none!important;
+  resize:none!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;padding:12px 2px!important;font-size:18px!important;line-height:1.65!important;
+}
+#feed-compose-modal-body #feed-post-text::placeholder{color:var(--text-muted)!important;opacity:.9}
+#feed-compose-modal-body .feed-image-preview{margin:8px 0 12px!important}
+#feed-compose-modal-body .feed-composer-bottom{
+  position:sticky!important;bottom:0!important;z-index:5;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+  margin:10px -14px calc(-12px - env(safe-area-inset-bottom))!important;
+  padding:10px 14px calc(12px + env(safe-area-inset-bottom))!important;
+  background:color-mix(in srgb,var(--card-bg) 96%,transparent)!important;
+  border-top:1px solid var(--border-color)!important;backdrop-filter:blur(18px)!important;
+}
+#feed-compose-modal-body .feed-composer-tools{display:contents!important}
+#feed-compose-modal-body .feed-publish-btn{
+  order:0!important;margin:0!important;min-width:76px!important;height:40px!important;min-height:40px!important;
+  border-radius:999px!important;padding:0 20px!important;background:#5b91b5!important;color:#fff!important;
+  box-shadow:none!important;font-size:14px!important
+}
+#feed-compose-modal-body .feed-attach-btn{
+  order:1!important;width:40px!important;height:40px!important;padding:0!important;border-radius:50%!important;
+  justify-content:center!important;background:var(--primary-light)!important;color:var(--primary)!important;
+  font-size:0!important
+}
+#feed-compose-modal-body .feed-attach-btn svg{width:21px!important;height:21px!important}
+#feed-compose-modal-body .feed-attach-btn span{display:none!important}
+#feed-compose-modal-body .feed-publish-btn span{display:none!important}
+#feed-compose-modal{padding-bottom:0!important}
+#feed-compose-modal .modal-body{min-height:0!important}
+body.feed-compose-open #app-bottom-nav,body.feed-compose-open #home-compose-fab{display:none!important}
+
+/* Full-screen comments: scrollable thread with reply composer docked at the bottom */
+#feed-comments-fullscreen .feed-fullscreen-content{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;padding:0!important}
+#feed-comments-fullscreen .feed-comments-in-detail{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;
+  overflow:hidden!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:0!important;background:transparent!important
+}
+#feed-comments-fullscreen .feed-comment-list{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:12px 0 18px!important
+}
+#feed-comments-fullscreen .feed-comment-form{
+  position:sticky!important;bottom:0!important;z-index:6;flex:0 0 auto!important;
+  margin:0 -12px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important;
+  background:color-mix(in srgb,var(--card-bg) 96%,transparent)!important;
+  border-top:1px solid var(--border-color)!important;backdrop-filter:blur(18px)!important
+}
+#feed-comments-fullscreen .feed-comment-form input{height:46px!important;border-radius:999px!important;font-size:14px!important}
+#feed-comments-fullscreen .feed-comment-form button{height:46px!important;border-radius:999px!important;padding:0 18px!important}
+#feed-comments-fullscreen .feed-no-comments{margin-top:12px}
+@media(max-width:520px){
+ #feed-compose-modal-body #feed-post-text{font-size:17px!important}
+ #feed-compose-modal-body .feed-composer-bottom{gap:9px!important}
+}
+</style>
+<script id="feed-compose-keyboard-v7">
+(function(){
+  const modal=document.getElementById('feed-compose-modal');
+  const text=document.getElementById('feed-post-text');
+  const form=document.querySelector('#feed-comments-fullscreen .feed-comment-form');
+  function setKeyboardInset(){
+    const vv=window.visualViewport;
+    const inset=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+    document.documentElement.style.setProperty('--feed-keyboard-inset',inset+'px');
+    if(document.activeElement===text && modal?.classList.contains('open')) document.body.classList.add('feed-compose-open');
+    else if(!modal?.classList.contains('open')) document.body.classList.remove('feed-compose-open');
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',setKeyboardInset);
+    window.visualViewport.addEventListener('scroll',setKeyboardInset);
+  }
+  window.addEventListener('resize',setKeyboardInset);
+  document.addEventListener('focusin',e=>{
+    if(e.target===text){
+      text.placeholder=appEnglish()?"What's happening?":'مالذي يحدث؟';
+      document.body.classList.add('feed-compose-open');
+      setTimeout(setKeyboardInset,80);
+    }
+    if(e.target.matches('#feed-comments-fullscreen .feed-comment-form input')){
+      e.target.placeholder=appEnglish()?'Post your reply':'اكتب ردك...';
+      setTimeout(setKeyboardInset,80);
+    }
+  });
+  document.addEventListener('focusout',e=>{
+    if(e.target===text){setTimeout(()=>{if(!modal?.contains(document.activeElement))document.body.classList.remove('feed-compose-open');setKeyboardInset()},120)}
+    setTimeout(setKeyboardInset,120);
+  });
+  if(text){
+    text.placeholder=appEnglish()?"What's happening?":'مالذي يحدث؟';
+    text.addEventListener('input',()=>{if(!text.value)text.placeholder=appEnglish()?"What's happening?":'مالذي يحدث؟'});
+  }
+  const originalOpen=window.openFeedComposerModal;
+  if(typeof originalOpen==='function'){
+    window.openFeedComposerModal=function(){
+      const result=originalOpen.apply(this,arguments);
+      document.body.classList.add('feed-compose-open');
+      if(text)text.placeholder=appEnglish()?"What's happening?":'مالذي يحدث؟';
+      return result;
+    };
+  }
+  const originalClose=window.closeFeedComposerModal;
+  if(typeof originalClose==='function'){
+    window.closeFeedComposerModal=function(){
+      document.body.classList.remove('feed-compose-open');
+      return originalClose.apply(this,arguments);
+    };
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#feed-publish-btn')) document.body.classList.remove('feed-compose-open');
+  });
+  setKeyboardInset();
+})();
+</script>
+
+
+<style id="feed-keyboard-dock-fix-v7">
+#feed-compose-modal-body .feed-composer-bottom{bottom:var(--feed-keyboard-inset,0px)!important}
+#feed-comments-fullscreen .feed-comment-form{bottom:var(--feed-keyboard-inset,0px)!important}
+#feed-compose-modal .modal-body{padding-bottom:calc(12px + var(--feed-keyboard-inset,0px))!important}
+#feed-compose-modal-body .feed-composer-bottom{direction:ltr!important}
+#feed-compose-modal-body .feed-publish-btn{direction:rtl!important}
+</style>
+<script>
+(function(){
+ const b=document.getElementById('feed-publish-btn');
+ if(b){const set=()=>{if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=appEnglish()?'Post':'نشر';};set();window.addEventListener('app-language-changed',set);}
+ const t=document.getElementById('feed-post-text');
+ if(t)t.placeholder=appEnglish()?"What's happening?":'مالذي يحدث؟';
+})();
+</script>
+
 </body>
+
+<style id="feed-twitter-compact-overrides">
+/* Social timeline: clean, compact, post-first layout inspired by familiar microblog feeds. */
+#tab-feed{padding-top:8px!important}
+#community-feed-list{gap:0!important;border-top:1px solid var(--border-color)}
+#community-feed-list .feed-post{border:0!important;border-bottom:1px solid var(--border-color)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:14px 4px!important;animation:none!important}
+#community-feed-list .feed-post-head{gap:9px;margin-bottom:7px}
+#community-feed-list .feed-post .feed-avatar{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;font-size:14px!important}
+#community-feed-list .feed-post-author strong{font-size:12px!important;font-weight:850}
+#community-feed-list .feed-post-author small{font-size:10px!important}
+#community-feed-list .feed-post-text{font-size:13px!important;line-height:1.75!important;margin:5px 0 8px!important}
+#community-feed-list .feed-post-image{width:100%!important;max-height:330px!important;object-fit:contain!important;border:1px solid var(--border-color)!important;border-radius:15px!important;margin:8px 0 9px!important;background:var(--surface-2)!important}
+#community-feed-list .feed-post-stats{font-size:9px!important;padding-bottom:7px!important}
+#community-feed-list .feed-post-actions{padding-top:6px!important;gap:3px!important}
+#community-feed-list .feed-post-action{min-height:34px!important;padding:5px 6px!important;font-size:10px!important}
+#community-feed-list .feed-post-action svg{width:16px!important;height:16px!important}
+.feed-toolbar{gap:6px!important;margin-bottom:8px!important}.feed-search{height:39px!important;border-radius:13px!important}.feed-toolbar .rg-select-trigger,.feed-toolbar .feed-refresh-btn{height:39px!important;border-radius:13px!important}.feed-filter-row{padding-bottom:8px!important}.feed-filter{height:31px!important;padding-inline:12px!important;font-size:10px!important}
+/* Smaller media and bubbles throughout the app. */
+.chat-message{max-width:min(76%,440px)!important;padding:7px 10px 6px!important}
+.chat-message .chat-message-text{font-size:12px!important;line-height:1.6!important}
+.chat-message-image{max-width:min(58vw,300px)!important;max-height:300px!important}
+.chat-message-audio{width:min(240px,62vw)!important;height:38px!important}
+.chat-box-body{gap:2px!important;padding:12px 11px 18px!important}
+.feed-compose-modal{z-index:12500!important;padding-top:env(safe-area-inset-top)!important;padding-bottom:env(safe-area-inset-bottom)!important}
+.feed-compose-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 17px!important;border-bottom:1px solid var(--border-color)!important}
+.feed-compose-header>div{display:grid;gap:2px}.feed-compose-header h3{font-size:17px!important;margin:0}.feed-compose-header small{font-size:11px;color:var(--text-muted)}
+.feed-compose-modal-body{width:100%;max-width:720px;margin:0 auto;padding:18px 16px 28px!important;overflow-y:auto;overscroll-behavior:contain}
+.feed-compose-modal-body #feed-composer{display:block!important;width:100%;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.feed-compose-modal-body #feed-composer .feed-composer-top{position:static!important;display:flex!important;align-items:center!important;margin:0 0 14px!important;gap:10px!important}
+.feed-compose-modal-body #feed-composer .feed-composer-top>div{display:grid!important;gap:3px}
+.feed-compose-modal-body #feed-composer .feed-composer-top strong{font-size:14px!important}
+.feed-compose-modal-body #feed-composer .feed-composer-top small{display:block!important;font-size:11px!important;color:var(--text-muted)}
+.feed-compose-modal-body #feed-composer .feed-composer-lock{display:inline-flex!important;margin-inline-start:auto!important;font-size:10px!important}
+.feed-compose-modal-body #feed-post-text{display:block!important;width:100%!important;min-height:180px!important;max-height:42vh!important;resize:vertical!important;border:1px solid var(--border-color)!important;border-radius:17px!important;background:var(--surface-2)!important;padding:15px!important;font-size:15px!important;line-height:1.8!important}
+.feed-compose-modal-body #feed-composer .feed-image-preview:not([hidden]){display:block!important;width:100%!important;max-width:100%!important;margin-top:14px!important}
+.feed-compose-modal-body #feed-composer .feed-image-preview img{max-height:300px!important;object-fit:contain!important}
+.feed-compose-modal-body #feed-composer .feed-composer-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-top:14px!important;flex-wrap:wrap}
+.feed-compose-modal-body #feed-composer .feed-composer-tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+.feed-compose-modal-body #feed-composer .feed-publish-btn{min-height:42px!important}
+.nav-compose-btn{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--primary);color:#fff;box-shadow:0 5px 16px color-mix(in srgb,var(--primary) 35%,transparent);cursor:pointer;transition:transform .15s ease}
+.nav-compose-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.nav-compose-btn:active{transform:scale(.92)}
+body.is-typing #app-bottom-nav{display:none!important}
+@media(max-width:520px){#community-feed-list .feed-post{padding:12px 2px!important}#community-feed-list .feed-post-image{max-height:270px!important}.chat-message{max-width:84%!important}.chat-message-image{max-width:min(55vw,250px)!important;max-height:250px!important}.nav-compose-btn{width:39px;height:39px;flex-basis:39px}.feed-compose-modal-body{padding:14px 13px 24px!important}.feed-compose-modal-body #feed-post-text{min-height:160px!important}}
+</style>
+
+<script id="feed-compose-modal-controller">
+(function(){
+  const box=document.getElementById('feed-composer');
+  const body=document.getElementById('feed-compose-modal-body');
+  const anchor=document.getElementById('feed-composer-home-anchor');
+  if(box&&body&&anchor) body.appendChild(box);
+  window.openFeedComposerModal=function(){
+    if(typeof requireFeedConnection==='function'&&!requireFeedConnection())return;
+    const modal=document.getElementById('feed-compose-modal');
+    if(!modal)return;
+    if(typeof openFullscreenModal==='function')openFullscreenModal('feed-compose-modal');else modal.classList.add('open');
+    const ta=document.getElementById('feed-post-text');
+    if(ta){setTimeout(()=>{ta.focus({preventScroll:true});},180);}
+  };
+  window.closeFeedComposerModal=function(){
+    const modal=document.getElementById('feed-compose-modal');
+    if(typeof closeFullscreenModal==='function')closeFullscreenModal('feed-compose-modal');else if(modal)modal.classList.remove('open');
+    const box=document.getElementById('feed-composer');if(box)box.classList.remove('is-open');
+  };
+  document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,[contenteditable="true"]'))document.body.classList.add('is-typing');});
+  document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('input,textarea,[contenteditable="true"]'))document.body.classList.remove('is-typing');},120);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('feed-compose-modal')?.classList.contains('open'))window.closeFeedComposerModal();});
+  const fabSync=()=>{if(typeof updateHomeComposeFab==='function')updateHomeComposeFab();};
+  new MutationObserver(fabSync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});
+  document.addEventListener('DOMContentLoaded',fabSync);setTimeout(fabSync,0);setTimeout(fabSync,500);
+})();
+</script>
+
 </html>
 <style>
 .side-menu-user{gap:12px}.side-menu-avatar-wrap{position:relative;display:block;flex:0 0 48px;width:48px;height:48px;cursor:pointer}.side-menu-avatar-wrap .side-menu-avatar{width:48px;height:48px;border-radius:16px;overflow:hidden}.side-avatar-edit{position:absolute;right:-4px;bottom:-4px;width:21px;height:21px;border:2px solid var(--card-bg);border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff}.side-avatar-edit svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.side-menu-avatar-wrap input{display:none}
@@ -4424,3 +4839,13 @@ html.theme-oled .bottom-nav,html.theme-navy .bottom-nav{border-color:rgba(255,25
 .service-header p,.private-contact-copy small,.rg-service-meta,.chat-seen-status{font-size:12.5px}
 </style>
 
+<style id="feed-home-fab-and-comments-v5">
+#home-compose-fab.home-compose-fab{position:fixed;z-index:11000;right:max(20px,env(safe-area-inset-right));bottom:calc(max(22px,env(safe-area-inset-bottom)) + 78px);width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;background:#1d9bf0;color:#fff;box-shadow:0 7px 22px #1d9bf055;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+#home-compose-fab[hidden]{display:none!important}#home-compose-fab svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}#home-compose-fab:active{transform:scale(.93)}
+.feed-post-actions{border-top:0!important;justify-content:space-between!important;margin-top:8px!important;padding-top:5px!important}
+.feed-post-action{min-width:42px!important;min-height:38px!important;border:0!important;border-radius:50px!important;background:transparent!important;flex:1!important;justify-content:center!important;color:var(--text-muted)!important;padding:5px 8px!important}
+.feed-post-action svg{width:19px!important;height:19px!important;stroke-width:1.8!important}.feed-post-action.liked{color:#f91880!important;background:transparent!important}.feed-post-action.saved{color:#1d9bf0!important;background:transparent!important}
+.feed-comments{display:block;margin-top:12px;padding:14px!important;border:1px solid var(--border-color);border-radius:18px!important;background:var(--surface-2)!important;box-shadow:inset 0 1px 0 #ffffff08}
+.feed-comments[hidden]{display:none!important}.feed-comment{gap:10px!important;padding:8px 0!important}.feed-comment-body{background:var(--card-bg)!important;border:1px solid var(--border-color);border-radius:15px!important;padding:10px 12px!important}.feed-comment-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.feed-comment-tools{display:flex;gap:8px}.feed-comment-tool{border:0;background:transparent;color:var(--primary);font:inherit;font-size:11px;font-weight:800;padding:3px 5px}.feed-comment-tool.danger{color:#d34b58}.feed-reply-list{display:grid;gap:7px;margin:9px 0 0 14px;padding-inline-start:10px;border-inline-start:2px solid var(--primary-border)}.feed-reply{display:flex;gap:7px}.feed-reply-body{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:var(--bg-main);border:1px solid var(--border-color)}.feed-reply-body strong{font-size:11px}.feed-reply-body p{font-size:12px;line-height:1.65;margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:520px){#home-compose-fab.home-compose-fab{width:54px;height:54px;right:17px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 76px)}}
+</style>
