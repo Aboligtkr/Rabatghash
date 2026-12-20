@@ -129,6 +129,11 @@ const communityPostSchema = new mongoose.Schema({
   comments: [{
     user: { type: String, required: true },
     text: { type: String, required: true, maxlength: 500 },
+    replies: [{
+      user: { type: String, required: true },
+      text: { type: String, required: true, maxlength: 500 },
+      createdAt: { type: Date, default: Date.now }
+    }],
     createdAt: { type: Date, default: Date.now }
   }],
   pinned: { type: Boolean, default: false },
@@ -689,6 +694,71 @@ io.on('connection', (socket) => {
         await createInboxNotification(post.author, user, 'comment', `${displayName(user)} علّق على منشورك: ${text.slice(0,120)}`, String(post._id));
         if (typeof ack === 'function') ack({ ok: true });
       } catch (err) { console.error('[Feed] comment error:', err); fail('تعذر إضافة التعليق'); }
+    });
+
+    socket.on('feed_comment_reply', async (payload, ack) => {
+      const user = String(socket.data.citizen || '').trim().toLowerCase();
+      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
+      if (!user || !validCitizen(user)) return fail('سجّل الدخول كمواطن للرد على التعليقات');
+      const text = typeof payload?.text === 'string' ? payload.text.trim().slice(0, 500) : '';
+      if (!text) return fail('اكتب الرد أولاً');
+      if (!mongoose.isValidObjectId(String(payload?.postId || '')) || !mongoose.isValidObjectId(String(payload?.commentId || ''))) return fail('التعليق غير موجود');
+      const now = Date.now();
+      if (now - Number(socket.data.feedLastCommentAt || 0) < 2500) return fail('تمهّل قليلاً قبل إرسال رد آخر');
+      try {
+        const post = await CommunityPost.findById(payload.postId).select('-image');
+        if (!post) return fail('المشاركة غير موجودة');
+        const comment = post.comments.id(payload.commentId);
+        if (!comment) return fail('التعليق غير موجود');
+        const totalReplies = (comment.replies || []).length;
+        if (totalReplies >= 100) return fail('وصل التعليق إلى الحد الأقصى من الردود');
+        socket.data.feedLastCommentAt = now;
+        comment.replies.push({ user, text, createdAt: new Date() });
+        post.updatedAt = new Date();
+        await post.save();
+        const update = postToPublic(post, await postHasImage(post._id));
+        io.emit('feed_post_updated', update);
+        if (typeof ack === 'function') ack({ ok: true });
+      } catch (err) { console.error('[Feed] reply error:', err); fail('تعذر إضافة الرد'); }
+    });
+
+    socket.on('feed_comment_delete', async (payload, ack) => {
+      const user = String(socket.data.citizen || '').trim().toLowerCase();
+      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
+      if (!user || !validCitizen(user)) return fail('سجّل الدخول أولاً');
+      if (!mongoose.isValidObjectId(String(payload?.postId || '')) || !mongoose.isValidObjectId(String(payload?.commentId || ''))) return fail('التعليق غير موجود');
+      try {
+        const post = await CommunityPost.findById(payload.postId).select('-image');
+        if (!post) return fail('المشاركة غير موجودة');
+        const comment = post.comments.id(payload.commentId);
+        if (!comment) return fail('التعليق غير موجود');
+        if (comment.user !== user) return fail('حذف التعليق متاح لصاحبه فقط');
+        comment.deleteOne();
+        post.updatedAt = new Date();
+        await post.save();
+        io.emit('feed_post_updated', postToPublic(post, await postHasImage(post._id)));
+        if (typeof ack === 'function') ack({ ok: true });
+      } catch (err) { console.error('[Feed] comment delete error:', err); fail('تعذر حذف التعليق'); }
+    });
+
+    socket.on('feed_comment_reply_delete', async (payload, ack) => {
+      const user = String(socket.data.citizen || '').trim().toLowerCase();
+      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
+      if (!user || !validCitizen(user)) return fail('سجّل الدخول أولاً');
+      if (![payload?.postId, payload?.commentId, payload?.replyId].every(value => mongoose.isValidObjectId(String(value || '')))) return fail('الرد غير موجود');
+      try {
+        const post = await CommunityPost.findById(payload.postId).select('-image');
+        if (!post) return fail('المشاركة غير موجودة');
+        const comment = post.comments.id(payload.commentId);
+        const reply = comment?.replies?.id(payload.replyId);
+        if (!reply) return fail('الرد غير موجود');
+        if (reply.user !== user) return fail('حذف الرد متاح لصاحبه فقط');
+        reply.deleteOne();
+        post.updatedAt = new Date();
+        await post.save();
+        io.emit('feed_post_updated', postToPublic(post, await postHasImage(post._id)));
+        if (typeof ack === 'function') ack({ ok: true });
+      } catch (err) { console.error('[Feed] reply delete error:', err); fail('تعذر حذف الرد'); }
     });
 
     socket.on('feed_delete', async (payload, ack) => {
