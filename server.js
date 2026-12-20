@@ -11,15 +11,44 @@ const { initializeApp, cert, getApps } = require('firebase-admin/app');
 const { getMessaging } = require('firebase-admin/messaging');
 let webPush = null;
 try { webPush = require('web-push'); } catch (_) { console.warn('[WebPush] ثبّت الحزمة عبر npm install web-push لتفعيل إشعارات المتصفح.'); }
+process.on('unhandledRejection', err => console.error('[unhandledRejection]', err));
+process.on('uncaughtException', err => console.error('[uncaughtException]', err));
+
 const app = express();
 app.use(cors());
-app.use(express.static(__dirname));
+// لا تُعرض ملفات السيرفر والأسرار عبر الاستضافة الثابتة (server.js, serviceAccountKey.json, .env ...)
+const BLOCKED_STATIC = /^\/(server\.js|serviceaccountkey[^/]*|package(-lock)?\.json|node_modules|\.env[^/]*|\.git|[^/]*\.(pem|key|log|md))(\/|$)/i;
+app.use((req, res, next) => {
+  let pathName;
+  try { pathName = decodeURIComponent(req.path); } catch (_) { return res.status(400).end(); }
+  if (BLOCKED_STATIC.test(pathName) || pathName.split('/').some(part => part.startsWith('.'))) return res.status(404).end();
+  next();
+});
+app.use(express.static(__dirname, { dotfiles: 'deny' }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 app.get('/api/push/vapid-public-key', (_req, res) => {
   if (!vapidPublicKey || !vapidPrivateKey || !webPush) return res.status(503).json({ ok: false, error: 'Web Push is not configured' });
   res.json({ ok: true, publicKey: vapidPublicKey });
+});
+
+app.get('/api/feed/image/:id', async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) return res.status(404).end();
+    const post = await CommunityPost.findById(req.params.id).select('image').lean();
+    const match = /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/s.exec(post?.image || '');
+    if (!match) return res.status(404).end();
+    res.set({
+      'Content-Type': match[1],
+      'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff'
+    });
+    res.send(Buffer.from(match[2], 'base64'));
+  } catch (err) {
+    console.error('[Feed] image error:', err);
+    res.status(500).end();
+  }
 });
 
 app.get('/health', (_req, res) => {
@@ -61,7 +90,7 @@ try {
 const MONGO_URI = process.env.MONGO_URI;
 
 mongoose.connect(MONGO_URI || "mongodb://127.0.0.1:27017/rabatghash")
-    .then(() => console.log("تم الاتصال بنجاح بقاعدة البيانات MongoDB"))
+    .then(() => { console.log("تم الاتصال بنجاح بقاعدة البيانات MongoDB"); return loadPersistentState(); })
     .catch(err => console.error("خطأ في الاتصال بقاعدة البيانات:", err));
 
 const messageSchema = new mongoose.Schema({
@@ -110,6 +139,16 @@ const communityPostSchema = new mongoose.Schema({
 communityPostSchema.index({ pinned: -1, createdAt: -1 });
 const CommunityPost = mongoose.model('CommunityPost', communityPostSchema);
 
+// الصور لا تُرسل أبداً داخل رسائل socket (كل صورة حتى 850KB وتُضاعف على كل المتصلين وتسبب انهيار الذاكرة).
+// يُرسل علم hasImage فقط، والصورة تُجلب من /api/feed/image/:id وتُخزَّن مؤقتاً في التطبيق.
+const postToPublic = (doc, hasImage) => {
+  const o = typeof doc.toObject === 'function' ? doc.toObject() : { ...doc };
+  delete o.image;
+  o.hasImage = !!hasImage;
+  return o;
+};
+const postHasImage = async id => !!(await CommunityPost.exists({ _id: id, image: { $nin: ['', null] } }));
+
 // Community services: expiring stories, calendar events, polls, official documents and inbox.
 const storySchema = new mongoose.Schema({
   author: { type: String, required: true, index: true },
@@ -156,9 +195,10 @@ const inboxNotificationSchema = new mongoose.Schema({
   message: { type: String, required: true, maxlength: 300 },
   targetId: { type: String, default: '' },
   readAt: { type: Date, default: null },
-  createdAt: { type: Date, default: Date.now, index: true }
+  createdAt: { type: Date, default: Date.now, index: true },
+  expiresAt: { type: Date, default: () => new Date(Date.now() + 48 * 60 * 60 * 1000) }
 });
-inboxNotificationSchema.index({ createdAt: 1 }, { expireAfterSeconds: 90 * 86400 });
+inboxNotificationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 const InboxNotification = mongoose.model('InboxNotification', inboxNotificationSchema);
 
 async function createInboxNotification(recipient, actor, type, message, targetId = '') {
@@ -222,7 +262,11 @@ const weekKey = (date = new Date()) => {
   return `${d.getUTCFullYear()}-W${String(Math.ceil((((d - yearStart) / 86400000) + 1) / 7)).padStart(2, '0')}`;
 };
 async function savePlayerLeaderboard() {
-  await GameState.findOneAndUpdate({ key: 'playerLeaderboardV2' }, { data: playerLeaderboard }, { upsert: true, new: true });
+  try {
+    await GameState.findOneAndUpdate({ key: 'playerLeaderboardV2' }, { data: playerLeaderboard }, { upsert: true, new: true });
+  } catch (e) {
+    console.error('خطأ في حفظ لوحة الصدارة:', e);
+  }
 }
 function buildLeaderboardSnapshot() {
   const games = {};
@@ -285,8 +329,6 @@ async function loadPersistentState() {
     console.error("خطأ في استرجاع الحالة الثابتة:", e);
   }
 }
-loadPersistentState();
-
 async function saveLeaderboardToDB() {
   try {
     await GameState.findOneAndUpdate(
@@ -432,6 +474,25 @@ function sanitizeReply(reply) {
   };
 }
 
+const safeEqual = (a, b) => {
+  const x = crypto.createHash('sha256').update(String(a)).digest();
+  const y = crypto.createHash('sha256').update(String(b)).digest();
+  return crypto.timingSafeEqual(x, y);
+};
+const loginAttempts = new Map();
+const clientKey = socket => String(socket.handshake?.headers?.['x-forwarded-for'] || socket.handshake?.address || socket.id).split(',')[0].trim();
+const loginBlocked = key => { const r = loginAttempts.get(key); return !!r && r.until > Date.now(); };
+const loginFailed = key => {
+  const now = Date.now();
+  const r = loginAttempts.get(key) || { n: 0, first: now, until: 0 };
+  if (now - r.first > 10 * 60 * 1000) { r.n = 0; r.first = now; r.until = 0; }
+  r.n += 1;
+  if (r.n >= 8) r.until = now + 10 * 60 * 1000;
+  loginAttempts.set(key, r);
+};
+setInterval(() => { const now = Date.now(); for (const [k, r] of loginAttempts) if (r.until < now && now - r.first > 10 * 60 * 1000) loginAttempts.delete(k); }, 15 * 60 * 1000).unref();
+const displayName = user => citizensDB[user]?.name || user;
+
 const validCitizen = (name) => Object.prototype.hasOwnProperty.call(citizenCredentials, name);
 const configuredShuraCitizens = String(process.env.SHURA_CITIZENS || '')
   .split(',').map(name => name.trim().toLowerCase()).filter(Boolean);
@@ -538,7 +599,7 @@ io.on('connection', (socket) => {
     const user=String(socket.data.citizen||'').trim().toLowerCase();
     if(!user||!validCitizen(user))return typeof ack==='function'&&ack({ok:false,error:'سجّل الدخول كمواطن أولاً'});
     const avatar=typeof payload?.avatar==='string'?payload.avatar:'';
-    if(avatar && (!/^data:image\/webp;base64,/.test(avatar)||avatar.length>600000))return typeof ack==='function'&&ack({ok:false,error:'الصورة غير صالحة أو حجمها كبير'});
+    if(avatar && (!/^data:image\/webp;base64,/.test(avatar)||avatar.length>850000))return typeof ack==='function'&&ack({ok:false,error:'الصورة غير صالحة أو حجمها كبير'});
     try { await CitizenProfile.findOneAndUpdate({user},{user,avatar,updatedAt:new Date()},{upsert:true,new:true}); io.emit('profile_updated',{user,avatar}); if(typeof ack==='function')ack({ok:true}); }
     catch(err){console.error('[Profiles] update:',err);if(typeof ack==='function')ack({ok:false,error:'تعذر حفظ الصورة الشخصية'});}
   });
@@ -548,7 +609,15 @@ io.on('connection', (socket) => {
       if (typeof ack !== 'function') return;
       try {
         const offset = Number.isInteger(Number(_payload?.offset)) ? Math.max(0, Math.min(5000, Number(_payload.offset))) : 0;
-        const posts = await CommunityPost.find({}).sort({ pinned: -1, createdAt: -1 }).skip(offset).limit(20).lean();
+        const posts = await CommunityPost.aggregate([
+          { $sort: { pinned: -1, createdAt: -1 } },
+          { $skip: offset },
+          { $limit: 20 },
+          { $project: {
+              author: 1, text: 1, category: 1, likes: 1, comments: 1, pinned: 1, pinnedBy: 1, createdAt: 1, updatedAt: 1,
+              hasImage: { $gt: [{ $strLenCP: { $ifNull: ['$image', ''] } }, 0] }
+          } }
+        ]);
         ack({ ok: true, posts, hasMore: posts.length === 20, offset });
       } catch (err) {
         console.error('[Feed] fetch error:', err);
@@ -563,14 +632,14 @@ io.on('connection', (socket) => {
       const now = Date.now();
       if (now - Number(socket.data.feedLastPostAt || 0) < 12000) return fail('انتظر قليلاً قبل نشر مشاركة جديدة');
       const text = typeof payload?.text === 'string' ? payload.text.trim().slice(0, 1500) : '';
-      const image = typeof payload?.image === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(payload.image) && payload.image.length <= 600000 ? payload.image : '';
+      const image = typeof payload?.image === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(payload.image) && payload.image.length <= 850000 ? payload.image : '';
       const category = ['update', 'question', 'achievement', 'announcement'].includes(payload?.category) ? payload.category : 'update';
       if (!text && !image) return fail('اكتب نصاً أو أرفق صورة قبل النشر');
       if (payload?.image && !image) return fail('الصورة غير مدعومة أو حجمها كبير');
       try {
         socket.data.feedLastPostAt = now;
         const post = await new CommunityPost({ author: user, text, image, category, createdAt: new Date(), updatedAt: new Date() }).save();
-        const data = post.toObject();
+        const data = postToPublic(post, !!image);
         io.emit('feed_post_created', data);
         if (typeof ack === 'function') ack({ ok: true, post: data });
       } catch (err) {
@@ -585,17 +654,15 @@ io.on('connection', (socket) => {
       if (!user || !validCitizen(user)) return fail('سجّل الدخول كمواطن للتفاعل مع المنشورات');
       if (!mongoose.isValidObjectId(String(payload?.postId || ''))) return fail('المشاركة غير موجودة');
       try {
-        const post = await CommunityPost.findById(payload.postId);
+        const post = await CommunityPost.findById(payload.postId).select('-image');
         if (!post) return fail('المشاركة غير موجودة');
         const alreadyLiked = (post.likes || []).includes(user);
         post.likes = alreadyLiked ? post.likes.filter(name => name !== user) : [...post.likes, user];
         post.updatedAt = new Date();
         await post.save();
-        const data = post.toObject();
-        const update = { ...data };
-        delete update.image;
+        const update = postToPublic(post, await postHasImage(post._id));
         io.emit('feed_post_updated', update);
-        await createInboxNotification(post.author, user, 'like', `${user} تفاعل مع منشورك`, String(post._id));
+        await createInboxNotification(post.author, user, 'like', `${displayName(user)} تفاعل مع منشورك`, String(post._id));
         if (typeof ack === 'function') ack({ ok: true });
       } catch (err) { console.error('[Feed] like error:', err); fail('تعذر تحديث الإعجاب'); }
     });
@@ -610,18 +677,16 @@ io.on('connection', (socket) => {
       const now = Date.now();
       if (now - Number(socket.data.feedLastCommentAt || 0) < 2500) return fail('تمهّل قليلاً قبل إرسال تعليق آخر');
       try {
-        const post = await CommunityPost.findById(payload.postId);
+        const post = await CommunityPost.findById(payload.postId).select('-image');
         if (!post) return fail('المشاركة غير موجودة');
         if ((post.comments || []).length >= 200) return fail('وصلت هذه المشاركة إلى الحد الأقصى من التعليقات');
         socket.data.feedLastCommentAt = now;
         post.comments.push({ user, text, createdAt: new Date() });
         post.updatedAt = new Date();
         await post.save();
-        const data = post.toObject();
-        const update = { ...data };
-        delete update.image;
+        const update = postToPublic(post, await postHasImage(post._id));
         io.emit('feed_post_updated', update);
-        await createInboxNotification(post.author, user, 'comment', `${user} علّق على منشورك: ${text.slice(0,120)}`, String(post._id));
+        await createInboxNotification(post.author, user, 'comment', `${displayName(user)} علّق على منشورك: ${text.slice(0,120)}`, String(post._id));
         if (typeof ack === 'function') ack({ ok: true });
       } catch (err) { console.error('[Feed] comment error:', err); fail('تعذر إضافة التعليق'); }
     });
@@ -632,9 +697,9 @@ io.on('connection', (socket) => {
       if (!user || !validCitizen(user)) return fail('سجّل الدخول أولاً');
       if (!mongoose.isValidObjectId(String(payload?.postId || ''))) return fail('المشاركة غير موجودة');
       try {
-        const post = await CommunityPost.findById(payload.postId);
+        const post = await CommunityPost.findById(payload.postId).select('-image');
         if (!post) return fail('المشاركة غير موجودة');
-        if (post.author !== user && !canAccessShura(user)) return fail('لا تملك صلاحية حذف هذه المشاركة');
+        if (post.author !== user) return fail('الحذف متاح لصاحب المنشور فقط');
         await post.deleteOne();
         io.emit('feed_post_deleted', { postId: String(post._id) });
         if (typeof ack === 'function') ack({ ok: true });
@@ -647,16 +712,14 @@ io.on('connection', (socket) => {
       if (!user || !validCitizen(user) || !canAccessShura(user)) return fail('تثبيت الإعلانات متاح لأعضاء مجلس الشورى فقط');
       if (!mongoose.isValidObjectId(String(payload?.postId || ''))) return fail('المشاركة غير موجودة');
       try {
-        const post = await CommunityPost.findById(payload.postId);
+        const post = await CommunityPost.findById(payload.postId).select('-image');
         if (!post) return fail('المشاركة غير موجودة');
         if (post.category !== 'announcement') return fail('يمكن تثبيت الإعلانات الرسمية فقط');
         post.pinned = !post.pinned;
         post.pinnedBy = post.pinned ? user : '';
         post.updatedAt = new Date();
         await post.save();
-        const data = post.toObject();
-        const update = { ...data };
-        delete update.image;
+        const update = postToPublic(post, await postHasImage(post._id));
         io.emit('feed_post_updated', update);
         if (typeof ack === 'function') ack({ ok: true });
       } catch (err) { console.error('[Feed] pin error:', err); fail('تعذر تحديث تثبيت المشاركة'); }
@@ -768,7 +831,7 @@ io.on('connection', (socket) => {
       const user=String(socket.data.citizen||'').trim().toLowerCase();
       if(typeof ack!=='function')return;
       if(!user||!validCitizen(user))return ack({ok:false,error:'سجّل الدخول لعرض صندوق الوارد'});
-      try { const items=await InboxNotification.find({recipient:user}).sort({createdAt:-1}).limit(100).lean(); ack({ok:true,items}); }
+      try { const cutoff=new Date(Date.now()-48*60*60*1000); const items=await InboxNotification.find({recipient:user,createdAt:{$gte:cutoff},expiresAt:{$gt:new Date()}}).sort({createdAt:-1}).limit(100).lean(); ack({ok:true,items}); }
       catch(err){console.error('[Inbox] fetch:',err);ack({ok:false,error:'تعذر تحميل صندوق الوارد'});}
     });
     socket.on('inbox_read', async (payload, ack) => {
@@ -786,7 +849,13 @@ io.on('connection', (socket) => {
             const username = String(payload?.username || '').trim().toLowerCase();
             const password = String(payload?.password || '').trim();
 
-            if (validCitizen(username) && citizenCredentials[username] === password) {
+            const throttleKey = clientKey(socket);
+            if (loginBlocked(throttleKey)) {
+                if (typeof ack === 'function') ack({ ok: false, error: 'محاولات كثيرة. حاول مرة أخرى بعد قليل.' });
+                return;
+            }
+            if (validCitizen(username) && safeEqual(citizenCredentials[username], password)) {
+                loginAttempts.delete(throttleKey);
                 if (socket.data.citizen && socket.data.citizen !== username) {
                     socket.leave('citizen:' + socket.data.citizen);
                     socket.leave('shura');
@@ -799,6 +868,7 @@ io.on('connection', (socket) => {
                     ack({ ok: true, user: username, role: 'مواطن' });
                 }
             } else {
+                loginFailed(throttleKey);
                 if (socket.data.citizen) socket.leave('citizen:' + socket.data.citizen);
                 socket.leave('citizens');
                 socket.leave('shura');
@@ -827,6 +897,11 @@ io.on('connection', (socket) => {
 
         let citizen = null;
         let issuedToken = null;
+        const throttleKey = clientKey(socket);
+        if (!token && loginBlocked(throttleKey)) {
+          if (typeof ack === 'function') ack({ ok: false, error: 'محاولات كثيرة. حاول مرة أخرى بعد قليل.' });
+          return;
+        }
 
         if (token && token.length <= 256) {
           const session = await CitizenSession.findOne({
@@ -842,17 +917,21 @@ io.on('connection', (socket) => {
             citizen = session.citizen;
           }
 
-        } else if (
-          validCitizen(name) &&
-          citizenCredentials[name] === password
-        ) {
-          citizen = name;
-          issuedToken = crypto.randomBytes(32).toString('hex');
-          await CitizenSession.create({
-            tokenHash: hashSession(issuedToken),
-            citizen,
-            expiresAt: new Date(Date.now() + 30 * 86400000)
-          });
+        }
+
+        if (!citizen && password && !loginBlocked(throttleKey)) {
+          if (validCitizen(name) && safeEqual(citizenCredentials[name], password)) {
+            citizen = name;
+            loginAttempts.delete(throttleKey);
+            issuedToken = crypto.randomBytes(32).toString('hex');
+            await CitizenSession.create({
+              tokenHash: hashSession(issuedToken),
+              citizen,
+              expiresAt: new Date(Date.now() + 30 * 86400000)
+            });
+          } else {
+            loginFailed(throttleKey);
+          }
         }
 
         if (citizen) {
