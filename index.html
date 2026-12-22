@@ -1100,7 +1100,18 @@ body{background-image:radial-gradient(ellipse at 92% -4%,color-mix(in srgb,var(-
 .xd-layer .xd-input{flex:1;min-width:0;margin:0;border:1px solid var(--xd-rule);border-radius:999px;background:var(--xd-bg);color:var(--xd-fg);padding:11px 18px;font-size:16px}
 .xd-layer .xd-send{color:var(--xd-link);font-weight:700;padding:0 8px}
 body.xd-open{overflow:hidden}
-body.xd-open #app-bottom-nav{z-index:901}
+body.xd-open #app-bottom-nav,body.xd-open #home-compose-fab.home-compose-fab{display:none!important}
+.xd-layer{z-index:1250}
+.xd-scroll{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:16px}
+.xd-layer .xd-actions .xd-icon{min-width:40px!important;min-height:40px!important;justify-content:center;touch-action:manipulation}
+.xd-form{border-top:1px solid var(--xd-rule);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:block}
+.xd-line-in{display:flex;align-items:flex-end;gap:8px}
+.xd-layer .xd-input{resize:none;line-height:22px;height:44px;border-radius:22px;width:auto!important}
+.xd-layer .xd-send{flex:0 0 auto;width:auto!important;min-width:64px;height:44px;border-radius:22px;background:var(--xd-link)!important;color:#fff!important}
+.xd-layer .xd-send:disabled{opacity:.45}
+.xd-chip{display:flex;justify-content:space-between;align-items:center;padding:0 8px 6px;color:var(--xd-link);font-size:14px}
+.xd-chip[hidden]{display:none}
+.xd-layer .xd-chip button{min-width:36px;min-height:32px;width:auto!important}
 </style>
 </head>
 <body>
@@ -4203,7 +4214,7 @@ function buildCommunityPostCard(post) {
 
   if (post.text) article.appendChild(feedElement('p', 'feed-post-text', post.text, true));
   // Feed payloads intentionally contain no image bytes. Fetch only the protected image route.
-  const imageSrc = post.hasImage === true ? `/api/feed/image/${encodeURIComponent(id)}` : '';
+  const imageSrc = post.hasImage === true ? `${RG_API_BASE}/api/feed/image/${encodeURIComponent(id)}` : '';
   if (imageSrc) {
     const image = feedElement('img', 'feed-post-image');
     image.alt = appEnglish() ? 'Community post image' : 'صورة من منشور المجتمع';
@@ -4583,22 +4594,39 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     head.append(el('strong','',feedUserLabel(c.user)),el('small','','@'+String(c.user||'').toLowerCase()+' · '+ago(c.createdAt)));
     const me=String(currentUser||'').toLowerCase();
     if(isCitizenUser&&c._id){
-      acts.append(btn('xd-icon','comment',L('رد','Reply'),()=>replyTo(parentId||c._id,c.user),parentId?0:(c.replies||[]).length));
+      const rb=btn('xd-icon','comment',L('رد','Reply'),()=>replyTo(parentId||c._id,c.user));rb.append(el('span','',L('رد','Reply')));if(!String(c._id).startsWith('pending-'))acts.append(rb);
       if(String(c.user||'').toLowerCase()===me)acts.append(btn('xd-icon','trash',L('حذف','Delete'),()=>parentId?deleteCommunityCommentReply(post._id,parentId,c._id):deleteCommunityComment(post._id,c._id)));
     }
     body.append(head,text('xd-ctext',c.text||''),acts);r.append(avatar(c.user),body);return r;
   }
 
   function replyTo(commentId,user){
-    const i=cur.layer.querySelector('.xd-input');if(!i)return;
-    cur.replyTo=commentId;i.placeholder=L('الرد على @','Reply to @')+user;i.focus();
+    cur.replyTo=commentId;cur.replyUser=user;chip();cur.input?.focus();
+  }
+  function chip(){
+    const c=cur?.chip;if(!c)return;c.hidden=!cur.replyTo;
+    c.firstChild.textContent=L('رد على @','Replying to @')+(cur.replyUser||'');
+  }
+
+  function composer(layer,id){
+    const form=el('div','xd-form'),tag=el('div','xd-chip'),line=el('div','xd-line-in'),input=el('textarea','xd-input'),send=el('button','xd-send',L('رد','Reply'));
+    const x=el('button','','✕');x.setAttribute('aria-label',L('إلغاء','Cancel'));
+    x.onclick=()=>{cur.replyTo=null;chip();};tag.append(el('span',''),x);tag.hidden=true;
+    input.rows=1;input.maxLength=500;input.placeholder=L('اكتب ردك','Post your reply');input.dir='auto';
+    const fit=()=>{send.disabled=!input.value.trim();input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';};
+    input.oninput=fit;send.disabled=true;
+    send.onpointerdown=e=>e.preventDefault();
+    send.onclick=()=>{
+      const v=input.value.trim();if(!v||!requireFeedConnection())return;
+      const to=cur.replyTo;cur.replyTo=null;input.value='';fit();chip();
+      to?addCommunityCommentReply(id,to,v):addCommunityComment(id,v);
+    };
+    line.append(input,send);form.append(tag,line);cur.input=input;cur.chip=tag;return form;
   }
 
   function render(post){
     const {layer}=cur, id=String(post._id), author=String(post.author||'').toLowerCase(), me=String(currentUser||'').toLowerCase();
-    const scroll=layer.querySelector('.xd-scroll'), y=scroll?.scrollTop||0;
-    const old=layer.querySelector('.xd-input'), draft=old?.value||'', focused=old&&document.activeElement===old;
-    layer.replaceChildren();
+    const y=cur.main?.scrollTop||0;
 
     const top=el('header','xd-top'), back=svg('M20 12H4m7-7-7 7 7 7'), more=svg('M5 12h.01M12 12h.01M19 12h.01');
     back.setAttribute('aria-label',L('رجوع','Back'));back.onclick=()=>closeCommunityPostDetail();
@@ -4614,7 +4642,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     head.append(avatar(author),who(author));art.append(head);
     const t=translation(post);if(t)art.append(t);
     if(post.text)art.append(text('xd-text',post.text));
-    if(post.hasImage===true){const src='/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}
+    if(post.hasImage===true){const src=RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}
     const d=new Date(post.createdAt||Date.now()), loc=appEnglish()?'en-GB':'ar';
     art.append(el('div','xd-date',d.toLocaleTimeString(appEnglish()?'en-US':'ar',{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString(loc)));
 
@@ -4632,27 +4660,24 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     const rows=[...(post.comments||[])].sort((a,b)=>sort==='top'?(b.replies?.length||0)-(a.replies?.length||0):new Date(b.createdAt)-new Date(a.createdAt));
     rows.forEach(c=>{const g=el('div','xd-thread'),rs=c.replies||[];g.append(row(post,c,null,rs.length>0));rs.forEach((r,i)=>g.append(row(post,r,c._id,i<rs.length-1)));list.append(g);});
     if(!rows.length)list.append(el('p','xd-empty',L('لا توجد ردود بعد.','No replies yet.')));
-    main.append(art,order,list);layer.append(top,main);
+    main.append(art,order,list);
+    if(cur.main){cur.top.replaceWith(top);cur.main.replaceChildren(...main.childNodes);cur.top=top;cur.main.scrollTop=y;return;}
+    cur.top=top;cur.main=main;layer.append(top,main);
 
-    if(isCitizenUser){
-      const form=el('div','xd-form'),input=el('input','xd-input'),send=el('button','xd-send',L('رد','Reply'));
-      input.maxLength=500;input.value=draft;input.placeholder=L('اكتب ردك','Post your reply');
-      const submit=()=>{const v=input.value.trim();if(!v)return;const to=cur.replyTo,done=()=>{cur&&(cur.replyTo=null);};input.value='';to?addCommunityCommentReply(id,to,v,done):addCommunityComment(id,v,done);};
-      send.onclick=submit;input.onkeydown=e=>{if(e.key==='Enter')submit();};
-      form.append(input,send);layer.append(form);if(focused)input.focus();
-    }
-    main.scrollTop=y;
+    if(isCitizenUser)layer.append(composer(layer,id));
   }
 
   const find=id=>communityFeedPosts.find(p=>String(p._id)===String(id));
   window.openCommunityPostDetail=function(postId){
     const post=find(postId);if(cur||!post)return;
     const layer=el('section','xd-layer');layer.id='xd-post';layer.setAttribute('role','dialog');layer.dir='ltr';
-    layer.style.bottom=($('app-bottom-nav')?.offsetHeight||0)+'px';
+    ['touchstart','touchmove','touchend'].forEach(t=>layer.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
     document.body.append(layer);document.body.classList.add('xd-open');
-    cur={postId:String(postId),layer,replyTo:null};render(post);
+    cur={postId:String(postId),layer,replyTo:null};render(post);fitView();
     history.pushState({feedDetail:true},'','#post-'+encodeURIComponent(postId));
   };
+  function fitView(){const v=window.visualViewport;if(!cur||!v)return;cur.layer.style.top=v.offsetTop+'px';cur.layer.style.height=v.height+'px';cur.layer.style.bottom='auto';}
+  window.visualViewport?.addEventListener('resize',fitView);window.visualViewport?.addEventListener('scroll',fitView);
   window.closeCommunityPostDetail=function(){
     if(!cur)return;cur.layer.remove();cur=null;document.body.classList.remove('xd-open');
     if(location.hash.startsWith('#post-'))history.replaceState(null,'',location.pathname+location.search);
@@ -4664,7 +4689,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   $('app-bottom-nav')?.addEventListener('click',()=>closeCommunityPostDetail(),true);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCommunityPostDetail();});
   window.addEventListener('popstate',()=>closeCommunityPostDetail());
-  window.addEventListener('app-language-changed',()=>{if(cur){const p=find(cur.postId);if(p)render(p);}});
+  window.addEventListener('app-language-changed',()=>{if(cur){const p=find(cur.postId);if(p){cur.layer.replaceChildren();cur.main=null;render(p);}}});
   // X-like compact navigation while scrolling down the home timeline.
   function onScroll(){
     if(scrollTick)return;scrollTick=true;
