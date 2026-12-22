@@ -1069,7 +1069,9 @@ body{background-image:radial-gradient(ellipse at 92% -4%,color-mix(in srgb,var(-
 @media(prefers-color-scheme:dark){:root{--xd-bg:#000;--xd-fg:#e7e9ea;--xd-mute:#71767b;--xd-rule:#2f3336}}
 .xd-layer button{background:none;border:0;box-shadow:none;width:auto;margin:0;padding:0;color:inherit;font:inherit;min-height:0;cursor:pointer}
 .xd-layer p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-.xd-layer svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.xd-layer svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xd-layer .xd-top .xd-icon:last-of-type svg{stroke-width:3}
+.xd-layer .xd-input:focus{outline:none!important;box-shadow:none!important;border-color:var(--xd-link)!important}
 .xd-top{position:relative;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 8px 10px;text-align:center;font-size:18px}
 .xd-menu{position:absolute;right:12px;top:100%;background:var(--xd-bg);border:1px solid var(--xd-rule);border-radius:12px;z-index:2;display:grid}
 .xd-menu[hidden]{display:none}
@@ -3966,7 +3968,7 @@ try { savedFeedPostIds = JSON.parse(localStorage.getItem('rg_saved_feed_posts') 
 
 let citizenProfiles = Object.create(null);
 // All feed/profile acknowledgement calls get a bounded timeout and a connection guard.
-function feedSafeEmit(event, payload, callback, timeoutMs = 15000) {
+function feedSafeEmit(event, payload, callback, timeoutMs = 15000, retried = false) {
   const done = typeof callback === 'function' ? callback : () => {};
   let settled = false, requestTimer = null, connectTimer = null;
   const finish = result => {
@@ -3975,6 +3977,11 @@ function feedSafeEmit(event, payload, callback, timeoutMs = 15000) {
     clearTimeout(requestTimer);
     clearTimeout(connectTimer);
     socket?.off?.('connect', onConnect);
+    // الخادم ينسى تسجيل الدخول بعد انقطاع الاتصال: نعيد التوثيق ثم نكرر الطلب مرة واحدة
+    if (!retried && !result?.ok && /تسجيل الدخول|سجّل الدخول/.test(result?.error || '') && typeof authenticatePrivate === 'function') {
+      authenticatePrivate(ok => ok ? feedSafeEmit(event, payload, done, timeoutMs, true) : done({ ok: false, error: 'انتهت الجلسة. سجّل الخروج ثم ادخل مرة واحدة.' }));
+      return;
+    }
     done(result || { ok: false, error: 'لم يصل رد من الخادم.' });
   };
   const send = () => {
@@ -4668,18 +4675,19 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   }
 
   const find=id=>communityFeedPosts.find(p=>String(p._id)===String(id));
+  const chrome=hide=>['app-bottom-nav','home-compose-fab'].forEach(i=>{const e=$(i);if(!e)return;hide?e.style.setProperty('display','none','important'):e.style.removeProperty('display');});
   window.openCommunityPostDetail=function(postId){
     const post=find(postId);if(cur||!post)return;
     const layer=el('section','xd-layer');layer.id='xd-post';layer.setAttribute('role','dialog');layer.dir='ltr';
     ['touchstart','touchmove','touchend'].forEach(t=>layer.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
-    document.body.append(layer);document.body.classList.add('xd-open');
+    document.body.append(layer);document.body.classList.add('xd-open');chrome(true);
     cur={postId:String(postId),layer,replyTo:null};render(post);fitView();
     history.pushState({feedDetail:true},'','#post-'+encodeURIComponent(postId));
   };
   function fitView(){const v=window.visualViewport;if(!cur||!v)return;cur.layer.style.top=v.offsetTop+'px';cur.layer.style.height=v.height+'px';cur.layer.style.bottom='auto';}
   window.visualViewport?.addEventListener('resize',fitView);window.visualViewport?.addEventListener('scroll',fitView);
   window.closeCommunityPostDetail=function(){
-    if(!cur)return;cur.layer.remove();cur=null;document.body.classList.remove('xd-open');
+    if(!cur)return;cur.layer.remove();cur=null;document.body.classList.remove('xd-open');chrome(false);
     if(location.hash.startsWith('#post-'))history.replaceState(null,'',location.pathname+location.search);
     renderCommunityFeed();
   };
