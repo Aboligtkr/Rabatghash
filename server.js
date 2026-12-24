@@ -24,7 +24,8 @@ app.use((req, res, next) => {
   if (BLOCKED_STATIC.test(pathName) || pathName.split('/').some(part => part.startsWith('.'))) return res.status(404).end();
   next();
 });
-app.use(express.static(__dirname, { dotfiles: 'deny' }));
+const path = require('path');
+app.use(express.static(path.join(__dirname, 'www'), { dotfiles: 'deny' }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
