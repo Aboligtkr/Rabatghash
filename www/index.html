@@ -736,8 +736,8 @@ body{background:var(--bg-main);background-image:radial-gradient(ellipse at 90% 0
 .header:before{content:none}
 .header-logo,.app-logo{border:1px solid var(--primary-border);background:var(--card-bg);box-shadow:0 0 0 5px var(--primary-light)}
 .app-screen-section{max-width:1100px;padding:28px 22px 130px;animation:appear .3s ease both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.profile-card{position:relative;text-align:right;overflow:hidden;background:linear-gradient(120deg,#176c5b,#23977c 65%,#5eb99a)!important;border:1px solid #ffffff20;color:white;padding:34px 28px;min-height:145px;border-radius:26px;box-shadow:0 14px 35px #14634b25}
-.profile-card:after{content:'✧';position:absolute;left:22px;top:-52px;font-size:180px;color:#ffffff18;pointer-events:none}.profile-card:before{content:'RABATGHASH  •  COMMUNITY';display:block;color:#d9f6e9;letter-spacing:2px;font:700 9px system-ui;margin-bottom:13px;direction:ltr;text-align:right}.profile-card h2{font-size:clamp(22px,4vw,30px);line-height:1.5}.profile-card p{color:#e0f4eb;font-size:13px;line-height:1.8}
+.profile-card{position:relative;text-align:start;overflow:hidden;background:linear-gradient(120deg,#176c5b,#23977c 65%,#5eb99a)!important;border:1px solid #ffffff20;color:white;padding:34px 28px;min-height:145px;border-radius:26px;box-shadow:0 14px 35px #14634b25}
+.profile-card:after{content:'✧';position:absolute;left:22px;top:-52px;font-size:180px;color:#ffffff18;pointer-events:none}.profile-card:before{content:'RABATGHASH  •  COMMUNITY';display:block;color:#d9f6e9;letter-spacing:2px;font:700 9px system-ui;margin-bottom:13px;direction:ltr;text-align:start}.profile-card h2{font-size:clamp(22px,4vw,30px);line-height:1.5}.profile-card p{color:#e0f4eb;font-size:13px;line-height:1.8}
 .services-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px}.service-card,.citizen-item,.leaderboard-item,.adhkar-card-item{background:var(--card-bg);border:1px solid var(--border-color);box-shadow:var(--shadow-sm);border-radius:21px;padding:20px;transition:transform .2s,border-color .2s,background .2s}.service-card:hover{transform:translateY(-3px);border-color:var(--primary-border);background:var(--primary-light)}.service-icon{width:54px;height:54px;border-radius:17px;background:var(--primary-light);border:1px solid var(--primary-border);font-size:0;color:var(--primary);display:grid;place-items:center;flex-shrink:0}.service-icon svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .service-header h4{font-size:15px;font-weight:800}.service-header p{font-size:12px;line-height:1.8}.bottom-nav{width:min(570px,calc(100% - 28px));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 5px);padding:8px 9px;border-radius:999px;background:color-mix(in srgb,var(--card-bg) 57%,transparent);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);border:1px solid color-mix(in srgb,var(--text-main) 13%,transparent);box-shadow:0 14px 42px #0003, inset 0 1px 0 #ffffff35;gap:4px}.nav-item{flex:1;min-width:0;padding:7px 3px;border-radius:999px;gap:3px;font-size:10px;line-height:1.25;background:transparent;color:var(--text-muted);font-weight:800}.nav-item .nav-icon{width:25px;height:25px;display:grid;place-items:center}.nav-item .nav-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}.nav-item.active{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 12%,transparent)}.nav-item.active .nav-icon svg{transform:translateY(-1px) scale(1.06)}.nav-item:active{transform:scale(.96)}html.light-mode .bottom-nav{background:rgba(255,255,255,.62);border-color:#ffffffb8;box-shadow:0 14px 42px #33415520,inset 0 1px 0 #ffffffd9}html:not(.light-mode) .bottom-nav{background:rgba(15,23,42,.58);border-color:#ffffff24;box-shadow:0 14px 42px #0005,inset 0 1px 0 #ffffff20}
 .btn{background:linear-gradient(135deg,#1a987d,#14745f);color:white;border-radius:14px;box-shadow:none;font-weight:800}.btn:hover{background:linear-gradient(135deg,#28a98c,#16836b)}.logout-btn,.close-chat-btn{border-radius:12px;background:var(--primary-light);color:var(--primary);border:1px solid var(--primary-border)}
@@ -750,7 +750,7 @@ body{background:var(--bg-main);background-image:radial-gradient(ellipse at 90% 0
 /* Modern messenger experience */
 .private-inline-section{margin-top:22px;background:var(--card-bg);border:1px solid var(--border-color);border-radius:22px;padding:18px;box-shadow:var(--shadow-sm)}
 .private-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.private-section-heading h3{font-size:17px;color:var(--text-main);font-weight:900}.private-section-heading p{font-size:11px;color:var(--text-muted);margin-top:3px}.private-section-icon{width:42px;height:42px;border-radius:14px;background:var(--primary-light);display:grid;place-items:center;color:var(--primary);font-size:20px}
-.private-contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}.private-contact-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;text-align:right;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-main);color:var(--text-main);cursor:pointer;transition:.18s}.private-contact-item:active{transform:scale(.985)}.private-contact-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--primary-light);color:var(--primary);font-weight:900}.private-contact-copy{min-width:0;flex:1}.private-contact-copy strong{display:block;font-size:13px}.private-contact-copy small{display:block;color:var(--text-muted);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.private-contact-arrow{color:var(--text-muted)}.private-list-loading{padding:14px;color:var(--text-muted);font-size:12px;text-align:center}
+.private-contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}.private-contact-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;text-align:start;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-main);color:var(--text-main);cursor:pointer;transition:.18s}.private-contact-item:active{transform:scale(.985)}.private-contact-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--primary-light);color:var(--primary);font-weight:900}.private-contact-copy{min-width:0;flex:1}.private-contact-copy strong{display:block;font-size:13px}.private-contact-copy small{display:block;color:var(--text-muted);font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.private-contact-arrow{color:var(--text-muted)}.private-list-loading{padding:14px;color:var(--text-muted);font-size:12px;text-align:center}
 .chat-box-body{display:flex;flex-direction:column;align-items:stretch;direction:ltr;gap:4px!important;padding:16px 15px 22px!important;overflow-x:hidden;box-sizing:border-box}.chat-message{position:relative;direction:rtl;display:flex;flex-direction:column;width:max-content;max-width:min(78%,520px);min-width:0;box-sizing:border-box;padding:9px 12px 7px;margin:7px 0 3px;border:1px solid var(--border-color);border-radius:18px;background:var(--card-bg);color:var(--text-main);box-shadow:0 2px 8px #00000008;overflow-wrap:anywhere;word-break:break-word;touch-action:pan-y;align-self:flex-start}.chat-message.is-mine{align-self:flex-end;margin-inline-start:0;margin-inline-end:0;background:var(--primary);color:#fff;border-color:transparent;border-radius:18px}.chat-message:not(.is-mine){align-self:flex-start}.chat-message.is-grouped{margin-top:2px;border-radius:15px}.chat-message.is-mine.is-grouped{border-radius:15px}.chat-message .chat-message-meta{display:flex;align-items:center;gap:9px;font-size:10px;opacity:.78;margin-bottom:3px}.chat-message.is-grouped .chat-message-meta .chat-sender{display:none}.chat-message .chat-message-text{font-size:14px;line-height:1.7;white-space:pre-wrap;user-select:text}.chat-message-image{display:block;width:auto;max-width:min(68vw,420px);max-height:460px;object-fit:contain;border:0!important;outline:0!important;box-shadow:none!important;border-radius:2px!important;margin:5px 0 0;overflow:hidden;cursor:zoom-in;-webkit-tap-highlight-color:transparent}.chat-image-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%}.chat-image-save{cursor:pointer}.chat-message-audio{display:block;width:min(280px,68vw);max-width:100%;height:42px;margin:7px 0 2px;border-radius:22px}.chat-image-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%}.chat-image-save{display:grid;place-items:center;width:27px;height:27px;margin-top:5px;padding:0;border:1px solid var(--border-color);border-radius:50%;background:var(--card-bg);color:var(--text-main);text-decoration:none;user-select:none;-webkit-user-select:none}.chat-image-save svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chat-send-btn,.chat-voice-btn{width:43px;height:43px;min-width:43px;padding:0!important;display:grid;place-items:center;border:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.chat-send-btn svg,.chat-voice-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.chat-voice-btn{background:var(--primary-light)!important;color:var(--primary)!important;border:1px solid var(--primary-border)!important;border-radius:50%!important}.chat-voice-btn.is-recording{background:#fee2e2!important;color:#dc2626!important;border-color:#fca5a5!important;animation:voicePulse 1s infinite}@keyframes voicePulse{50%{box-shadow:0 0 0 5px #ef444422}}.chat-recording-label{font-size:10px;color:#dc2626;display:none;align-self:center;white-space:nowrap}.chat-recording-label.active{display:inline}.chat-footer .chat-send-btn{flex:0 0 43px}.chat-footer .chat-voice-btn{flex:0 0 43px}.chat-footer .chat-send-btn:focus,.chat-footer .chat-voice-btn:focus{outline:2px solid var(--primary);outline-offset:2px}.chat-message .chat-reply-quote{padding:7px 9px;margin:0 0 7px;border-right:3px solid var(--primary);border-radius:8px;background:#0000000c;font-size:11px;line-height:1.5;opacity:.9}.chat-message.is-mine .chat-reply-quote{border-right-color:#fff;background:#ffffff20}.chat-message .chat-edited{font-size:9px;opacity:.65;margin-right:5px}.chat-reactions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chat-reaction-chip{border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-main);border-radius:20px;padding:2px 7px;font-size:12px;line-height:1.5;display:inline-flex;align-items:center;gap:4px}.chat-reaction-names{font-size:9px;opacity:.72;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-message.is-mine .chat-reaction-chip{background:#ffffff20;border-color:#ffffff55;color:#fff}.chat-reply-preview{padding:9px 14px;background:var(--primary-light);border-top:1px solid var(--border-color);color:var(--text-main);font-size:11px;display:flex;align-items:center;justify-content:space-between;gap:10px}.chat-reply-preview[hidden]{display:none}.chat-reply-preview button{border:0;background:transparent;color:var(--primary);font-size:18px;cursor:pointer}.chat-footer{flex-shrink:0}
 /* Reply preview is anchored directly above the floating composer, not behind it. */
 .fullscreen-modal[id^="chat-modal-"] .chat-reply-preview,
@@ -784,7 +784,7 @@ body{background:var(--bg-main);background-image:radial-gradient(ellipse at 90% 0
 .app-dialog-confirm{background:var(--primary);color:white}
 @keyframes appDialogFade{from{opacity:0}to{opacity:1}}@keyframes appDialogPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 
-.message-actions-backdrop{display:none;position:fixed;inset:0;z-index:12000;background:transparent;align-items:flex-start;justify-content:flex-start;padding:0}.message-actions-backdrop.open{display:block}.message-actions-sheet{position:fixed;width:max-content;max-width:min(92vw,330px);background:var(--card-bg);border:1px solid var(--border-color);border-radius:17px;padding:8px 10px;box-shadow:0 10px 35px #0004;animation:messageSheetIn .12s ease}.message-actions-handle{display:none}.message-reaction-row{display:flex;justify-content:center;gap:5px;padding:2px 0 8px;border-bottom:1px solid var(--border-color)}.message-reaction-row button{border:0;background:var(--bg-main);border-radius:50%;width:35px;height:35px;font-size:18px;cursor:pointer}.message-action-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 7px;background:transparent;border:0;border-bottom:1px solid var(--border-color);color:var(--text-main);font:inherit;text-align:right;font-size:13px;cursor:pointer}.message-action-cancel{display:none}.chat-editing-hint{display:none;padding:6px 12px;background:var(--primary-light);color:var(--primary);font-size:11px;align-items:center;justify-content:space-between}.chat-editing-hint.active{display:flex}.chat-editing-hint button{border:0;background:transparent;color:var(--primary);font-size:17px}
+.message-actions-backdrop{display:none;position:fixed;inset:0;z-index:12000;background:transparent;align-items:flex-start;justify-content:flex-start;padding:0}.message-actions-backdrop.open{display:block}.message-actions-sheet{position:fixed;width:max-content;max-width:min(92vw,330px);background:var(--card-bg);border:1px solid var(--border-color);border-radius:17px;padding:8px 10px;box-shadow:0 10px 35px #0004;animation:messageSheetIn .12s ease}.message-actions-handle{display:none}.message-reaction-row{display:flex;justify-content:center;gap:5px;padding:2px 0 8px;border-bottom:1px solid var(--border-color)}.message-reaction-row button{border:0;background:var(--bg-main);border-radius:50%;width:35px;height:35px;font-size:18px;cursor:pointer}.message-action-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 7px;background:transparent;border:0;border-bottom:1px solid var(--border-color);color:var(--text-main);font:inherit;text-align:start;font-size:13px;cursor:pointer}.message-action-cancel{display:none}.chat-editing-hint{display:none;padding:6px 12px;background:var(--primary-light);color:var(--primary);font-size:11px;align-items:center;justify-content:space-between}.chat-editing-hint.active{display:flex}.chat-editing-hint button{border:0;background:transparent;color:var(--primary);font-size:17px}
 /* Editing mode is shown as a separate floating preview above the composer. */
 .fullscreen-modal[id^="chat-modal-"] .chat-editing-hint,
 #private-chat-modal .chat-editing-hint{
@@ -1050,6 +1050,54 @@ body{background-image:radial-gradient(ellipse at 92% -4%,color-mix(in srgb,var(-
 .side-menu.is-guest .side-menu-avatar-wrap{pointer-events:none;cursor:default}
 .side-menu.is-guest .side-avatar-edit{display:none!important}
 .side-menu.is-guest .side-menu-avatar-wrap input{display:none!important}
+
+/* Stable game overlay: the panel group is temporarily portaled to body. */
+body.game-window-open{overflow:hidden!important;touch-action:none}
+#game-panels.game-window-active{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:clamp(10px,2.2vw,28px)!important;box-sizing:border-box!important;
+ overflow:auto!important;overscroll-behavior:contain!important;
+ background:rgba(3,8,16,.96)!important;backdrop-filter:blur(12px);
+}
+#game-panels.game-window-active .game-panel{
+ position:relative!important;inset:auto!important;transform:none!important;display:none;flex:0 1 auto!important;
+ width:min(100%,1050px)!important;max-width:1050px!important;height:auto!important;max-height:100%!important;
+ margin:0 auto!important;padding:clamp(14px,2.5vw,30px)!important;box-sizing:border-box!important;
+ overflow:auto!important;overscroll-behavior:contain!important;border-radius:22px!important;
+ background:var(--card-bg,var(--bg-main))!important;box-shadow:0 24px 90px #0009!important;
+}
+#game-panels.game-window-active .game-panel.game-fullscreen{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#game-panels.game-window-active .game-panel-heading{position:sticky;top:-1px;z-index:3;padding:4px 0 12px;background:var(--card-bg,var(--bg-main));}
+#game-panels.game-window-active .game-panel-heading>button{margin-inline-start:auto;flex:0 0 46px}
+#game-panels.game-window-active .game-panel-heading{min-width:0;gap:12px;margin-bottom:18px}
+#game-panels.game-window-active .game-panel-heading>div{min-width:0;display:grid;gap:4px;flex:1}
+#game-panels.game-window-active .game-panel-heading b{font-size:clamp(18px,2.4vw,25px);color:var(--text-main)}
+#game-panels.game-window-active .game-panel-heading small{font-size:12px;line-height:1.6;color:var(--text-muted)}
+#game-panels.game-window-active .game-panel-heading>button{width:46px;height:46px;border:0;border-radius:13px;background:var(--bg-main);color:var(--text-main);font-size:21px;cursor:pointer;touch-action:manipulation}
+#game-panels.game-window-active .big-game-score{font-size:clamp(58px,12vw,100px);text-align:center;margin:clamp(25px,8vh,75px) auto;color:var(--primary)}
+#game-panels.game-window-active .sequence-grid{display:grid;grid-template-columns:repeat(2,minmax(100px, min(20vw,170px)));justify-content:center;gap:clamp(12px,2vw,22px);margin:clamp(20px,5vh,45px) auto}
+#game-panels.game-window-active .sequence-grid button{width:100%;aspect-ratio:1;border:0;border-radius:20px;touch-action:manipulation}
+#game-panels.game-window-active .memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(92vw,620px);gap:clamp(8px,1.6vw,15px);margin:18px auto}
+#game-panels.game-window-active .memory-card{aspect-ratio:1;min-width:0;min-height:0;border-radius:14px;font-size:clamp(25px,5vw,48px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#game-panels.game-window-active .math-question{font-size:clamp(34px,7vw,62px);text-align:center;margin:clamp(25px,8vh,70px) auto;color:var(--primary)}
+#game-panels.game-window-active .math-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(92vw,720px);gap:12px;margin:0 auto}
+#game-panels.game-window-active .math-answers button{min-height:60px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-main);color:var(--text-main);font-size:clamp(18px,3vw,25px)}
+#game-panels.game-window-active .rps-choices{display:grid;grid-template-columns:repeat(3,minmax(0,145px));justify-content:center;gap:clamp(12px,3vw,26px);margin:clamp(25px,8vh,65px) auto}
+#game-panels.game-window-active .rps-btn{min-height:115px;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-main);color:var(--text-main);font-size:clamp(38px,7vw,62px)}
+#game-panels.game-window-active .game-main-action{min-height:50px;font-size:15px}
+#game-panels.game-window-active #game-arcade .game-container{position:relative!important;display:block!important;width:min(100%,900px)!important;max-height:min(62dvh,700px)!important;aspect-ratio:4/3;margin:12px auto 0!important;border-radius:18px;overflow:hidden;background:#101b28}
+#game-panels.game-window-active #game-arcade #gameCanvas{width:100%;height:100%;object-fit:contain}
+#game-panels.game-window-active #game-arcade .arcade-tabs{width:min(100%,900px);margin:0 auto 10px}
+#game-panels.game-window-active #game-arcade .scoreboard{margin:8px auto}
+@media(max-width:600px){
+ #game-panels.game-window-active{padding:8px!important;align-items:stretch!important}
+ #game-panels.game-window-active .game-panel{width:100%!important;max-height:100%!important;height:100%!important;border-radius:16px!important;padding:13px!important}
+ #game-panels.game-window-active #game-arcade .game-container{width:100%!important;max-height:52dvh!important}
+ #game-panels.game-window-active #game-memory .memory-grid{width:min(100%,520px)!important;gap:8px!important}
+}
+
 </style>
 
 <style id="language-layout-fixes-v3">
@@ -1115,22 +1163,7 @@ body.xd-open #app-bottom-nav,body.xd-open #home-compose-fab.home-compose-fab{dis
 .xd-chip[hidden]{display:none}
 .xd-layer .xd-chip button{min-width:36px;min-height:32px;width:auto!important}
 </style>
-<style id="login-card-style">
-body:has(#login-screen:not([style*="none"])){background:#f2f5f8}
-html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px;margin:max(24px,calc((100dvh - 640px)/2)) auto 24px;padding:32px 24px 24px;background:#fff;color:#17212b;border:1px solid #e3e9ef;border-radius:24px;box-shadow:0 10px 30px rgba(32,60,85,.08);text-align:center}
-#login-screen .logo-container{margin:0 auto 16px}
-#login-screen .title{font-size:24px;line-height:1.3;margin:0 0 6px;color:#17212b}
-#login-screen .subtitle{font-size:14px;margin:0 0 28px;color:#6b7785}
-#login-screen .input-group{margin:0 0 16px;text-align:start}
-#login-screen .input-group label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:#17212b}
-#login-screen .input-group input{box-sizing:border-box;width:100%;height:50px;margin:0;padding:0 16px;font-size:16px;border-radius:14px;border:1px solid #d7e0e8;background:#f8fafc;color:#17212b}
-#login-screen .input-group input:focus{outline:none;border-color:#668ba5;background:#fff;box-shadow:0 0 0 3px rgba(102,139,165,.2)}
-#login-screen .btn{width:100%;height:50px;margin:0;border-radius:14px;font-size:16px;box-shadow:none}
-#login-screen .input-group + .btn{margin-top:8px}
-#login-screen .divider{margin:18px 0}
-#login-screen .btn-guest{background:#fff!important;color:#4a6f89!important;border:1px solid #c8d6df!important}
-#login-screen .error-msg{margin:14px 0 0}
-</style>
+
 <style id="games-responsive-polish">
 
 #tab-games .rps-match-score{width:fit-content;max-width:100%;margin:16px auto 10px;padding:10px 14px;border-radius:13px;background:var(--primary-light);color:var(--primary);font-size:13px;font-weight:900;text-align:center;line-height:1.6}#tab-games .rps-btn:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5)}#tab-games .rps-result{min-height:28px;text-align:center;line-height:1.7;overflow-wrap:anywhere}
@@ -1205,9 +1238,486 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
 @media(hover:hover) and (pointer:fine){#tab-games .game-tile:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:var(--shadow-md)}#tab-games .sequence-grid button:hover,#tab-games .rps-btn:hover{filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){#tab-games .game-tile,#tab-games .memory-card,#tab-games .sequence-grid button{transition:none!important}}
 
+
+/* Each selected game opens as a dedicated full-screen play window. */
+body.game-window-open{overflow:hidden!important}
+#tab-games #game-panels .game-panel.game-fullscreen{
+ position:fixed!important;inset:0!important;z-index:10050!important;display:flex!important;flex-direction:column!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:clamp(16px,3vw,34px)!important;border:0!important;border-radius:0!important;
+ overflow:auto!important;overscroll-behavior:contain;background:var(--bg-main)!important;box-sizing:border-box!important;
+}
+#tab-games #game-panels .game-panel.game-fullscreen .game-panel-heading{width:min(100%,1100px);margin:0 auto clamp(18px,3vh,30px);flex:0 0 auto}
+#tab-games #game-panels .game-panel.game-fullscreen .game-panel-heading b{font-size:clamp(18px,2.2vw,25px)}
+#tab-games #game-panels .game-panel.game-fullscreen .game-panel-heading>button{width:46px;height:46px;border-radius:14px;font-size:20px}
+#tab-games #game-panels .game-panel.game-fullscreen>:not(.game-panel-heading){max-width:1100px;margin-left:auto;margin-right:auto}
+#tab-games #game-panels .game-panel.game-fullscreen .big-game-score{font-size:clamp(58px,12vw,100px);margin:clamp(28px,7vh,70px) auto}
+#tab-games #game-panels .game-panel.game-fullscreen .memory-grid{width:min(92vw,620px);gap:clamp(9px,2vw,18px)}
+#tab-games #game-panels .game-panel.game-fullscreen .memory-card{font-size:clamp(28px,5vw,48px);border-radius:clamp(12px,2vw,22px)}
+#tab-games #game-panels .game-panel.game-fullscreen .sequence-grid{grid-template-columns:repeat(2,clamp(110px,20vw,180px));gap:clamp(14px,2vw,22px)}
+#tab-games #game-panels .game-panel.game-fullscreen .sequence-grid button{max-width:180px}
+#tab-games #game-panels .game-panel.game-fullscreen .math-question{font-size:clamp(38px,7vw,64px);margin:clamp(30px,8vh,75px) auto}
+#tab-games #game-panels .game-panel.game-fullscreen .math-answers{width:min(92vw,720px);gap:14px}
+#tab-games #game-panels .game-panel.game-fullscreen .math-answers button{min-height:68px;font-size:clamp(20px,3vw,28px)}
+#tab-games #game-panels .game-panel.game-fullscreen .rps-choices{grid-template-columns:repeat(3,minmax(100px,150px));gap:clamp(15px,3vw,28px);margin:clamp(35px,10vh,90px) auto}
+#tab-games #game-panels .game-panel.game-fullscreen .rps-btn{min-height:130px;font-size:clamp(44px,7vw,64px)}
+#tab-games #game-panels .game-panel.game-fullscreen .game-container{width:min(94vw,1000px)!important;max-height:66vh;max-height:66dvh;aspect-ratio:4/3;margin:12px auto 0}
+#tab-games #game-panels .game-panel.game-fullscreen .arcade-tabs{width:min(94vw,800px);margin:0 auto 14px}
+#tab-games #game-panels .game-panel.game-fullscreen .scoreboard{font-size:clamp(14px,2vw,18px);margin:8px auto}
+@media(max-width:600px){
+ #tab-games #game-panels .game-panel.game-fullscreen{padding:12px!important}
+ #tab-games #game-panels .game-panel.game-fullscreen .game-panel-heading{margin-bottom:18px}
+ #tab-games #game-panels .game-panel.game-fullscreen .game-container{width:96vw!important;max-height:54dvh}
+ #tab-games #game-panels .game-panel.game-fullscreen .memory-grid{width:min(94vw,520px);gap:8px}
+ #tab-games #game-panels .game-panel.game-fullscreen .rps-choices{grid-template-columns:repeat(3,minmax(0,1fr));width:94vw}
+ #tab-games #game-panels .game-panel.game-fullscreen .rps-btn{min-height:90px}
+}
 </style>
+
+
+<style id="rg-clean-sections">
+/* Result overlay: top-level fixed layer, not affected by the game panel's stacking context. */
+#game-result-dialog{position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;align-items:center!important;justify-content:center!important;isolation:isolate;pointer-events:auto!important;margin:0!important;padding:22px!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;background:rgba(3,9,18,.82)!important;color:inherit!important}#game-result-dialog::backdrop{background:rgba(3,9,18,.82);backdrop-filter:blur(7px)}
+#game-result-dialog[hidden]{display:none!important}
+#game-result-dialog>div{position:relative;z-index:1;max-height:88dvh;overflow:auto}
+
+/* These section styles intentionally avoid motion, animated entrances, and hover movement. */
+#tab-chat,#tab-settings,#tab-services{padding-top:22px}
+#tab-chat .profile-card,#tab-settings .profile-card,#tab-services .profile-card{
+  border-radius:18px!important;padding:19px 20px!important;
+  background:var(--card-bg)!important;color:var(--text-main)!important;
+  border:1px solid var(--border-color)!important;box-shadow:none!important;
+  margin-bottom:18px!important;
+}
+#tab-chat .profile-card h2,#tab-settings .profile-card h2,#tab-services .profile-card h2{
+  color:var(--text-main)!important;font-size:20px!important;font-weight:850!important;
+  margin:0 0 5px!important;
+}
+#tab-chat .profile-card p,#tab-settings .profile-card p,#tab-services .profile-card p{
+  color:var(--text-muted)!important;font-size:12px!important;line-height:1.7!important;
+}
+#tab-chat .services-grid,#tab-settings .services-grid,#tab-services .services-grid{
+  gap:10px!important;
+}
+#tab-chat .service-card,#tab-settings .service-card,#tab-services .service-card{
+  background:var(--card-bg)!important;border:1px solid var(--border-color)!important;
+  border-radius:15px!important;padding:14px!important;box-shadow:none!important;
+  min-width:0;transition:none!important;transform:none!important;
+}
+#tab-chat .service-card:hover,#tab-settings .service-card:hover,#tab-services .service-card:hover,
+#tab-chat .service-card:active,#tab-settings .service-card:active,#tab-services .service-card:active{
+  transform:none!important;box-shadow:none!important;
+}
+#tab-chat .service-header,#tab-settings .service-header,#tab-services .service-header{
+  display:flex;align-items:center;gap:12px!important;
+}
+#tab-chat .service-icon,#tab-settings .service-icon,#tab-services .service-icon{
+  width:42px!important;height:42px!important;flex:0 0 42px!important;
+  border-radius:12px!important;background:var(--primary-light)!important;
+  color:var(--primary)!important;border:1px solid var(--primary-border)!important;
+  display:grid;place-items:center;
+}
+#tab-chat .service-icon svg,#tab-settings .service-icon svg,#tab-services .service-icon svg{
+  width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;
+}
+#tab-chat .service-card h4,#tab-settings .service-card h4,#tab-services .service-card h4{
+  color:var(--text-main)!important;font-size:13px!important;font-weight:800!important;
+  margin:0 0 4px!important;
+}
+#tab-chat .service-card p,#tab-settings .service-card p,#tab-services .service-card p{
+  color:var(--text-muted)!important;font-size:10px!important;line-height:1.6!important;margin:0!important;
+}
+
+/* Chat lobby: clean contact rows, not a dashboard of oversized tiles. */
+#tab-chat .private-inline-section{
+  margin:18px 0 0!important;padding:16px!important;border:1px solid var(--border-color)!important;
+  border-radius:17px!important;background:var(--card-bg)!important;box-shadow:none!important;
+}
+#tab-chat .private-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px!important}
+#tab-chat .private-section-heading h3{font-size:15px!important;font-weight:850!important;color:var(--text-main)!important}
+#tab-chat .private-section-heading p{font-size:10px!important;color:var(--text-muted)!important;margin-top:3px!important}
+#tab-chat .private-section-icon{width:36px!important;height:36px!important;border-radius:11px!important}
+#tab-chat .private-contacts-grid{display:flex!important;flex-direction:column!important;gap:0!important}
+#tab-chat .private-contact-item{
+  display:flex!important;align-items:center!important;width:100%!important;min-height:64px!important;
+  padding:10px 3px!important;border:0!important;border-bottom:1px solid var(--border-color)!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  text-align:start!important;transition:none!important;transform:none!important;
+}
+#tab-chat .private-contact-item:last-child{border-bottom:0!important}
+#tab-chat .private-contact-item:hover,#tab-chat .private-contact-item:active{background:transparent!important;transform:none!important}
+#tab-chat .private-contact-avatar{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:50%!important}
+#tab-chat .private-contact-copy{flex:1;min-width:0}
+#tab-chat .private-contact-copy strong{font-size:12px!important;font-weight:800!important;color:var(--text-main)!important}
+#tab-chat .private-contact-copy small{font-size:10px!important;color:var(--text-muted)!important}
+#tab-chat .private-contact-arrow{font-size:16px!important;color:var(--text-muted)!important}
+#tab-chat .private-list-loading{padding:17px!important;text-align:center!important;color:var(--text-muted)!important;font-size:11px!important}
+
+/* Settings: preserve the real controls and order; simplify their containers only. */
+#tab-settings .rg-profile-settings{
+  margin:0 0 12px!important;padding:14px!important;border:1px solid var(--border-color)!important;
+  border-radius:15px!important;background:var(--card-bg)!important;box-shadow:none!important;
+}
+#tab-settings .rg-profile-copy strong{font-size:13px!important;color:var(--text-main)!important}
+#tab-settings .rg-profile-copy small{font-size:10px!important;line-height:1.6!important;color:var(--text-muted)!important}
+#tab-settings .rg-profile-editor{gap:8px!important}
+#tab-settings .rg-profile-upload,#tab-settings .rg-profile-remove{
+  border-radius:9px!important;padding:8px 11px!important;font-size:10px!important;
+}
+#tab-settings .services-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+#tab-settings .service-card{min-height:68px!important}
+#tab-settings .service-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
+#tab-settings .service-card p{max-width:34em}
+#tab-services>h4{margin:0 0 12px!important;font-size:12px!important;font-weight:750!important;color:var(--text-muted)!important}
+#tab-services .settings-services-block{
+  margin:0!important;padding:15px!important;border:1px solid var(--border-color)!important;
+  border-radius:17px!important;background:transparent!important;box-shadow:none!important;
+}
+#tab-services .settings-group-title{
+  font-size:14px!important;font-weight:850!important;margin:0 0 12px!important;color:var(--text-main)!important;
+}
+#tab-services .settings-citizen-services{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+}
+#tab-services .settings-citizen-services .service-card{min-height:82px!important}
+@media(max-width:620px){
+  #tab-chat .private-inline-section{padding:13px!important}
+  #tab-settings .services-grid{grid-template-columns:1fr!important}
+  #tab-settings .rg-profile-settings{align-items:flex-start!important;flex-direction:column!important}
+  #tab-settings .rg-profile-editor{width:100%!important;flex-wrap:wrap!important}
+  #tab-services .settings-citizen-services{grid-template-columns:1fr!important}
+}
+</style>
+
+
+<style id="rg-services-home-polish">
+/* Services screen: new hierarchy and distinct service tiles; original actions remain unchanged. */
+#tab-services .rg-services-hero{display:flex!important;align-items:center!important;gap:15px!important;position:relative;overflow:hidden;padding:22px!important;margin-bottom:22px!important;border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;box-shadow:var(--shadow-sm)!important}
+#tab-services .rg-services-hero:after{content:"";position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--primary) 5%,transparent),0 0 0 46px color-mix(in srgb,var(--primary) 3%,transparent);pointer-events:none}
+.rg-services-hero-mark{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:17px;background:var(--primary);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 25%,transparent)}
+.rg-services-hero-mark svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rg-services-hero-copy{min-width:0;position:relative;z-index:1}.rg-services-kicker{display:block;color:var(--primary);font-size:10px;font-weight:900;letter-spacing:.7px;margin-bottom:5px}
+#tab-services .rg-services-hero h2{font-size:23px!important;margin:0 0 5px!important}#tab-services .rg-services-hero p{font-size:12px!important;line-height:1.8!important;max-width:520px}
+.rg-services-hero-status{margin-inline-start:auto;align-self:flex-start;white-space:nowrap;border:1px solid var(--primary-border);background:var(--primary-light);color:var(--primary);padding:7px 10px;border-radius:99px;font-size:9px;font-weight:900;position:relative;z-index:1}
+.rg-services-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 13px}.rg-services-section-heading>div>span{font-size:9px;color:var(--primary);font-weight:900;letter-spacing:1px}.rg-services-section-heading .settings-group-title{font-size:18px!important;color:var(--text-main)!important;margin:3px 0 0!important}.rg-services-section-heading>small{font-size:10px;color:var(--text-muted);text-align:end}
+#tab-services .rg-official-services .services-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+#tab-services .rg-service-card{min-height:126px;display:flex;align-items:center;position:relative;overflow:hidden;padding:17px!important;border-radius:19px!important;border:1px solid var(--border-color)!important;background:var(--card-bg)!important;box-shadow:var(--shadow-sm)!important;transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease!important}
+#tab-services .rg-service-card:after{content:"↗";position:absolute;inset-inline-end:14px;bottom:12px;color:var(--primary);font-size:16px;font-weight:900;opacity:.7}
+#tab-services .rg-service-card:hover{border-color:var(--primary-border)!important;box-shadow:var(--shadow-md)!important;transform:translateY(-2px)!important}
+#tab-services .rg-service-card .service-header{align-items:center;gap:13px!important;padding-inline-end:14px}#tab-services .rg-service-card .service-icon{width:49px!important;height:49px!important;flex:0 0 49px!important;border-radius:15px!important}#tab-services .rg-service-card .service-icon svg{width:23px!important;height:23px!important}#tab-services .rg-service-card h4{font-size:14px!important;margin-bottom:6px!important}#tab-services .rg-service-card p{font-size:11px!important;line-height:1.7!important;color:var(--text-muted)!important}
+#tab-services .rg-service-passport .service-icon{background:#eaf2ff!important;color:#2864b4!important;border-color:#cbdcf7!important}#tab-services .rg-service-complaints .service-icon{background:#fff4e8!important;color:#a65b16!important;border-color:#f3ddc3!important}#tab-services .rg-service-shura .service-icon{background:#f0edff!important;color:#6652b5!important;border-color:#ddd6fb!important}
+html:not(.light-mode) #tab-services .rg-service-passport .service-icon{background:#1c3557!important;color:#9fc5ff!important;border-color:#31517d!important}html:not(.light-mode) #tab-services .rg-service-complaints .service-icon{background:#49321f!important;color:#ffc58c!important;border-color:#76502d!important}html:not(.light-mode) #tab-services .rg-service-shura .service-icon{background:#352d57!important;color:#c1b5ff!important;border-color:#51447f!important}
+/* Light-mode hero styling is handled by the shared hero rules below. */
+/* Home entrance motion, intentionally limited to the Home/feed screen. */
+@keyframes rg-home-heading-in{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rg-home-strip-in{0%{opacity:0;transform:translateY(20px) scale(.985)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rg-home-tools-in{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes rg-home-post-in{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+#tab-feed.rg-feed-enter .feed-page-heading{animation:rg-home-heading-in .42s cubic-bezier(.2,.75,.25,1) both}#tab-feed.rg-feed-enter .feed-hero-strip{animation:rg-home-strip-in .55s cubic-bezier(.2,.75,.25,1) .06s both}#tab-feed.rg-feed-enter .feed-guest-note,#tab-feed.rg-feed-enter .feed-toolbar{animation:rg-home-tools-in .42s ease .13s both}#tab-feed.rg-feed-enter .feed-filter-row{animation:rg-home-tools-in .42s ease .19s both}#tab-feed.rg-feed-enter .community-feed-list .feed-post{animation:rg-home-post-in .48s cubic-bezier(.2,.75,.25,1) both}#tab-feed.rg-feed-enter .community-feed-list .feed-post:nth-child(1){animation-delay:.12s}#tab-feed.rg-feed-enter .community-feed-list .feed-post:nth-child(2){animation-delay:.19s}#tab-feed.rg-feed-enter .community-feed-list .feed-post:nth-child(3){animation-delay:.26s}#tab-feed.rg-feed-enter .community-feed-list .feed-post:nth-child(4){animation-delay:.33s}#tab-feed.rg-feed-enter .community-feed-list .feed-post:nth-child(n+5){animation-delay:.38s}
+@media(max-width:600px){#tab-services .rg-services-hero{align-items:flex-start;padding:17px!important;gap:12px!important}.rg-services-hero-mark{width:46px;height:46px;flex-basis:46px}.rg-services-hero-status{display:none}#tab-services .rg-official-services .services-grid{grid-template-columns:1fr!important}#tab-services .rg-service-card{min-height:105px}.rg-services-section-heading>small{max-width:130px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){#tab-feed.rg-feed-enter .feed-page-heading,#tab-feed.rg-feed-enter .feed-hero-strip,#tab-feed.rg-feed-enter .feed-guest-note,#tab-feed.rg-feed-enter .feed-toolbar,#tab-feed.rg-feed-enter .feed-filter-row,#tab-feed.rg-feed-enter .community-feed-list .feed-post{animation:none!important}}
+</style>
+
+<style id="rg-final-polish">
+/* Restore the original calm blue information panels in Light mode. */
+html.light-mode #tab-chat > .profile-card,
+html.light-mode #tab-settings > .profile-card{
+  min-height:145px!important;
+  padding:24px 24px!important;
+  margin:0 0 18px!important;
+  border:1px solid #c8d9f0!important;
+  border-radius:20px!important;
+  background:linear-gradient(125deg,#e8f1ff 0%,#dceaff 58%,#d4e5fb 100%)!important;
+  box-shadow:0 8px 24px rgba(42,91,151,.10)!important;
+  color:#1d3554!important;
+  text-align:start!important;
+}
+html.light-mode #tab-chat > .profile-card:before,
+html.light-mode #tab-chat > .profile-card:after,
+html.light-mode #tab-settings > .profile-card:before,
+html.light-mode #tab-settings > .profile-card:after{display:none!important;content:none!important}
+html.light-mode #tab-chat > .profile-card h2,
+html.light-mode #tab-settings > .profile-card h2{
+  margin:0 0 5px!important;color:#1d3554!important;
+  font-size:clamp(20px,3vw,24px)!important;line-height:1.45!important
+}
+html.light-mode #tab-chat > .profile-card p,
+html.light-mode #tab-settings > .profile-card p{
+  margin:0!important;color:#526b89!important;font-size:12px!important;line-height:1.75!important
+}
+
+
+/* Post detail: animate the actual fullscreen post view, not only the Home tab. */
+@keyframes rg-post-screen-in{from{opacity:0}to{opacity:1}}
+@keyframes rg-post-header-in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rg-post-content-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rg-post-comments-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.xd-layer.xd-enter{animation:rg-post-screen-in .22s ease both}
+.xd-layer.xd-enter .xd-top{animation:rg-post-header-in .32s ease both}
+.xd-layer.xd-enter .xd-post{animation:rg-post-content-in .42s cubic-bezier(.2,.75,.25,1) .04s both}
+.xd-layer.xd-enter .xd-sort,
+.xd-layer.xd-enter .xd-comments{animation:rg-post-comments-in .42s cubic-bezier(.2,.75,.25,1) .13s both}
+.xd-layer.xd-enter .xd-form{animation:rg-post-comments-in .4s ease .2s both}
+
+/* Avatar image reliability: make image sizing explicit in every avatar surface. */
+.feed-avatar.has-avatar,.rg-profile-avatar.has-avatar,.chat-avatar.has-avatar{overflow:hidden;padding:0}
+.feed-avatar img,.rg-profile-avatar img,.chat-avatar img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;border-radius:inherit!important
+}
+
+/* Startup session restoration screen prevents the login form flashing over the app. */
+body.rg-startup-pending #login-screen,
+body.rg-startup-pending #main-screen,
+body.rg-startup-pending #app-bottom-nav{visibility:hidden!important}
+#rg-startup-screen{
+  position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;
+  padding:24px;background:var(--bg-main,#0b1220);color:var(--text-main,#fff);text-align:center
+}
+body.rg-startup-pending #rg-startup-screen{display:flex}
+#rg-startup-screen .rg-startup-inner{display:flex;flex-direction:column;align-items:center;gap:13px}
+#rg-startup-screen .rg-startup-mark{
+  width:58px;height:58px;border-radius:19px;display:grid;place-items:center;
+  background:var(--primary-light,#1e3a5f);color:var(--primary,#4d91df);
+  border:1px solid var(--primary-border,#34577c);font-size:25px;font-weight:900
+}
+#rg-startup-screen strong{font-size:16px;font-weight:900}
+#rg-startup-screen small{font-size:12px;color:var(--text-muted,#91a0b4)}
+#rg-startup-screen .rg-startup-loader{
+  width:24px;height:24px;border:2px solid color-mix(in srgb,var(--primary,#4d91df) 22%,transparent);
+  border-top-color:var(--primary,#4d91df);border-radius:50%;animation:rg-startup-spin .8s linear infinite
+}
+@keyframes rg-startup-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .xd-layer.xd-enter,.xd-layer.xd-enter .xd-top,.xd-layer.xd-enter .xd-post,
+ .xd-layer.xd-enter .xd-sort,.xd-layer.xd-enter .xd-comments,.xd-layer.xd-enter .xd-form,
+ #rg-startup-screen .rg-startup-loader{animation:none!important}
+}
+</style>
+
+<style id="rg-push-settings-placement">
+
+@media(max-width:480px){
+  #tab-settings > .profile-card{padding:20px 18px!important}
+  
+}
+</style>
+
+<style id="rg-matching-section-heroes-and-bio">
+/* Use the same service-hero language for Messages and Settings. */
+#tab-chat .rg-section-hero,#tab-settings .rg-section-hero{
+ display:flex!important;align-items:center!important;gap:15px!important;position:relative!important;overflow:hidden!important;
+ padding:22px!important;margin:0 0 22px!important;border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;
+ border-radius:19px!important;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;
+ box-shadow:var(--shadow-sm)!important;color:var(--text-main)!important;text-align:start!important;min-height:112px!important
+}
+#tab-chat .rg-section-hero:after,#tab-settings .rg-section-hero:after{content:"";position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);box-shadow:0 0 0 22px color-mix(in srgb,var(--primary) 5%,transparent),0 0 0 46px color-mix(in srgb,var(--primary) 3%,transparent);pointer-events:none}
+#tab-chat .rg-section-hero h2,#tab-settings .rg-section-hero h2{font-size:23px!important;font-weight:850!important;line-height:1.4!important;margin:0 0 5px!important;color:var(--text-main)!important}
+#tab-chat .rg-section-hero p,#tab-settings .rg-section-hero p{font-size:12px!important;line-height:1.8!important;margin:0!important;color:var(--text-muted)!important;max-width:520px}
+#tab-chat .rg-section-hero .rg-services-hero-copy,#tab-settings .rg-section-hero .rg-services-hero-copy{flex:1}
+#tab-chat .rg-section-hero .rg-services-hero-status,#tab-settings .rg-section-hero .rg-services-hero-status{margin-inline-start:auto}
+#tab-settings .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+
+
+
+
+
+/* Royal biography modal: clearer list/detail hierarchy without changing its data flow. */
+#citizens-fullscreen-modal .modal-header{padding:16px clamp(16px,3vw,28px)!important;min-height:68px!important}
+#citizens-fullscreen-modal .modal-header h3{font-size:clamp(15px,2.2vw,19px)!important;font-weight:850!important;line-height:1.5!important}
+#citizens-fullscreen-modal .modal-body{width:100%;max-width:900px;margin:0 auto;padding:18px clamp(14px,3vw,26px) 30px!important;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}
+#citizens-fullscreen-modal #citizens-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+#citizens-fullscreen-modal .citizen-item{margin:0!important;min-width:0;gap:12px;padding:14px!important;border:1px solid var(--border-color)!important;border-radius:15px!important;background:var(--card-bg)!important;box-shadow:var(--shadow-sm)!important}
+#citizens-fullscreen-modal .citizen-item>div:first-child{min-width:0;overflow-wrap:anywhere}
+#citizens-fullscreen-modal .citizen-item strong{font-size:13px!important;line-height:1.5!important}
+#citizens-fullscreen-modal .citizen-item .logout-btn{white-space:nowrap;border-radius:10px!important;font-weight:800!important}
+#citizens-fullscreen-modal #profile-detail-card{margin-top:17px!important;padding:20px!important;border:1px solid var(--primary-border)!important;border-top:3px solid var(--primary)!important;border-radius:18px!important;background:var(--card-bg)!important;box-shadow:var(--shadow-sm)!important}
+#citizens-fullscreen-modal #prof-name{display:block;font-size:20px!important;line-height:1.45!important;margin:0 0 4px!important}
+#citizens-fullscreen-modal #prof-title{font-size:12px!important;line-height:1.7!important;margin:0 0 14px!important}
+#citizens-fullscreen-modal .profile-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;background:var(--bg-main)!important;border:1px solid var(--border-color)!important;border-radius:13px!important;padding:12px!important;line-height:1.8!important}
+#citizens-fullscreen-modal .profile-info-grid>div{min-width:0;overflow-wrap:anywhere}
+#citizens-fullscreen-modal #prof-badges{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 14px!important}
+#citizens-fullscreen-modal .badge-tag{margin:0!important;border-radius:8px!important;padding:5px 9px!important}
+#citizens-fullscreen-modal #prof-bio{line-height:1.9!important;padding:13px!important;border:1px solid var(--primary-border)!important;border-radius:12px!important;margin:6px 0 0!important;overflow-wrap:anywhere}
+@media(max-width:620px){
+ #tab-chat .rg-section-hero,#tab-settings .rg-section-hero{align-items:flex-start!important;padding:17px!important;gap:12px!important;min-height:100px!important}
+ #tab-chat .rg-section-hero .rg-services-hero-mark,#tab-settings .rg-section-hero .rg-services-hero-mark{width:46px;height:46px;flex-basis:46px}
+ #tab-chat .rg-section-hero h2,#tab-settings .rg-section-hero h2{font-size:19px!important}
+ #tab-chat .rg-section-hero .rg-services-hero-status,#tab-settings .rg-section-hero .rg-services-hero-status{display:none}
+ #tab-settings .services-grid{grid-template-columns:1fr!important}
+ #citizens-fullscreen-modal #citizens-list{grid-template-columns:1fr}
+ #citizens-fullscreen-modal .citizen-item{padding:12px!important}
+ #citizens-fullscreen-modal .profile-info-grid{grid-template-columns:1fr!important}
+ #citizens-fullscreen-modal #profile-detail-card{padding:15px!important}
+}
+@media(prefers-reduced-motion:reduce){#citizens-fullscreen-modal *{scroll-behavior:auto!important}}
+</style>
+
+<style id="rg-exact-services-match">
+/* Messages and Settings headers: use the exact same visual recipe as Services. */
+#tab-chat .rg-services-hero,
+#tab-settings .rg-services-hero{
+  display:flex!important;align-items:center!important;gap:15px!important;
+  position:relative!important;overflow:hidden!important;
+  padding:22px!important;margin:0 0 22px!important;
+  border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;
+  border-radius:19px!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;
+  box-shadow:var(--shadow-sm)!important;color:var(--text-main)!important;
+  text-align:start!important;min-height:112px!important;
+}
+#tab-chat .rg-services-hero:after,
+#tab-settings .rg-services-hero:after{
+  content:"";position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;
+  border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);
+  box-shadow:0 0 0 22px color-mix(in srgb,var(--primary) 5%,transparent),
+             0 0 0 46px color-mix(in srgb,var(--primary) 3%,transparent);
+  pointer-events:none;
+}
+#tab-chat .rg-services-hero .rg-services-hero-mark,
+#tab-settings .rg-services-hero .rg-services-hero-mark{
+  width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+  border-radius:17px;background:var(--primary);color:#fff;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 25%,transparent);
+}
+#tab-chat .rg-services-hero .rg-services-hero-mark svg,
+#tab-settings .rg-services-hero .rg-services-hero-mark svg{
+  width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+#tab-chat .rg-services-hero .rg-services-kicker,
+#tab-settings .rg-services-hero .rg-services-kicker{
+  display:block;color:var(--primary);font-size:10px;font-weight:900;
+  letter-spacing:.7px;margin-bottom:5px;
+}
+#tab-chat .rg-services-hero .rg-services-hero-copy,
+#tab-settings .rg-services-hero .rg-services-hero-copy{
+  min-width:0;position:relative;z-index:1;flex:1;
+}
+#tab-chat .rg-services-hero h2,
+#tab-settings .rg-services-hero h2{
+  font-size:23px!important;font-weight:850!important;line-height:1.4!important;
+  margin:0 0 5px!important;color:var(--text-main)!important;
+}
+#tab-chat .rg-services-hero p,
+#tab-settings .rg-services-hero p{
+  font-size:12px!important;line-height:1.8!important;margin:0!important;
+  max-width:520px;color:var(--text-muted)!important;
+}
+#tab-chat .rg-services-hero .rg-services-hero-status,
+#tab-settings .rg-services-hero .rg-services-hero-status{
+  margin-inline-start:auto;align-self:flex-start;white-space:nowrap;
+  border:1px solid var(--primary-border);background:var(--primary-light);
+  color:var(--primary);padding:7px 10px;border-radius:99px;
+  font-size:9px;font-weight:900;position:relative;z-index:1;
+}
+/* Browser notifications must look exactly like the Language/Theme service cards. */
+
+
+
+
+
+
+
+@media(max-width:600px){
+  #tab-chat .rg-services-hero,#tab-settings .rg-services-hero{
+    align-items:flex-start!important;padding:17px!important;gap:12px!important;
+  }
+  #tab-chat .rg-services-hero .rg-services-hero-mark,
+  #tab-settings .rg-services-hero .rg-services-hero-mark{
+    width:46px;height:46px;flex-basis:46px;
+  }
+  #tab-chat .rg-services-hero .rg-services-hero-status,
+  #tab-settings .rg-services-hero .rg-services-hero-status{display:none!important}
+}
+</style>
+
+
+<style id="rg-exact-section-hero-and-push">
+/* Match the Messages and Settings headers to the Services header exactly. */
+#tab-chat .rg-services-hero,
+#tab-settings .rg-services-hero{
+  display:flex!important;align-items:center!important;gap:15px!important;
+  position:relative!important;overflow:hidden!important;padding:22px!important;
+  margin-bottom:22px!important;
+  border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;
+  color:var(--text-main)!important;box-shadow:var(--shadow-sm)!important;
+  border-radius:18px!important;
+}
+#tab-chat .rg-services-hero:after,
+#tab-settings .rg-services-hero:after{
+  content:"";position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;
+  border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);
+  box-shadow:0 0 0 22px color-mix(in srgb,var(--primary) 5%,transparent),
+             0 0 0 46px color-mix(in srgb,var(--primary) 3%,transparent);
+  pointer-events:none;
+}
+#tab-chat .rg-services-hero .rg-services-hero-mark,
+#tab-settings .rg-services-hero .rg-services-hero-mark{
+  width:54px!important;height:54px!important;flex:0 0 54px!important;
+  display:grid!important;place-items:center!important;border-radius:17px!important;
+  background:var(--primary)!important;color:#fff!important;
+  box-shadow:0 8px 20px color-mix(in srgb,var(--primary) 25%,transparent)!important;
+}
+#tab-chat .rg-services-hero .rg-services-hero-mark svg,
+#tab-settings .rg-services-hero .rg-services-hero-mark svg{
+  width:27px!important;height:27px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#tab-chat .rg-services-hero .rg-services-hero-copy,
+#tab-settings .rg-services-hero .rg-services-hero-copy{min-width:0;position:relative;z-index:1;flex:1}
+#tab-chat .rg-services-hero .rg-services-kicker,
+#tab-settings .rg-services-hero .rg-services-kicker{
+  display:block;color:var(--primary)!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.7px;margin-bottom:5px;
+}
+#tab-chat .rg-services-hero h2,
+#tab-settings .rg-services-hero h2{
+  color:var(--text-main)!important;font-size:23px!important;font-weight:850!important;
+  margin:0 0 5px!important;
+}
+#tab-chat .rg-services-hero p,
+#tab-settings .rg-services-hero p{
+  color:var(--text-muted)!important;font-size:12px!important;line-height:1.8!important;
+  max-width:520px;margin:0!important;
+}
+#tab-chat .rg-services-hero .rg-services-hero-status,
+#tab-settings .rg-services-hero .rg-services-hero-status{
+  margin-inline-start:auto;align-self:flex-start;white-space:nowrap;
+  border:1px solid var(--primary-border)!important;background:var(--primary-light)!important;
+  color:var(--primary)!important;padding:7px 10px;border-radius:99px;
+  font-size:9px;font-weight:900;position:relative;z-index:1;
+}
+/* Browser notifications use the exact same card surface and icon treatment as Language. */
+
+
+
+
+
+
+
+@media(max-width:600px){
+  #tab-chat .rg-services-hero,#tab-settings .rg-services-hero{padding:17px!important;gap:12px!important}
+  #tab-chat .rg-services-hero .rg-services-hero-mark,
+  #tab-settings .rg-services-hero .rg-services-hero-mark{width:48px!important;height:48px!important;flex-basis:48px!important}
+  #tab-chat .rg-services-hero h2,#tab-settings .rg-services-hero h2{font-size:20px!important}
+}
+</style>
+
 </head>
-<body>
+<body class="rg-startup-pending">
+
+  <div id="rg-startup-screen" role="status" aria-live="polite">
+    <div class="rg-startup-inner">
+      <div class="rg-startup-mark" aria-hidden="true">ر</div>
+      <strong>المملكة الربطخشاوية</strong>
+      <div class="rg-startup-loader" aria-hidden="true"></div>
+      <small>جارٍ تجهيز التطبيق والتحقق من الجلسة…</small>
+    </div>
+  </div>
+
 
   <div class="container">
     
@@ -1259,17 +1769,20 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
 
       <!-- 1. قسم الخدمات المباشر -->
       <div id="tab-services" class="app-screen-section">
-        <div class="profile-card">
-          <h2>ديوان المملكة</h2>
-          <p>مساحتك الرسمية في المملكة الإسلامية الربطخشاوية</p>
+        <div class="profile-card rg-services-hero">
+          <div class="rg-services-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 10h20"/></svg></div>
+          <div class="rg-services-hero-copy">
+            <span class="rg-services-kicker">الديوان الرسمي</span>
+            <h2>ديوان المملكة</h2>
+            <p>بوابتك للخدمات والطلبات الرسمية في المملكة الإسلامية الربطخشاوية</p>
+          </div>
+          <span class="rg-services-hero-status">الخدمات الرسمية</span>
         </div>
 
-        <h4 style="margin-bottom: 14px; color: var(--text-muted); font-size: 14px; font-weight: 700;">الخدمات المتاحة:</h4>
-
-        <section class="settings-services-block">
-        <h3 class="settings-group-title">الخدمات الرسمية</h3>
+        <section class="settings-services-block rg-official-services">
+        <div class="rg-services-section-heading"><div><span>الديوان</span><h3 class="settings-group-title">الخدمات المتاحة</h3></div><small>اختر الخدمة المطلوبة للمتابعة</small></div>
         <div class="services-grid settings-citizen-services">
-          <div class="service-card citizen-only" onclick="openFullscreenModal('passport-fullscreen-modal')">
+          <div class="service-card citizen-only rg-service-card rg-service-passport" onclick="openFullscreenModal('passport-fullscreen-modal')">
             <div class="service-header">
               <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM15 3v4h4M9 11h6M9 15h6"/></svg></div>
               <div>
@@ -1279,7 +1792,7 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
             </div>
           </div>
 
-          <div class="service-card citizen-only" onclick="openFullscreenModal('complaint-fullscreen-modal')">
+          <div class="service-card citizen-only rg-service-card rg-service-complaints" onclick="openFullscreenModal('complaint-fullscreen-modal')">
             <div class="service-header">
               <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></div>
               <div>
@@ -1289,7 +1802,7 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
             </div>
           </div>
 
-          <div class="service-card" id="shura-card" onclick="openFullscreenModal('shura-fullscreen-modal')">
+          <div class="service-card rg-service-card rg-service-shura" id="shura-card" onclick="openFullscreenModal('shura-fullscreen-modal')">
             <div class="service-header">
               <div class="service-icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 10h20"/></svg></div>
               <div>
@@ -1358,16 +1871,16 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
           <div id="game-math" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧮</span><div><b>سباق الحساب</b><small>30 ثانية · اختر الإجابة الصحيحة</small></div><button onclick="closeGamePanel()">✕</button></div><div class="math-meta"><span>النقاط <b id="math-score">0</b></span><span>الوقت <b id="math-time">30</b></span></div><h2 id="math-question" class="math-question">اضغط ابدأ</h2><div id="math-answers" class="math-answers"></div><button class="games-primary-btn game-main-action" id="math-start" onclick="startMathGame()">ابدأ اللعب</button></div>
           <div id="game-memory" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧠</span><div><b>مطابقة الرموز</b><small id="memory-status">طابق الرموز المتشابهة! (الوقت: 0 ثانية)</small></div><button onclick="closeGamePanel()">✕</button></div><div class="memory-grid" id="memory-board"></div><button class="games-primary-btn game-main-action" onclick="initMemoryGame()">إعادة اللعبة</button></div>
           <div id="game-rps" class="game-panel" style="display:none"><div class="game-panel-heading"><span>✊</span><div><b>حجر ورقة مقص</b><small id="rps-status">اختر سلاحك لتحدي النظام</small></div><button onclick="closeGamePanel()">✕</button></div><div class="rps-match-score" id="rps-match-score">أنت 0 — 0 النظام · أول من يصل إلى 3 يفوز</div><div class="rps-choices"><button class="rps-btn" onclick="playRPS('rock')" aria-label="حجر">✊</button><button class="rps-btn" onclick="playRPS('paper')" aria-label="ورقة">✋</button><button class="rps-btn" onclick="playRPS('scissors')" aria-label="مقص">✌️</button></div><h4 id="rps-result" class="rps-result" aria-live="polite"></h4><button class="games-primary-btn game-main-action" id="rps-reset" onclick="resetRPSMatch()">إعادة المواجهة</button></div>
-          <div id="game-arcade" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🕹️</span><div><b>عالم الأركيد</b><small>اختر اللعبة وابدأ المغامرة</small></div><button onclick="closeGamePanel()">✕</button></div><div id="game-tabs" class="arcade-tabs"><button class="btn" onclick="switchGame('bird', this)">Flappy Bird</button><button class="btn" onclick="switchGame('dino', this)">الديناصور والطيور</button></div><div class="scoreboard"><span>النقاط: <b id="current-score">0</b></span><span>أعلى نتيجة: <b id="high-score">0</b></span></div><div class="game-container" style="position:relative;display:inline-block;width:100%"><canvas id="gameCanvas" width="400" height="300"></canvas><div id="overlay" class="game-overlay"><h2 id="overlay-title">Flappy Bird</h2><p id="overlay-desc">اضغط للقفز وتفادي العقبات</p><button class="games-primary-btn" onclick="startGame()">ابدأ اللعب</button></div></div></div>
+          <div id="game-arcade" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🕹️</span><div><b>عالم الأركيد</b><small>اختر اللعبة وابدأ المغامرة</small></div><button onclick="closeGamePanel()">✕</button></div><div id="game-tabs" class="arcade-tabs"><button class="btn" onclick="switchGame('bird', this)">Flappy Bird</button><button class="btn" onclick="switchGame('dino', this)">الديناصور والطيور</button></div><div class="scoreboard"><span>النقاط: <b id="current-score">0</b></span><span>أعلى نتيجة: <b id="high-score">0</b></span></div><div class="game-container" style="position:relative;display:inline-block;width:100%"><canvas id="gameCanvas" width="800" height="600" aria-label="Arcade game canvas"></canvas><div id="overlay" class="game-overlay"><h2 id="overlay-title">Flappy Bird</h2><p id="overlay-desc">اضغط للقفز وتفادي العقبات</p><button class="games-primary-btn" onclick="startGame()">ابدأ اللعب</button></div></div></div>
         </section>
       </div>
 
       <!-- 3. قسم خيارات الدردشة -->
       <div id="tab-chat" class="app-screen-section">
-        <div class="profile-card" style="background: linear-gradient(135deg, #334155, #475569);">
-          <h2>مجالس المملكة</h2>
-          <p>تواصل مع أبناء المملكة وانضم للمجالس المباشرة</p>
-          <button type="button" class="citizen-only" id="enable-web-push-btn" onclick="enableBrowserPush()" style="display:none;margin-top:14px;border:1px solid #ffffff55;border-radius:13px;padding:10px 16px;background:#ffffff18;color:white;font:inherit;font-weight:800;cursor:pointer">🔔 تفعيل إشعارات المتصفح</button>
+        <div class="profile-card rg-services-hero rg-section-hero">
+          <div class="rg-services-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 9 9 0 0 1-4-.9L3 20l1.5-4A7.2 7.2 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.1 8 7.5Z"/><path d="M8 11h8M8 14h5"/></svg></div>
+          <div class="rg-services-hero-copy"><span class="rg-services-kicker">COMMUNITY MESSAGES</span><h2>مجالس المملكة</h2><p>تواصل مع أبناء المملكة وانضم للمجالس المباشرة</p></div>
+          <span class="rg-services-hero-status">المجالس</span>
         </div>
 
         <div class="services-grid">
@@ -1421,9 +1934,10 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
 
       <!-- 5. قسم الإعدادات -->
       <div id="tab-settings" class="app-screen-section">
-        <div class="profile-card" style="background: linear-gradient(135deg, #475569, #1e293b);">
-          <h2>⚙️ حسابك وتفضيلاتك</h2>
-          <p>إدارة المظهر واللغة والحسابات الرسمية والسجلات</p>
+        <div class="profile-card rg-services-hero rg-section-hero">
+          <div class="rg-services-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2m4 0h10M14 4v6M8 14v6"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></div>
+          <div class="rg-services-hero-copy"><span class="rg-services-kicker">ACCOUNT & PREFERENCES</span><h2>حسابك وتفضيلاتك</h2><p>إدارة المظهر واللغة والحسابات الرسمية والسجلات</p></div>
+          <span class="rg-services-hero-status">الإعدادات</span>
         </div>
 
         <section class="rg-profile-settings citizen-only">
@@ -1447,6 +1961,12 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
             <div class="service-header">
               <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/></svg></div>
               <div><h4 id="cycle-theme-title">تغيير المظهر</h4><p id="cycle-theme-desc">المظهر الحالي: تلقائي حسب الجهاز — اضغط للتغيير</p></div>
+            </div>
+          </div>
+          <div role="button" tabindex="0" class="service-card citizen-only" id="enable-web-push-btn" onclick="enableBrowserPush()" style="display:none">
+            <div class="service-header">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></div>
+              <div><h4 id="browser-push-title">تفعيل إشعارات المتصفح</h4><p id="browser-push-desc">تلقي التنبيهات حتى عند عدم فتح التطبيق</p></div>
             </div>
           </div>
         </div>
@@ -1816,6 +2336,12 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
       }
       renderAdhkar();
       initMemoryGame();
+      // Reveal the app only after its saved local session and initial UI are restored.
+      requestAnimationFrame(() => {
+        document.body.classList.remove('rg-startup-pending');
+        const startup = document.getElementById('rg-startup-screen');
+        if (startup) startup.style.display = 'none';
+      });
     });
 
     function toggleSideMenu(open){
@@ -1837,7 +2363,12 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
         document.getElementById('tab-services').classList.add('active-tab');
         // Official citizen services and community tools live in this tab.
       } else if (tab === 'feed') {
-        document.getElementById('tab-feed').classList.add('active-tab');
+        const feedScreen = document.getElementById('tab-feed');
+        feedScreen.classList.add('active-tab');
+        feedScreen.classList.remove('rg-feed-enter');
+        void feedScreen.offsetWidth;
+        feedScreen.classList.add('rg-feed-enter');
+        window.setTimeout(() => feedScreen.classList.remove('rg-feed-enter'), 1100);
         loadCommunityFeed();
       } else if (tab === 'notifications') {
         document.getElementById('tab-notifications').classList.add('active-tab');
@@ -2090,8 +2621,10 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
         const saved = await registerWebPushSubscription(subscription);
         if (!saved) throw new Error('تعذر ربط الإشعارات بحساب المواطن. أعد تسجيل الدخول وحاول مجدداً.');
         showAppNotice('تم تفعيل إشعارات المتصفح بنجاح.');
-        const btn = document.getElementById('enable-web-push-btn');
-        if (btn) btn.textContent = '✓ الإشعارات مفعّلة';
+        const pushTitle = document.getElementById('browser-push-title');
+        const pushDesc = document.getElementById('browser-push-desc');
+        if (pushTitle) pushTitle.textContent = '✓ الإشعارات مفعّلة';
+        if (pushDesc) pushDesc.textContent = 'ستصلك التنبيهات عبر هذا المتصفح';
       } catch (err) {
         console.error('[WebPush] activation error:', err);
         showAppNotice(err.message || 'تعذر تفعيل إشعارات المتصفح.');
@@ -2183,8 +2716,9 @@ html #login-screen{box-sizing:border-box;width:calc(100% - 32px);max-width:380px
       document.getElementById('login-screen').style.display = 'none';
       const mainScreen = document.getElementById('main-screen');
       mainScreen.classList.add('active-screen');
-      document.getElementById('tab-feed').classList.add('active-tab');
-      document.getElementById('tab-services').classList.remove('active-tab');
+      document.querySelectorAll('.app-screen-section').forEach(x => x.classList.toggle('active-tab', x.id === 'tab-feed'));
+      document.querySelectorAll('.nav-item').forEach(x => x.classList.toggle('active', (x.getAttribute('onclick') || '').includes("'feed'")));
+      mainScreen.style.display = '';
       loadCommunityFeed();
       
       document.getElementById('app-bottom-nav').classList.add('active');
@@ -2423,6 +2957,40 @@ localStorage.removeItem('rg_dm_token');
       if (typeof socket !== 'undefined' && socket.connected) socket.emit('submit_game_score', { game:gameName, score:Math.floor(Number(scoreValue)) }, res => { if (!res?.ok && res?.error) console.warn('Score rejected:', res.error); });
     }
 
+    // Always promote the result dialog to the browser top layer when supported.
+    // This escapes transformed/isolated fullscreen game ancestors that can trap z-index.
+    function showGameResult(title, message, replayLabel, replayAction) {
+      let modal = document.getElementById('game-result-dialog');
+      if (!modal) {
+        modal = document.createElement('dialog');
+        modal.id = 'game-result-dialog';
+      }
+      if (modal.parentElement !== document.body) document.body.appendChild(modal);
+      modal.style.cssText = 'position:fixed;inset:0;z-index:2147483647;margin:0;padding:22px;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgba(3,9,18,.82);color:inherit;display:flex;align-items:center;justify-content:center;overflow:auto;isolation:isolate;pointer-events:auto;';
+      try { if (!modal.open && typeof modal.showModal === 'function') modal.showModal(); } catch (_) { modal.setAttribute('open',''); }
+      modal.innerHTML = '';
+      const card = document.createElement('div');
+      card.style.cssText = 'width:min(100%,420px);padding:28px 22px;border:1px solid var(--border-color,#ffffff22);border-radius:24px;background:var(--card-bg,#172333);color:var(--text-main,#fff);text-align:center;box-shadow:0 24px 80px #0009;';
+      const h = document.createElement('h2'); h.textContent = title;
+      h.style.cssText = 'font-size:clamp(22px,5vw,30px);margin:0 0 12px;font-weight:900;';
+      const p = document.createElement('p'); p.textContent = message;
+      p.style.cssText = 'font-size:15px;line-height:1.8;color:var(--text-muted,#b8c4d0);margin:0 0 22px;';
+      const actions = document.createElement('div');
+      actions.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;';
+      const replay = document.createElement('button');
+      replay.type='button'; replay.textContent=replayLabel || 'العب مجدداً';
+      replay.className='games-primary-btn';
+      replay.style.cssText='min-height:46px;padding:0 22px;border-radius:13px;font-weight:900;';
+      replay.onclick=()=>{ closeGameResult(); if(replayAction && typeof window[replayAction]==='function') window[replayAction](); };
+      const close = document.createElement('button');
+      close.type='button'; close.textContent='إغلاق';
+      close.style.cssText='min-height:46px;padding:0 22px;border-radius:13px;border:1px solid var(--border-color);background:var(--bg-main);color:var(--text-main);font-weight:800;';
+      close.onclick=closeGameResult;
+      actions.append(replay,close); card.append(h,p,actions); modal.appendChild(card);
+      modal.style.display='flex';
+    }
+    function closeGameResult(){ const modal=document.getElementById('game-result-dialog'); if(modal) modal.remove(); }
+
     let clickCount = 0;
     let clickTimer = null;
     let isPlayingClicker = false;
@@ -2441,7 +3009,7 @@ localStorage.removeItem('rg_dm_token');
         clickTimer = setTimeout(() => {
           isPlayingClicker = false;
           btn.innerText = "إعادة التحدي 🔄";
-          showAppNotice(appEnglish() ? `Time is up! Total taps: ${clickCount}` : `انتهى الوقت! عدد النقرات: ${clickCount}`);
+          showGameResult(appEnglish() ? 'Time is up!' : 'انتهى الوقت!', appEnglish() ? `Your total: ${clickCount} taps` : `نتيجتك: ${clickCount} نقرة`, appEnglish() ? 'Try again' : 'إعادة التحدي', 'handleClickGame');
           submitScoreToLeaderboard('clicker', clickCount);
         }, 15000);
       } else {
@@ -2450,7 +3018,7 @@ localStorage.removeItem('rg_dm_token');
       }
     }
 
-    let memoryIcons = ['👑', '🛡️', '⚔️', '🦅','🐐','👾' ,'👑', '🛡️', '⚔️', '🦅','🐐','👾'];
+    let memoryIcons = ['👑','🛡️','⚔️','🦅','🐐','👾','🏰','🐉','👑','🛡️','⚔️','🦅','🐐','👾','🏰','🐉'];
     let flippedCards = [];
     let matchedPairs = 0;
     let memoryMoves = 0;
@@ -2509,10 +3077,11 @@ localStorage.removeItem('rg_dm_token');
         card1.classList.add('matched');
         card2.classList.add('matched');
         matchedPairs++;
-        if (matchedPairs === 6) {
+        if (matchedPairs === 8) {
           clearInterval(memoryTimerInterval);
           elapsedTime = Math.max(1, Math.ceil((Date.now() - memoryStartTime) / 1000));
           document.getElementById('memory-status').innerText = `أحسنت! ${elapsedTime} ثانية · ${memoryMoves} محاولة 🎉`;
+          showGameResult('أحسنت! 🎉', `أكملت الأزواج الثمانية في ${elapsedTime} ثانية وبـ ${memoryMoves} محاولة.`, 'العب مجدداً', 'initMemoryGame');
           submitScoreToLeaderboard('memory', elapsedTime);
         }
       } else {
@@ -2561,13 +3130,39 @@ localStorage.removeItem('rg_dm_token');
       }
     }
 
+    let gamePanelsHome = null;
     function showGame(gameType) {
+      const panels = document.getElementById('game-panels');
+      if (!panels) return;
+      if (!gamePanelsHome) gamePanelsHome = { parent: panels.parentNode, next: panels.nextSibling };
+      // Move the whole panel group to body so transformed/overflowing app wrappers
+      // cannot clip or offset the full-screen game window. IDs and selectors remain intact.
+      if (panels.parentNode !== document.body) document.body.appendChild(panels);
+      panels.classList.add('game-window-active');
       const ids = ['clicker','sequence','math','memory','rps','arcade'];
-      ids.forEach(id => { const el=document.getElementById('game-'+id); if(el) el.style.display = id===gameType ? 'block':'none'; });
-      const panel=document.getElementById('game-panels'); if(panel) panel.scrollIntoView({behavior:'smooth',block:'nearest'});
+      ids.forEach(id => {
+        const el=document.getElementById('game-'+id);
+        if(el) { el.style.display = id===gameType ? 'flex':'none'; el.classList.toggle('game-fullscreen', id===gameType); }
+      });
+      document.body.classList.add('game-window-open');
       if(gameType==='memory' && !document.querySelector('#memory-board .memory-card')) initMemoryGame();
+      if(gameType==='arcade') { requestAnimationFrame(() => { resizeArcadeCanvas(); drawPreview(); }); }
     }
-    function closeGamePanel(){ document.querySelectorAll('#game-panels .game-panel').forEach(el=>el.style.display='none'); }
+    function closeGamePanel(){
+      closeGameResult();
+      const panels = document.getElementById('game-panels');
+      document.querySelectorAll('#game-panels .game-panel').forEach(el=>{el.style.display='none';el.classList.remove('game-fullscreen');});
+      if (panels && gamePanelsHome && gamePanelsHome.parent) {
+        const { parent, next } = gamePanelsHome;
+        if (next && next.parentNode === parent) parent.insertBefore(panels, next); else parent.appendChild(panels);
+      }
+      if (panels) panels.classList.remove('game-window-active');
+      gamePanelsHome = null;
+      document.body.classList.remove('game-window-open');
+      if(typeof stopGame==='function') stopGame();
+      if (typeof memoryTimerInterval !== 'undefined' && memoryTimerInterval) { clearInterval(memoryTimerInterval); memoryTimerInterval = null; }
+    }
+    document.addEventListener('keydown', e => { if(e.key==='Escape' && document.body.classList.contains('game-window-open')) closeGamePanel(); });
 
     // New offline game: four-pad sequence memory with progressive stages.
     let sequenceOrder=[], sequenceInput=[], sequenceLevel=1, sequencePoints=0, sequenceLocked=false;
@@ -2582,13 +3177,13 @@ localStorage.removeItem('rg_dm_token');
       for(const n of sequenceOrder){const b=sequencePads()[n];b.classList.add('active');await sequenceWait(flashTime);b.classList.remove('active');await sequenceWait(Math.max(100,170-(sequenceLevel*4)));}
       sequenceLocked=false;document.getElementById('sequence-status').textContent='دورك! أعد التسلسل بالترتيب';
     }
-    sequencePads().forEach((b)=>b.addEventListener('click',async()=>{if(sequenceLocked||!sequenceOrder.length)return;const n=Number(b.dataset.pad);b.classList.add('active');setTimeout(()=>b.classList.remove('active'),160);const i=sequenceInput.length;if(n!==sequenceOrder[i]){sequenceLocked=true;document.getElementById('sequence-status').textContent='انتهت المحاولة! نتيجتك '+sequencePoints;document.getElementById('sequence-start').textContent='العب من جديد';submitScoreToLeaderboard('sequence',sequencePoints);return;}sequenceInput.push(n);if(sequenceInput.length===sequenceOrder.length){sequencePoints+=sequenceLevel*10;sequenceLevel++;document.getElementById('sequence-score').textContent=sequencePoints;await sequenceWait(400);playSequenceStage();}}));
+    sequencePads().forEach((b)=>b.addEventListener('click',async()=>{if(sequenceLocked||!sequenceOrder.length)return;const n=Number(b.dataset.pad);b.classList.add('active');setTimeout(()=>b.classList.remove('active'),160);const i=sequenceInput.length;if(n!==sequenceOrder[i]){sequenceLocked=true;document.getElementById('sequence-status').textContent='انتهت المحاولة! نتيجتك '+sequencePoints;document.getElementById('sequence-start').textContent='العب من جديد';showGameResult('انتهت المحاولة', 'نتيجتك: '+sequencePoints+' نقطة', 'العب من جديد', 'startSequenceGame');submitScoreToLeaderboard('sequence',sequencePoints);return;}sequenceInput.push(n);if(sequenceInput.length===sequenceOrder.length){sequencePoints+=sequenceLevel*10;sequenceLevel++;document.getElementById('sequence-score').textContent=sequencePoints;await sequenceWait(400);playSequenceStage();}}));
 
     // New offline game: 30-second arithmetic sprint.
     let mathScore=0,mathTime=30,mathTimer=null,mathActive=false,mathAnswer=0;
     function nextMathQuestion(){const a=2+Math.floor(Math.random()*19),b=2+Math.floor(Math.random()*12),op=Math.random()<.5?'×':'+';mathAnswer=op==='×'?a*b:a+b;document.getElementById('math-question').textContent=`${a} ${op} ${b} = ؟`;const opts=new Set([mathAnswer]);while(opts.size<4)opts.add(Math.max(0,mathAnswer+Math.floor(Math.random()*19)-9));document.getElementById('math-answers').innerHTML=[...opts].sort(()=>Math.random()-.5).map(v=>`<button onclick="answerMath(${v},this)">${v}</button>`).join('');}
-    function startMathGame(){beginGameScoreSession('math');clearInterval(mathTimer);mathScore=0;mathTime=30;mathActive=true;document.getElementById('math-score').textContent='0';document.getElementById('math-time').textContent='30';document.getElementById('math-start').disabled=true;nextMathQuestion();mathTimer=setInterval(()=>{mathTime--;document.getElementById('math-time').textContent=mathTime;if(mathTime<=0){clearInterval(mathTimer);mathActive=false;document.getElementById('math-question').textContent='انتهى الوقت! نتيجتك '+mathScore;document.getElementById('math-answers').innerHTML='';document.getElementById('math-start').disabled=false;document.getElementById('math-start').textContent='العب مجدداً';submitScoreToLeaderboard('math',mathScore);}},1000);}
-    function answerMath(value,button){if(!mathActive)return;if(Number(value)===mathAnswer){mathScore+=10;document.getElementById('math-score').textContent=mathScore;button.classList.add('correct');}else{button.classList.add('wrong');mathTime=Math.max(0,mathTime-2);document.getElementById('math-time').textContent=mathTime;}nextMathQuestion();}
+    function startMathGame(){beginGameScoreSession('math');clearInterval(mathTimer);mathScore=0;mathTime=30;mathActive=true;document.getElementById('math-score').textContent='0';document.getElementById('math-time').textContent='30';document.getElementById('math-start').disabled=true;nextMathQuestion();mathTimer=setInterval(()=>{mathTime--;document.getElementById('math-time').textContent=mathTime;if(mathTime<=0){clearInterval(mathTimer);mathActive=false;document.getElementById('math-question').textContent='انتهى الوقت! نتيجتك '+mathScore;document.getElementById('math-answers').innerHTML='';document.getElementById('math-start').disabled=false;document.getElementById('math-start').textContent='العب مجدداً';showGameResult('انتهى الوقت!', 'نتيجتك: '+mathScore+' نقطة', 'العب مجدداً', 'startMathGame');submitScoreToLeaderboard('math',mathScore);}},1000);}
+    function answerMath(value,button){if(!mathActive)return;if(Number(value)===mathAnswer){mathScore+=10;document.getElementById('math-score').textContent=mathScore;button.classList.add('correct');}else{button.classList.add('wrong');mathTime=Math.max(0,mathTime-2);document.getElementById('math-time').textContent=mathTime;if(mathTime<=0){clearInterval(mathTimer);mathActive=false;document.getElementById('math-question').textContent='انتهى الوقت! نتيجتك '+mathScore;document.getElementById('math-answers').innerHTML='';document.getElementById('math-start').disabled=false;document.getElementById('math-start').textContent='العب مجدداً';showGameResult('انتهى الوقت!', 'نتيجتك: '+mathScore+' نقطة', 'العب مجدداً', 'startMathGame');submitScoreToLeaderboard('math',mathScore);return;}}nextMathQuestion();}
 
     // Deterministic daily challenge: same questions for all players on the same UTC day.
     let dailyQuestions=[],dailyIndex=0,dailyScore=0,dailySeconds=60,dailyTimer=null,dailyActive=false;
@@ -2651,7 +3246,17 @@ localStorage.removeItem('rg_dm_token');
 
   <script>
     const canvas = document.getElementById('gameCanvas');
+    const GAME_WIDTH = 400, GAME_HEIGHT = 300, RENDER_SCALE = 2;
     const ctx = canvas.getContext('2d');
+    if (ctx) ctx.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+    function resizeArcadeCanvas(){
+      if (!canvas || !ctx) return;
+      // Keep a crisp 2x backing buffer while allowing the CSS box to fit any screen.
+      const w = Math.round(GAME_WIDTH * RENDER_SCALE), h = Math.round(GAME_HEIGHT * RENDER_SCALE);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      ctx.setTransform(RENDER_SCALE, 0, 0, RENDER_SCALE, 0, 0);
+    }
     const currentScoreEl = document.getElementById('current-score');
     const highScoreEl = document.getElementById('high-score');
     const overlay = document.getElementById('overlay');
@@ -2733,42 +3338,66 @@ localStorage.removeItem('rg_dm_token');
         bird.velocity += bird.gravity;
         bird.y += bird.velocity;
 
-        if (frame % 90 === 0) {
-            let gap = 100, minTop = 30, maxTop = canvas.height - gap - 30;
-            let topHeight = Math.floor(Math.random() * (maxTop - minTop + 1)) + minTop;
-            pipes.push({ x: canvas.width, top: topHeight, bottom: canvas.height - topHeight - gap, passed: false });
+        if (frame % 92 === 0) {
+            const gap = 112, minTop = 34, maxTop = GAME_HEIGHT - gap - 34;
+            const topHeight = Math.floor(Math.random() * (maxTop - minTop + 1)) + minTop;
+            pipes.push({ x: GAME_WIDTH, top: topHeight, bottom: GAME_HEIGHT - topHeight - gap, passed: false });
         }
 
         for (let i = pipes.length - 1; i >= 0; i--) {
             pipes[i].x -= 2.5;
-            if (bird.x + bird.radius > pipes[i].x && bird.x - bird.radius < pipes[i].x + 45 &&
-               (bird.y - bird.radius < pipes[i].top || bird.y + bird.radius > canvas.height - pipes[i].bottom)) {
-                gameOver();
-            }
+            // Accurate circle-vs-rectangle collision avoids the old oversized square hitbox.
+            const p = pipes[i], hitRadius = bird.radius * 0.78, pipeWidth = 62;
+            const cx = Math.max(p.x, Math.min(bird.x, p.x + pipeWidth));
+            const topY = Math.max(0, Math.min(bird.y, p.top));
+            const bottomStart = GAME_HEIGHT - p.bottom;
+            const bottomY = Math.max(bottomStart, Math.min(bird.y, GAME_HEIGHT));
+            const topHit = ((bird.x-cx)**2 + (bird.y-topY)**2) < hitRadius**2;
+            const bottomHit = ((bird.x-cx)**2 + (bird.y-bottomY)**2) < hitRadius**2;
+            if (topHit || bottomHit) { gameOver(); return; }
             if (!pipes[i].passed && pipes[i].x < bird.x) {
                 pipes[i].passed = true; score++; updateScore();
             }
             if (pipes[i].x < -50) pipes.splice(i, 1);
         }
-        if (bird.y + bird.radius >= canvas.height || bird.y - bird.radius <= 0) gameOver();
+        if (bird.y + bird.radius >= GAME_HEIGHT || bird.y - bird.radius <= 0) gameOver();
     }
 
     function drawBirdGame() {
-        ctx.fillStyle = '#70c5ce'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const sky = ctx.createLinearGradient(0, 0, 0, GAME_HEIGHT);
+        sky.addColorStop(0, '#64c9ed'); sky.addColorStop(1, '#d6f4fa');
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+        // Distant soft clouds and a subtle horizon add depth.
+        ctx.fillStyle = 'rgba(255,255,255,.72)';
+        [[55,48,24],[74,43,30],[96,50,20],[250,82,19],[268,77,27],[290,84,18]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();});
+        ctx.fillStyle = '#a8df83'; ctx.fillRect(0, GAME_HEIGHT-18, GAME_WIDTH, 18);
+        ctx.fillStyle = '#8ccf68'; ctx.fillRect(0, GAME_HEIGHT-18, GAME_WIDTH, 4);
         pipes.forEach(p => {
-            ctx.fillStyle = '#2ecc71';
-            ctx.beginPath(); ctx.roundRect(p.x, 0, 45, p.top, [0, 0, 8, 8]); ctx.fill();
-            ctx.beginPath(); ctx.roundRect(p.x, canvas.height - p.bottom, 45, p.bottom, [8, 8, 0, 0]); ctx.fill();
+            const pipeGrad=ctx.createLinearGradient(p.x,0,p.x+62,0);pipeGrad.addColorStop(0,'#168447');pipeGrad.addColorStop(.45,'#43c96b');pipeGrad.addColorStop(1,'#116b3c');
+            ctx.fillStyle=pipeGrad;
+            ctx.fillRect(p.x+5,0,52,p.top);ctx.fillRect(p.x+5,GAME_HEIGHT-p.bottom,52,p.bottom);
+            ctx.fillRect(p.x,GAME_HEIGHT-p.bottom-15,62,15);
+            ctx.fillRect(p.x,p.top,62,15);
+            ctx.strokeStyle='rgba(0,70,35,.35)';ctx.lineWidth=2;
+            ctx.strokeRect(p.x+5,0,52,p.top);ctx.strokeRect(p.x+5,GAME_HEIGHT-p.bottom,52,p.bottom);
         });
-        ctx.fillStyle = '#f1c40f';
-        ctx.beginPath(); ctx.arc(bird.x, bird.y, bird.radius, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bird.x + 5, bird.y - 3, 4, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(bird.x + 6, bird.y - 3, 2, 0, Math.PI * 2); ctx.fill();
+        // A layered cartoon bird with feathered wing, beak and highlights.
+        ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(Math.max(-.45,Math.min(.7,bird.velocity*.055)));
+        ctx.fillStyle='#e7a51b';ctx.beginPath();ctx.ellipse(0,0,14,11,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#ffd34f';ctx.beginPath();ctx.ellipse(-2,-2,11,8,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#f2b52b';ctx.beginPath();ctx.ellipse(-5,4,8,5,-.35,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#d98722';ctx.beginPath();ctx.ellipse(-7,5,5,2,-.35,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#f08a25';ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(23,4);ctx.lineTo(11,8);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(6,-5,4.3,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#17212b';ctx.beginPath();ctx.arc(7.5,-5,1.9,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.65)';ctx.beginPath();ctx.arc(6.3,-6.2,1.1,0,Math.PI*2);ctx.fill();
+        ctx.restore();
     }
 
     let dino = { x: 40, y: 245, width: 26, height: 35, vy: 0, gravity: 0.6, grounded: true };
     let obstacles = [];
     let gameSpeed = 4;
+    let dinoRunFrames = 0;
 
     function initDino() {
         dino.y = 245; 
@@ -2776,6 +3405,7 @@ localStorage.removeItem('rg_dm_token');
         dino.grounded = true; 
         obstacles = []; 
         frame = 0;
+        dinoRunFrames = 0;
         gameSpeed = 4;
     }
 
@@ -2788,23 +3418,24 @@ localStorage.removeItem('rg_dm_token');
             dino.grounded = true; 
         }
 
-        gameSpeed = 4 + Math.floor(score / 5) * 0.2; 
-        if (gameSpeed > 9) gameSpeed = 9;
-
-        if (frame % Math.max(70, Math.floor(110 - gameSpeed * 4)) === 0) {
-            const isBird = Math.random() > 0.6 && score > 3;
+        dinoRunFrames++;
+        // Difficulty rises with both survival time and cleared obstacles.
+        gameSpeed = Math.min(10.5, 4 + Math.floor(dinoRunFrames / 300) * 0.45 + Math.floor(score / 2) * 0.35);
+        const spawnEvery = Math.max(54, Math.floor(112 - gameSpeed * 5 - score * 0.35));
+        if (frame % spawnEvery === 0 && (!obstacles.length || obstacles[obstacles.length - 1].x < GAME_WIDTH - 115)) {
+            const isBird = Math.random() > 0.55 && score > 2;
             if (isBird) {
                 const birdHeights = [180, 205, 150];
                 const randHeight = birdHeights[Math.floor(Math.random() * birdHeights.length)];
-                obstacles.push({ type: 'bird', x: canvas.width, y: randHeight, width: 30, height: 20 });
+                obstacles.push({ type: 'bird', x: GAME_WIDTH, y: randHeight, width: 30, height: 20 });
             } else {
-                const isLarge = Math.random() > 0.5;
+                const isLarge = Math.random() > 0.38;
                 obstacles.push({ 
                     type: 'cactus', 
-                    x: canvas.width, 
-                    width: isLarge ? 24 : 18, 
-                    height: isLarge ? 45 : 32,
-                    y: 280 - (isLarge ? 45 : 32)
+                    x: GAME_WIDTH, 
+                    width: isLarge ? 29 : 22, 
+                    height: isLarge ? 51 : 36,
+                    y: 280 - (isLarge ? 51 : 36)
                 });
             }
         }
@@ -2833,37 +3464,39 @@ localStorage.removeItem('rg_dm_token');
     }
 
     function drawDinoGame() {
-        ctx.fillStyle = '#f7f7f7'; 
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        ctx.strokeStyle = '#535353'; 
-        ctx.lineWidth = 2;
-        ctx.beginPath(); 
-        ctx.moveTo(0, 280); 
-        ctx.lineTo(canvas.width, 280); 
-        ctx.stroke();
-
-        ctx.fillStyle = '#535353';
-        ctx.beginPath(); 
-        ctx.roundRect(dino.x, dino.y, dino.width, dino.height, 4); 
-        ctx.fill();
-        
-        ctx.fillStyle = '#fff'; 
-        ctx.fillRect(dino.x + 16, dino.y + 6, 4, 4);
-
-        obstacles.forEach(o => {
-            if (o.type === 'bird') {
-                ctx.fillStyle = '#8e44ad';
-                ctx.beginPath();
-                ctx.roundRect(o.x, o.y, o.width, o.height, 6);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(o.x + 10, o.y + 6, 8, 6);
-            } else {
-                ctx.fillStyle = '#27ae60';
-                ctx.beginPath(); 
-                ctx.roundRect(o.x, o.y, o.width, o.height, 3); 
-                ctx.fill();
+        const sky=ctx.createLinearGradient(0,0,0,GAME_HEIGHT);sky.addColorStop(0,'#f5f8fc');sky.addColorStop(1,'#e4edf4');
+        ctx.fillStyle=sky;ctx.fillRect(0,0,GAME_WIDTH,GAME_HEIGHT);
+        // Faint clouds and distant terrain.
+        ctx.fillStyle='rgba(150,170,185,.18)';
+        [[65,58,22],[82,54,28],[103,61,18],[280,90,18],[296,85,25],[316,91,17]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();});
+        ctx.fillStyle='#d9e2e8';ctx.fillRect(0,280,GAME_WIDTH,20);
+        ctx.strokeStyle='#657583';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,280);ctx.lineTo(GAME_WIDTH,280);ctx.stroke();
+        ctx.strokeStyle='#b2bec8';ctx.lineWidth=1;for(let x=(frame*2)%36;x<GAME_WIDTH;x+=36){ctx.beginPath();ctx.moveTo(x,289);ctx.lineTo(x+12,289);ctx.stroke();}
+        // Detailed side-view pixel-inspired dinosaur.
+        ctx.save();ctx.translate(dino.x,dino.y);
+        ctx.fillStyle='#3d5666';ctx.beginPath();ctx.moveTo(3,23);ctx.lineTo(-7,19);ctx.lineTo(2,28);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#456f69';ctx.fillRect(5,12,18,19);ctx.fillRect(17,3,13,13);ctx.fillRect(25,7,8,7);
+        ctx.fillRect(1,17,7,7);ctx.fillRect(12,27,6,8);ctx.fillRect(23,27,6,8);
+        ctx.fillStyle='#365b55';ctx.fillRect(8,8,5,5);ctx.fillRect(13,5,5,5);
+        ctx.fillStyle='#fff';ctx.fillRect(25,5,4,4);ctx.fillStyle='#17212b';ctx.fillRect(27,6,2,2);
+        ctx.fillStyle='#d7e6dc';ctx.fillRect(27,12,5,2);
+        ctx.fillStyle='#365b55';ctx.fillRect(12,31,7,3);ctx.fillRect(23,31,7,3);
+        ctx.restore();
+        obstacles.forEach(o=>{
+            if(o.type==='bird'){
+                ctx.save();ctx.translate(o.x,o.y);
+                ctx.fillStyle='#8a6bb5';ctx.beginPath();ctx.ellipse(15,10,13,7,0,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#a58ad0';ctx.beginPath();ctx.ellipse(12,7,8,5,-.5,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#6d5298';ctx.beginPath();ctx.moveTo(3,10);ctx.lineTo(-5,5);ctx.lineTo(0,14);ctx.closePath();ctx.fill();
+                ctx.fillStyle='#fff';ctx.fillRect(21,5,3,3);ctx.fillStyle='#222';ctx.fillRect(22,6,1.5,1.5);
+                ctx.fillStyle='#d18a38';ctx.beginPath();ctx.moveTo(27,10);ctx.lineTo(34,12);ctx.lineTo(27,14);ctx.closePath();ctx.fill();
+                ctx.restore();
+            }else{
+                ctx.fillStyle='#338b58';ctx.fillRect(o.x+5,o.y+8,o.width-10,o.height-8);
+                ctx.fillRect(o.x,o.y+o.height*.48,8,o.height*.18);
+                ctx.fillRect(o.x+o.width-7,o.y+o.height*.28,7,o.height*.18);
+                ctx.fillStyle='#55ad72';ctx.fillRect(o.x+7,o.y+10,3,o.height-12);
+                ctx.fillStyle='rgba(15,75,43,.25)';ctx.fillRect(o.x+o.width-5,o.y+10,3,o.height-10);
             }
         });
     }
@@ -3867,6 +4500,7 @@ const APP_DYNAMIC_TRANSLATIONS=[
   [/^أحسنت! فزت في لعبة الذاكرة خلال (\d+) ثانية 🎉$/, 'Well done! You won the memory game in $1 seconds 🎉'],
   [/^أنت: (.+) \| النظام: (.+) -> (.*)$/, 'You: $1 | System: $2 -> $3']
 ];
+Object.assign(APP_TRANSLATIONS,{"شعار المملكة": "Kingdom emblem", "شعار": "Logo", "معاينة الصورة": "Image preview", "إزالة الصورة": "Remove image", "تصنيف المشاركة": "Post category", "سجّل الدخول كمواطن لتكتب المنشورات وتشارك بالتعليقات والتفاعلات.": "Sign in as a citizen to post, comment and react.", "ابحث في المنشورات...": "Search posts…", "الأحدث": "Latest", "ترتيب المنشورات": "Sort posts", "تحديث المنشورات": "Refresh posts", "تصفية المنشورات": "Filter posts", "الإعلانات": "Announcements", "النقاشات": "Discussions", "الإنجازات": "Achievements", "المحفوظات": "Saved", "جارٍ تحميل منشورات المجتمع...": "Loading community posts…", "حجر": "Rock", "ورقة": "Paper", "مقص": "Scissors", "يمكنك حفظ تقدّم الأذكار على هذا الجهاز والعودة إليه متى شئت.": "Your progress is saved on this device.", "تحديث الإشعارات": "Refresh notifications", "القائمة الجانبية": "Side menu", "التنقل الرئيسي": "Main navigation", "عرض الصورة": "View image", "صورة من منشورات المجتمع": "Community post image", "صورة من المحادثة": "Chat image", "سجّل الدخول كمواطن أولاً لتفعيل الإشعارات.": "Sign in as a citizen to enable notifications.", "هذا المتصفح لا يدعم إشعارات الويب.": "This browser does not support web notifications.", "لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.": "Notifications were not allowed. Enable them in browser settings.", "تم تفعيل إشعارات المتصفح بنجاح.": "Browser notifications enabled.", "ستصلك التنبيهات عبر هذا المتصفح": "You will get alerts in this browser", "تعذر تفعيل إشعارات المتصفح.": "Could not enable browser notifications.", "تعذر الاتصال بالسيرفر بعد الانتظار. تحقق من الاتصال وحاول مجدداً.": "Could not reach the server. Check your connection and try again.", "جارٍ الاتصال بالسيرفر...": "Connecting to the server…", "الرجاء كتابة تفاصيل الشكوى أو الاقتراح أولاً.": "Please write your complaint or suggestion first.", "الرجاء كتابة الاسم الكامل.": "Please enter your full name.", "الرجاء ملء كافة البيانات المطلوبة.": "Please fill in all required fields.", "الرجاء كتابة سبب ومبررات طلب الإشراف.": "Please explain why you are applying.", "لوحة الصدارة متاحة للمواطنين فقط": "The leaderboard is for citizens only", "حذف المشاركة": "Delete post", "حذف المشاركة؟": "Delete post?", "حذف المنشور": "Delete post", "حذف التعليق": "Delete comment", "حذف الرد": "Delete reply", "هل تريد حذف تعليقك؟": "Delete your comment?", "هل تريد حذف ردك؟": "Delete your reply?", "هذه الميزة متاحة للمواطنين المسجلين فقط.": "This feature is for registered citizens only.", "تم نشر مشاركتك في المجتمع.": "Your post was published.", "اكتب نصاً أو أرفق صورة قبل النشر.": "Write something or attach an image first.", "ترجمة إلى الإنجليزية": "Translate to English", "إخفاء الترجمة": "Hide translation", "إلغاء التثبيت": "Unpin", "تثبيت": "Pin", "الأكثر صلة": "Most relevant", "لا توجد ردود بعد.": "No replies yet.", "اكتب ردك...": "Write your reply…"});
 function translateAppString(value){
   if(Object.prototype.hasOwnProperty.call(APP_TRANSLATIONS,value))return APP_TRANSLATIONS[value];
   for(const [pattern,replacement] of APP_DYNAMIC_TRANSLATIONS){if(pattern.test(value))return value.replace(pattern,replacement);}
@@ -4051,12 +4685,52 @@ Object.assign(APP_TRANSLATIONS,{
 });
 
 Object.assign(APP_TRANSLATIONS,{
+'تلقائي حسب الجهاز':'Automatic (Device)','اتباع الوضع الفاتح أو الداكن في إعدادات جهازك':'Follow your device light or dark appearance settings',
+'تغيير المظهر':'Change appearance','المظهر الحالي: تلقائي حسب الجهاز — اضغط للتغيير':'Current appearance: Automatic (Device) — tap to change',
+'تفعيل إشعارات المتصفح':'Enable browser notifications','تلقي التنبيهات حتى عند عدم فتح التطبيق':'Receive alerts even when the app is closed',
+'إعدادات الحساب':'Account settings','إعدادات التطبيق':'App settings','إعدادات الخصوصية':'Privacy settings',
+'حالة الاتصال':'Connection status','متصل':'Connected','غير متصل':'Offline','إعادة الاتصال':'Reconnect',
+'تحديث':'Refresh','إعادة تحميل':'Reload','إظهار المزيد':'Show more','إخفاء':'Hide','إغلاق':'Close','إلغاء':'Cancel',
+'إرسال':'Send','إرسال الآن':'Send now','تعديل':'Edit','حذف':'Delete','حفظ التغييرات':'Save changes',
+'لا يوجد محتوى لعرضه':'Nothing to display','لم يتم العثور على شيء':'Nothing found','يرجى الانتظار':'Please wait',
+'جارٍ التحقق...':'Checking...','جارٍ الحفظ...':'Saving...','جارٍ الإرسال...':'Sending...','تم الحفظ بنجاح':'Saved successfully',
+'تم التحديث بنجاح':'Updated successfully','حدث خطأ غير متوقع':'An unexpected error occurred',
+'اسم المستخدم':'Username','تسجيل الدخول':'Log in','تسجيل الخروج':'Log out','نسيت كلمة المرور؟':'Forgot password?',
+'إظهار كلمة المرور':'Show password','إخفاء كلمة المرور':'Hide password','المظهر الفاتح':'Light mode','المظهر الداكن':'Dark mode',
+'الوضع التلقائي':'Automatic mode','حسب إعدادات الجهاز':'Use device settings','اللغة':'Language','العربية':'Arabic','الإنجليزية':'English',
+'إشعارات المتصفح':'Browser notifications','إشعارات التطبيق':'App notifications','السماح بالإشعارات':'Allow notifications',
+'تم رفض الإذن':'Permission denied','الإذن مطلوب':'Permission required','تعذر تفعيل الإشعارات':'Could not enable notifications',
+'الرجاء المحاولة مرة أخرى':'Please try again','لا توجد بيانات':'No data available','لا توجد عناصر':'No items',
+'المعلومات الشخصية':'Personal information','الصورة الشخصية':'Profile photo','تحديث الصورة':'Update photo',
+'اكتب هنا...':'Type here...','اكتب رسالة...':'Write a message...','اكتب تعليقك...':'Write a comment...',
+'إضافة تعليق':'Add comment','إضافة رد':'Add reply','عرض التعليقات':'View comments','إخفاء التعليقات':'Hide comments',
+'المنشورات المحفوظة':'Saved posts','حفظ المنشور':'Save post','إلغاء الحفظ':'Unsave',
+'الكل':'All','الجديد':'Newest','الأقدم':'Oldest','اليوم':'Today','أمس':'Yesterday',
+'لا توجد إشعارات جديدة':'No new notifications','لا توجد إشعارات حالياً':'No notifications right now',
+'تفعيل':'Enable','معطّل':'Disabled','مفعّل':'Enabled','مطلوب':'Required','اختياري':'Optional'
+});
+
+Object.assign(APP_TRANSLATIONS,{
 'خدمات المجتمع':'Community features','اليوميات':'Stories','التقويم':'Calendar','الاستفتاءات':'Polls','الوثائق':'Documents','إضافة صورة':'Add photo','تغيير الصورة الشخصية':'Change profile photo','صورة':'Photo','السيرة':'Profile','الحسابات':'Accounts','الإعدادات':'Settings','تسجيل الخروج':'Log out','الرئيسية':'Home','الخدمات':'Services','الألعاب':'Games','الدردشة':'Chat','الأذكار':'Dhikrs','الإشعارات':'Notifications','مشاركة جديدة':'New post','للمواطنين':'Citizens only','بماذا تفكر اليوم؟ شارك المجتمع...':'What’s on your mind? Share with the community…','نشر المشاركة':'Publish post','حديث المملكة':'Kingdom update','سؤال ونقاش':'Question & discussion','إنجاز':'Achievement','إعلان':'Announcement','إعجاب':'Like','إلغاء الإعجاب':'Unlike','التعليقات':'Comments','مشاركة':'Share','خيارات المشاركة':'Post options','لا توجد تعليقات بعد.':'No comments yet.','إعلان مثبت':'Pinned announcement','عضو مجلس الشورى':'Shura Council member','أنت تتصفح كضيف':'You are browsing as a guest','سجّل الدخول كمواطن لعرض السير.':'Sign in as a citizen to view profiles.','تم تحديث صورتك الشخصية.':'Your profile photo has been updated.','تعذر حفظ الصورة':'Could not save the photo','تعذر تجهيز الصورة.':'Could not prepare the image.','اختر صورة PNG أو JPG أو WEBP.':'Choose a PNG, JPG, or WEBP image.','الصورة كبيرة بعد الضغط. اختر صورة أصغر.':'The image is still too large after compression. Choose a smaller image.','تعذر فتح الصورة.':'Could not open the image.','تعذر إرفاق الصورة.':'Could not attach the image.','تغيير الصورة الشخصية':'Change profile photo'
 });
 const appInlineIconStyle=document.createElement('style');
 appInlineIconStyle.textContent='.app-inline-icon{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.18em;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-inline:.12em}';
 document.head.appendChild(appInlineIconStyle);
 
+Object.assign(APP_TRANSLATIONS,{
+'جارٍ تجهيز التطبيق والتحقق من الجلسة…':'Preparing the app and verifying your session…',
+'الديوان الرسمي':'Official Office','بوابتك للخدمات والطلبات الرسمية في المملكة الإسلامية الربطخشاوية':'Your official gateway to services and requests in the Islamic Rabatghash Kingdom',
+'الخدمات المتاحة':'Available services','اختر الخدمة المطلوبة للمتابعة':'Choose a service to continue',
+'ذاكرة':'Memory','تسلسل الذاكرة':'Memory Sequence','احفظ ترتيب الأضواء واجتز المراحل':'Remember the light sequence and complete the levels',
+'أنت 0 — 0 النظام · أول من يصل إلى 3 يفوز':'You 0 — 0 System · First to reach 3 wins',
+'إعادة المواجهة':'Rematch','اختر سلاحك لتحدي النظام':'Choose your move to challenge the system',
+'اختر صورة تظهر بجانب اسمك في الرسائل والمجتمع.':'Choose a photo to appear next to your name in messages and the community.',
+'القائمة الرئيسية':'Main menu','بوابتك الرسمية':'Your official portal','حفظ الصورة':'Save image',
+'شارك أفكارك مع المجتمع':'Share your thoughts with the community','إغلاق ×':'Close ×',
+'الديوان':'Office','المجالس':'Councils','جارٍ تجهيز الإشعارات...':'Preparing notifications...',
+'جارٍ تجهيز الإشعارات…':'Preparing notifications…','مركز الألعاب':'Games Center','قسم خيارات الدردشة':'Chat options',
+'قسم الأذكار':'Dhikr section','قسم الإعدادات':'Settings section','الحساب والإعدادات':'Account & Settings'
+});
 const languageObserver=new MutationObserver(records=>{
   const lang=localStorage.getItem('app_language')||'en';
   for(const record of records){
@@ -4115,12 +4789,42 @@ function feedSafeEmit(event, payload, callback, timeoutMs = 15000, retried = fal
   }
   return true;
 }
-function applyAvatar(node, user, sizeClass='') {
-  if (!node) return; const key=String(user||'').toLowerCase(); const src=citizenProfiles[key]?.avatar||'';
-  node.classList.toggle('has-avatar',!!src); node.textContent='';
-  if(src){const img=document.createElement('img');img.src=src;img.alt='';img.loading='lazy';node.appendChild(img);}else node.textContent=(feedUserLabel(user)||'م').trim().charAt(0);
+function avatarSourceForUser(user) {
+  const key=String(user||'').trim().toLowerCase();
+  const direct=citizenProfiles?.[key];
+  if(typeof direct==='string') return direct;
+  if(direct&&typeof direct==='object') return direct.avatar||direct.avatarUrl||direct.profileImage||direct.image||'';
+  const matched=Object.keys(citizenProfiles||{}).find(k=>String(k).toLowerCase()===key);
+  const value=matched?citizenProfiles[matched]:null;
+  if(typeof value==='string') return value;
+  return value?.avatar||value?.avatarUrl||value?.profileImage||value?.image||'';
 }
-function requestCitizenProfiles(){if(!socket?.connected)return;feedSafeEmit('profiles_fetch',{},res=>{if(!res?.ok)return;citizenProfiles=Object.assign(Object.create(null),res.profiles||{});refreshAvatarSurfaces();});}
+function applyAvatar(node, user, sizeClass='') {
+  if (!node) return;
+  const src=avatarSourceForUser(user);
+  node.replaceChildren();
+  node.classList.toggle('has-avatar',!!src);
+  if(src){
+    const img=document.createElement('img');
+    img.src=src;img.alt='';img.decoding='async';img.referrerPolicy='no-referrer';
+    img.onerror=()=>{node.classList.remove('has-avatar');node.replaceChildren();node.textContent=(feedUserLabel(user)||'م').trim().charAt(0);};
+    node.appendChild(img);
+  }else node.textContent=(feedUserLabel(user)||'م').trim().charAt(0);
+}
+function requestCitizenProfiles(){
+  if(!socket?.connected)return;
+  feedSafeEmit('profiles_fetch',{},res=>{
+    if(!res?.ok)return;
+    const incoming=res.profiles||res.users||{};
+    citizenProfiles=Object.create(null);
+    if(Array.isArray(incoming)){
+      incoming.forEach(item=>{if(item?.username)citizenProfiles[String(item.username).toLowerCase()]=item;});
+    }else{
+      Object.entries(incoming).forEach(([name,profile])=>{citizenProfiles[String(name).toLowerCase()]=profile;});
+    }
+    refreshAvatarSurfaces();
+  });
+}
 function refreshAvatarSurfaces(){const mine=document.getElementById('feed-current-avatar');if(mine)applyAvatar(mine,currentUser);const preview=document.getElementById('rg-profile-preview');if(preview)applyAvatar(preview,currentUser);const side=document.getElementById('side-menu-avatar');if(side)applyAvatar(side,currentUser);renderCommunityFeed();document.querySelectorAll('.chat-message-row').forEach(row=>{const sender=row.dataset.sender;const av=row.querySelector('.chat-row-avatar');if(sender&&av)applyAvatar(av,sender);});if(typeof rgServiceState!=='undefined'&&rgServiceState.loaded?.[rgServiceState.active])renderRgService(rgServiceState.active);}
 document.addEventListener('click',e=>{if(!e.target.closest('.rg-select'))document.querySelectorAll('.rg-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');});});
 function toggleRgSelect(id){const box=document.getElementById(id);if(!box)return;const open=!box.classList.contains('open');document.querySelectorAll('.rg-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');});box.classList.toggle('open',open);box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded',String(open));}
@@ -4795,6 +5499,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     ['touchstart','touchmove','touchend'].forEach(t=>layer.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
     document.body.append(layer);document.body.classList.add('xd-open');chrome(true);
     cur={postId:String(postId),layer,replyTo:null};render(post);fitView();
+    requestAnimationFrame(()=>layer.classList.add('xd-enter'));
     history.pushState({feedDetail:true},'','#post-'+encodeURIComponent(postId));
   };
   function fitView(){const v=window.visualViewport;if(!cur||!v)return;cur.layer.style.top=v.offsetTop+'px';cur.layer.style.height=v.height+'px';cur.layer.style.bottom='auto';}
@@ -5091,7 +5796,7 @@ button{touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ---------- شاشة الدخول ---------- */
-#login-screen{width:calc(100% - 32px);max-width:460px;margin:max(24px,env(safe-area-inset-top,0px)) auto 24px}
+/* Login layout is intentionally inherited from the original responsive rules above. */
 #login-screen:before{background:linear-gradient(90deg,var(--primary-border),var(--primary),var(--fill))!important}
 .btn,.btn-guest{background:var(--fill)!important;color:#fff!important;border:0!important;box-shadow:none!important}
 .btn:active,.btn-guest:active{background:var(--fill-hover)!important}
@@ -5457,6 +6162,143 @@ try{updateHomeComposeFab()}catch(e){}
 /* The comments detail surface is a vertical sheet: horizontal gestures must not drag its contents. */
 </style>
 
+
+<style id="rg-light-mode-hero-and-push-final-fix">
+/* The light theme had older hard-coded navy/blue profile-card rules.
+   Use the same exact services hero surface in all three themes. */
+#tab-chat .profile-card.rg-services-hero,
+#tab-settings .profile-card.rg-services-hero{
+  background:linear-gradient(120deg,
+    color-mix(in srgb,var(--primary) 15%,var(--card-bg)),
+    var(--card-bg) 72%)!important;
+  border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;
+  color:var(--text-main)!important;
+  box-shadow:var(--shadow-sm)!important;
+}
+#tab-chat .profile-card.rg-services-hero h2,
+#tab-settings .profile-card.rg-services-hero h2{
+  color:var(--text-main)!important;
+}
+#tab-chat .profile-card.rg-services-hero p,
+#tab-settings .profile-card.rg-services-hero p{
+  color:var(--text-muted)!important;
+}
+/* Match the language/theme service-card dimensions, including in light mode. */
+
+
+
+
+
+
+</style>
+
+
+<style id="rg-final-light-and-device-theme-fix">
+/* Chat and Settings hero cards now use the exact same surface recipe as Services. */
+#tab-chat .profile-card.rg-services-hero,
+#tab-settings .profile-card.rg-services-hero{
+  display:flex!important;align-items:center!important;gap:15px!important;
+  position:relative!important;overflow:hidden!important;
+  padding:22px!important;margin:0 0 22px!important;
+  border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;
+  border-radius:19px!important;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;
+  color:var(--text-main)!important;box-shadow:var(--shadow-sm)!important;
+  text-align:start!important;min-height:0!important;
+}
+#tab-chat .profile-card.rg-services-hero:after,
+#tab-settings .profile-card.rg-services-hero:after{
+  content:"";position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;
+  border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);
+  box-shadow:0 0 0 22px color-mix(in srgb,var(--primary) 5%,transparent),0 0 0 46px color-mix(in srgb,var(--primary) 3%,transparent);
+  pointer-events:none;
+}
+#tab-chat .profile-card.rg-services-hero h2,
+#tab-settings .profile-card.rg-services-hero h2{
+  color:var(--text-main)!important;font-size:23px!important;margin:0 0 5px!important;
+}
+#tab-chat .profile-card.rg-services-hero p,
+#tab-settings .profile-card.rg-services-hero p{
+  color:var(--text-muted)!important;font-size:12px!important;line-height:1.8!important;max-width:520px;
+}
+#tab-chat .profile-card.rg-services-hero .rg-services-kicker,
+#tab-settings .profile-card.rg-services-hero .rg-services-kicker{color:var(--primary)!important}
+#tab-chat .profile-card.rg-services-hero .rg-services-hero-mark,
+#tab-settings .profile-card.rg-services-hero .rg-services-hero-mark{
+  background:var(--primary)!important;color:#fff!important;
+}
+#tab-chat .profile-card.rg-services-hero .rg-services-hero-status,
+#tab-settings .profile-card.rg-services-hero .rg-services-hero-status{
+  background:var(--primary-light)!important;border-color:var(--primary-border)!important;color:var(--primary)!important;
+}
+@media(max-width:600px){
+  #tab-chat .profile-card.rg-services-hero,
+  #tab-settings .profile-card.rg-services-hero{align-items:flex-start!important;padding:17px!important;gap:12px!important}
+  #tab-chat .profile-card.rg-services-hero .rg-services-hero-mark,
+  #tab-settings .profile-card.rg-services-hero .rg-services-hero-mark{width:46px!important;height:46px!important;flex-basis:46px!important}
+  #tab-chat .profile-card.rg-services-hero .rg-services-hero-status,
+  #tab-settings .profile-card.rg-services-hero .rg-services-hero-status{display:none!important}
+}
+
+/* Browser notification card: same tap feedback, scale and motion as the other service cards. */
+
+
+
+
+
+
+
+
+/* Login: preserve the original device-responsive dimensions and spacing; change colors only. */
+#login-screen{
+  background:var(--card-bg)!important;color:var(--text-main)!important;
+  border-color:var(--border-color)!important;box-shadow:var(--shadow-md)!important;
+}
+#login-screen .title,#login-screen .input-group label{color:var(--text-main)!important}
+#login-screen .subtitle{color:var(--text-muted)!important}
+#login-screen .input-group input{
+  background:var(--bg-main)!important;color:var(--text-main)!important;border-color:var(--border-color)!important;
+}
+@media(prefers-color-scheme:light){
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen{background:#fff!important;color:#17212b!important;border-color:#e3e9ef!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .title,
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .input-group label{color:#17212b!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .subtitle{color:#6b7785!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .input-group input{background:#f8fafc!important;color:#17212b!important;border-color:#d7e0e8!important}
+}
+@media(prefers-color-scheme:dark){
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen{background:#111827!important;color:#f8fafc!important;border-color:#263244!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .title,
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .input-group label{color:#f8fafc!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .subtitle{color:#a7b4c5!important}
+  html:not(.light-mode):not(.theme-navy):not(.theme-oled) #login-screen .input-group input{background:#0b1220!important;color:#f8fafc!important;border-color:#334155!important}
+}
+@media(prefers-reduced-motion:reduce){
+  
+}
+</style>
+
+<style id="rg-consistency-fix">
+html.light-mode :is(#tab-services,#tab-chat,#tab-settings)>.profile-card.rg-services-hero,:is(#tab-services,#tab-chat,#tab-settings)>.profile-card.rg-services-hero{display:flex!important;align-items:center!important;gap:15px!important;padding:22px!important;margin:0 0 22px!important;min-height:112px!important;border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border-color))!important;border-radius:19px!important;background:linear-gradient(120deg,color-mix(in srgb,var(--primary) 15%,var(--card-bg)),var(--card-bg) 72%)!important;box-shadow:var(--shadow-sm)!important;color:var(--text-main)!important;text-align:start!important}
+html.light-mode :is(#tab-services,#tab-chat,#tab-settings)>.profile-card.rg-services-hero h2{color:var(--text-main)!important;font-size:23px!important;margin:0 0 5px!important}
+html.light-mode :is(#tab-services,#tab-chat,#tab-settings)>.profile-card.rg-services-hero p{color:var(--text-muted)!important;font-size:12px!important;line-height:1.8!important;margin:0!important;opacity:1!important}
+html.light-mode :is(#tab-services,#tab-chat,#tab-settings)>.profile-card.rg-services-hero:after{content:""!important;display:block!important;position:absolute;inset:auto -35px -75px auto;width:190px;height:190px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);pointer-events:none}
+#login-screen{box-sizing:border-box!important;width:min(calc(100% - 32px),380px)!important;max-width:380px!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;margin:max(16px,calc((100dvh - 640px)/2)) auto!important;padding:24px 22px!important;border-radius:24px!important;overflow:hidden}
+#login-screen .logo-container{margin:0 0 10px!important}
+#login-screen .app-logo{width:84px!important;height:84px!important}
+#login-screen .title{font-size:22px!important;margin:0 0 4px!important;text-align:center}
+#login-screen .subtitle{margin:0 0 18px!important;text-align:center}
+#login-screen .input-group{margin:0 0 12px!important}
+#login-screen .input-group label{text-align:start}
+#login-screen .input-group input,#login-screen .btn{width:100%;height:46px;box-sizing:border-box;margin:0;border-radius:13px}
+#login-screen .divider{margin:12px 0!important}
+@media(max-height:680px){#login-screen{padding:16px 18px!important}#login-screen .app-logo{width:60px!important;height:60px!important}#login-screen .subtitle{margin-bottom:10px!important}#login-screen .input-group input,#login-screen .btn{height:42px}}
+html[dir=ltr] .app-screen-section,html[dir=ltr] .fullscreen-modal,html[dir=ltr] .side-menu{direction:ltr}
+html[dir=ltr] .chat-message,html[dir=ltr] .chat-seen-status{direction:ltr}
+html[dir=ltr] .chat-message{unicode-bidi:plaintext}
+html[dir=ltr] .chat-message .chat-reply-quote{border-right:0!important;border-left:3px solid var(--primary)}
+html[dir=ltr] .adhkar-entry-text{direction:rtl}
+</style>
 </body>
 </html>
 
