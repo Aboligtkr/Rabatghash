@@ -2505,6 +2505,31 @@ body.rg-startup-pending #rg-startup-screen{display:flex}
   if (!activeChatImageData) return;
 
   const src = activeChatImageData;
+
+  // داخل الـ APK: الحفظ في معرض الصور عبر إضافة Media (روابط التنزيل لا تعمل في WebView).
+  const cap = window.Capacitor;
+  if (cap?.isNativePlatform?.()) {
+    try {
+      const Media = cap.Plugins?.Media;
+      if (!Media) throw new Error('Media plugin is missing');
+      const options = { path: src };
+      if (cap.getPlatform() === 'android') {
+        const root = (await Media.getAlbumsPath()).path;
+        const find = async () => (await Media.getAlbums()).albums.find(a => a.name === 'Rabatghash' && a.identifier.startsWith(root));
+        let album = await find();
+        if (!album) { await Media.createAlbum({ name: 'Rabatghash' }); album = await find(); }
+        options.albumIdentifier = album.identifier;
+        options.fileName = activeChatImageName.replace(/\.[a-z0-9]+$/i, '') + '-' + Date.now();
+      }
+      await Media.savePhoto(options);
+      showAppNotice(appEnglish() ? 'Image saved to your gallery.' : 'تم حفظ الصورة في المعرض.');
+    } catch (err) {
+      console.warn('[SaveImage] native save failed:', err);
+      showAppNotice((appEnglish() ? 'Could not save image: ' : 'تعذر حفظ الصورة: ') + (err?.message || err));
+    }
+    return;
+  }
+
   const match = /^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/s.exec(src);
   if (!match) return;
 
@@ -3823,6 +3848,7 @@ localStorage.removeItem('rg_dm_token');
           if (typeof loadCommunityFeed === 'function') loadCommunityFeed();
           if (typeof loadRgService === 'function' && typeof rgServiceState !== 'undefined' && rgServiceState.active === 'inbox') loadRgService('inbox');
           requestChatHistory('public');
+          if (activeChatType === 'shura') requestChatHistory('shura');
           socket.emit('fetch_leaderboard');
           const token = (typeof cachedFcmToken !== 'undefined' && cachedFcmToken) || window.savedFcmToken;
           if (token) socket.emit('register_fcm_token', { token });
@@ -3854,29 +3880,57 @@ localStorage.removeItem('rg_dm_token');
     function chatCacheKey(type) { return 'rg_chat_cache_' + type; }
     function cleanChatMessages(list) {
       const cutoff = Date.now() - CHAT_TTL_MS;
-      // Keep recent messages only: base64 media makes large synchronous storage
-      // reads/writes noticeably expensive on mid-range phones.
-      return (Array.isArray(list) ? list : []).filter(m => m && new Date(m.createdAt || Date.now()).getTime() >= cutoff).slice(-100);
+      return (Array.isArray(list) ? list : []).filter(m => m && new Date(m.createdAt || Date.now()).getTime() >= cutoff).slice(-200);
     }
-    function readChatCache(type) {
+    // الرسائل تُحفظ في IndexedDB لأن localStorage يمتلئ بسرعة مع الصور والصوت.
+    // كل سجل يحوي الرسائل وتاريخ آخر مزامنة معاً، فلا يتقدم التاريخ دون حفظ الرسائل.
+    const chatStore = new Map();
+    let chatDb = null;
+    let chatStoreLoaded = false;
+    const chatStoreReady = new Promise(resolve => {
+      let done = false;
+      const finish = () => { if (done) return; done = true; chatStoreLoaded = true; resolve(); };
       try {
-        const key = chatCacheKey(type);
-        let raw = localStorage.getItem(key);
-        const fromLegacy = !raw;
-        if (!raw) raw = localStorage.getItem(`chat_history_${type}`) || '[]';
-        const parsed = JSON.parse(raw);
-        const clean = cleanChatMessages(parsed);
-        // Do not stringify/write the whole media-heavy cache on every read.
-        if (fromLegacy || clean.length !== (Array.isArray(parsed) ? parsed.length : 0)) {
-          localStorage.setItem(key, JSON.stringify(clean));
-        }
-        return clean;
-      } catch (_) { return []; }
+        const open = indexedDB.open('rg_chat_db', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('chats', { keyPath: 'type' });
+        open.onerror = finish;
+        open.onsuccess = () => {
+          chatDb = open.result;
+          const all = chatDb.transaction('chats').objectStore('chats').getAll();
+          all.onsuccess = () => { all.result.forEach(r => chatStore.set(r.type, r)); finish(); };
+          all.onerror = finish;
+        };
+      } catch (_) { finish(); }
+      setTimeout(finish, 4000);
+    });
+    function chatRecord(type) {
+      let record = chatStore.get(type);
+      if (!record) {
+        let list = [];
+        // ترحيل الرسائل المحفوظة بالطريقة القديمة (بدون تاريخ مزامنة، فيُعاد جلب السجل كاملاً).
+        try { list = JSON.parse(localStorage.getItem(chatCacheKey(type)) || localStorage.getItem(`chat_history_${type}`) || '[]'); } catch (_) {}
+        record = { type, list: cleanChatMessages(list), since: null };
+        chatStore.set(type, record);
+      }
+      return record;
     }
-    function writeChatCache(type, list) {
-      try { localStorage.setItem(chatCacheKey(type), JSON.stringify(cleanChatMessages(list))); } catch (e) { console.warn('تعذر تحديث ذاكرة الشات المحلية:', e); }
+    function persistChat(record) {
+      if (!chatDb) return;
+      try {
+        chatDb.transaction('chats', 'readwrite').objectStore('chats').put(record);
+        localStorage.removeItem(chatCacheKey(record.type));
+        localStorage.removeItem(`chat_history_${record.type}`);
+      } catch (e) { console.warn('تعذر تحديث ذاكرة الشات المحلية:', e); }
+    }
+    function readChatCache(type) { return cleanChatMessages(chatRecord(type).list); }
+    function writeChatCache(type, list, since) {
+      const record = chatRecord(type);
+      record.list = cleanChatMessages(list);
+      if (since) record.since = since;
+      persistChat(record);
     }
     function applyDeletedChatMessages(type, ids) {
+      if (!chatStoreLoaded) { chatStoreReady.then(() => applyDeletedChatMessages(type, ids)); return; }
       const deleted = new Set((Array.isArray(ids) ? ids : []).map(id => String(id || '')).filter(Boolean));
       if (!deleted.size) return;
       writeChatCache(type, readChatCache(type).filter(message => !deleted.has(String(message._id || message.id || ''))));
@@ -3896,13 +3950,22 @@ localStorage.removeItem('rg_dm_token');
       [...readChatCache(type), ...(Array.isArray(incoming) ? incoming : [])].forEach(m => byId.set(String(m._id || m.id || `${m.sender}-${m.createdAt}`), m));
       writeChatCache(type, [...byId.values()].sort((a,b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0)));
     }
-    function chatSyncKey(type) { return 'rg_chat_sync_v2_' + type; }
-    function requestChatHistory(type) {
+    // نطلب من دقيقة قبل آخر مزامنة حتى لا تضيع رسالة وصلت أثناء الجلب (التكرار يُدمج).
+    function chatSince(type) {
+      const since = Date.parse(chatRecord(type).since || '');
+      return since ? new Date(since - 60000).toISOString() : null;
+    }
+    async function requestChatHistory(type) {
+      await chatStoreReady;
       if (!socket.connected) return;
-      const since = localStorage.getItem(chatSyncKey(type));
-      socket.emit('fetch_history', { type, since: since || null });
+      // السيرفر يرفض طلب السجل قبل المصادقة، لذلك نصادق أولاً.
+      authenticatePrivate(ok => {
+        if (ok) socket.emit('fetch_history', { type, since: chatSince(type) });
+        else if (isCitizenUser && !privatePassword && !localStorage.getItem('rg_dm_token')) showAppNotice('انتهت الجلسة، سجّل الخروج ثم ادخل من جديد.');
+      });
     }
     function upsertChatCache(type, message) {
+      if (!chatStoreLoaded) { chatStoreReady.then(() => upsertChatCache(type, message)); return; }
       const list = readChatCache(type); const id = String(message._id || message.id || '');
       const index = id ? list.findIndex(m => String(m._id || m.id || '') === id) : -1;
       if (index >= 0) list[index] = { ...list[index], ...message }; else list.push(message);
@@ -4588,19 +4651,20 @@ function cancelChatEdit(type) {
       openFullscreenModal('private-chat-modal');
       renderCachedChat(room, box);
       markChatRead(room, readChatCache(room));
-      authenticatePrivate(ok => {
+      chatStoreReady.then(() => authenticatePrivate(ok => {
         if (!ok || privatePeer !== contact.id) return;
-        socket.emit('private_history', { with: privatePeer, since: localStorage.getItem(chatSyncKey(room)) || null }, res => {
+        renderCachedChat(room, box);
+        socket.emit('private_history', { with: privatePeer, since: chatSince(room) }, res => {
           if (privatePeer !== contact.id || !res?.ok) return;
           if (res.incremental) {
             applyDeletedChatMessages(room, res.deletedMessageIds);
             mergeChatHistory(room, res.history || []);
           } else writeChatCache(room, res.history || []);
-          if (res.syncedAt) localStorage.setItem(chatSyncKey(room), res.syncedAt);
+          writeChatCache(room, readChatCache(room), res.syncedAt);
           renderCachedChat(room, box);
           markChatRead(room, res.history || []);
         });
-      });
+      }));
     }
     function closePrivateChat() { closeFullscreenModal('private-chat-modal'); privatePeer = null; clearPendingReply('private'); }
     function renderPrivateMessage(data) {
@@ -4642,14 +4706,17 @@ function cancelChatEdit(type) {
         try { const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3'); audio.volume = .35; audio.play().catch(() => {}); } catch (_) {}
       }
     });
-    socket.on('load_history', res => {
+    socket.on('load_history', async res => {
+      await chatStoreReady;
+      // رد الخطأ يأتي بقائمة فارغة؛ لا نمسح به الرسائل المحفوظة.
+      if (!res || res.error) return;
       const type = res.type || 'public'; const box = document.getElementById(`chat-box-${type}`);
       if (!box) return;
       if (res.incremental) {
         applyDeletedChatMessages(type, res.deletedMessageIds);
         mergeChatHistory(type, res.history || []);
       } else writeChatCache(type, res.history || []);
-      if (res.syncedAt) localStorage.setItem(chatSyncKey(type), res.syncedAt);
+      writeChatCache(type, readChatCache(type), res.syncedAt);
       if (activeChatType === type || document.getElementById(`chat-modal-${type}`)?.classList.contains('open')) { renderCachedChat(type, box); markChatRead(type,res.history||[]); }
     });
     socket.on('message_updated', data => {
