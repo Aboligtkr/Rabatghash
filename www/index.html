@@ -1941,6 +1941,7 @@ body.rg-startup-pending #rg-startup-screen{display:flex}
   .voice-preview-bar .voice-preview-time { min-width: 31px !important; font-size: 12px !important; }
 }
 </style>
+<style>.chat-message{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style>
 </head>
 <body class="rg-startup-pending">
 
@@ -2405,7 +2406,7 @@ body.rg-startup-pending #rg-startup-screen{display:flex}
 
 
   <div id="feed-image-viewer" class="fullscreen-modal feed-image-viewer" onclick="if(event.target===this)closeFeedImage()">
-    <div class="modal-header"><strong>عرض الصورة</strong><button type="button" class="close-chat-btn" onclick="closeFeedImage()">إغلاق ✕</button></div>
+    <div class="modal-header"><strong>عرض الصورة</strong><button type="button" class="close-chat-btn" onclick="saveChatImage(event)">حفظ الصورة</button><button type="button" class="close-chat-btn" onclick="closeFeedImage()">إغلاق ✕</button></div>
     <div class="modal-body"><img id="feed-image-viewer-img" alt="صورة من منشورات المجتمع"></div>
   </div>
 
@@ -2504,7 +2505,19 @@ body.rg-startup-pending #rg-startup-screen{display:flex}
   }
   if (!activeChatImageData) return;
 
-  const src = activeChatImageData;
+  let src = activeChatImageData;
+  // صور المنشورات قد تكون رابطاً: نحوّلها إلى data URI حتى يعرف التطبيق نوعها.
+  if (!src.startsWith('data:')) {
+    try {
+      const res = await fetch(src);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.blob();
+      src = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(r.error); r.readAsDataURL(data); });
+    } catch (err) {
+      showAppNotice(appEnglish() ? 'Could not load the image.' : 'تعذر تحميل الصورة.');
+      return;
+    }
+  }
 
   // داخل الـ APK: الحفظ في معرض الصور عبر إضافة Media (روابط التنزيل لا تعمل في WebView).
   const cap = window.Capacitor;
@@ -2517,8 +2530,12 @@ body.rg-startup-pending #rg-startup-screen{display:flex}
         const root = (await Media.getAlbumsPath()).path;
         const find = async () => (await Media.getAlbums()).albums.find(a => a.name === 'Rabatghash' && a.identifier.startsWith(root));
         let album = await find();
-        if (!album) { await Media.createAlbum({ name: 'Rabatghash' }); album = await find(); }
-        options.albumIdentifier = album.identifier;
+        if (!album) {
+          // قد يكون المجلد موجوداً مسبقاً فيفشل الإنشاء؛ نتابع ونبحث عنه من جديد.
+          try { await Media.createAlbum({ name: 'Rabatghash' }); } catch (e) { console.warn('[SaveImage] createAlbum:', e); }
+          album = await find();
+        }
+        options.albumIdentifier = album?.identifier || root + '/Rabatghash';
         options.fileName = activeChatImageName.replace(/\.[a-z0-9]+$/i, '') + '-' + Date.now();
       }
       await Media.savePhoto(options);
@@ -3960,7 +3977,7 @@ localStorage.removeItem('rg_dm_token');
       if (!socket.connected) return;
       // السيرفر يرفض طلب السجل قبل المصادقة، لذلك نصادق أولاً.
       authenticatePrivate(ok => {
-        if (ok) socket.emit('fetch_history', { type, since: chatSince(type) });
+        if (ok) socket.emit('fetch_history', { type, since: null }); // سجل المجموعة كاملاً في كل مرة، فيُصلح أي ذاكرة محلية ناقصة
         else if (isCitizenUser && !privatePassword && !localStorage.getItem('rg_dm_token')) showAppNotice('انتهت الجلسة، سجّل الخروج ثم ادخل من جديد.');
       });
     }
@@ -4416,6 +4433,13 @@ socket.on('user_stop_typing', data => { if(!data?.type)return;const set=typingUs
       }
       const popup = document.getElementById('message-actions-modal');
       const sheet = popup?.querySelector('.message-actions-sheet');
+      // رفع الإصبع بعد الضغط المطوّل يولّد نقرة على القائمة؛ لا نقبل أي نقرة قبل لمسة جديدة داخلها.
+      if (popup && !popup.dataset.guarded) {
+        popup.dataset.guarded = '1';
+        popup.addEventListener('pointerdown', () => { popup.dataset.armed = '1'; }, true);
+        popup.addEventListener('click', e => { if (popup.dataset.armed !== '1' && e.detail !== 0) { e.preventDefault(); e.stopPropagation(); } }, true);
+      }
+      if (popup && !popup.classList.contains('open')) popup.dataset.armed = '';
       popup?.classList.add('open');
       if (sheet) {
         const w = Math.min(330, window.innerWidth - 16), h = sheet.offsetHeight || 130;
@@ -5507,7 +5531,7 @@ function buildCommunityPostCard(post) {
 
   if (post.text) article.appendChild(feedElement('p', 'feed-post-text', post.text, true));
   // Feed payloads intentionally contain no image bytes. Fetch only the protected image route.
-  const imageSrc = post.hasImage === true ? `${RG_API_BASE}/api/feed/image/${encodeURIComponent(id)}` : '';
+  const imageSrc = post.image || (post.hasImage === true ? `${RG_API_BASE}/api/feed/image/${encodeURIComponent(id)}` : '');
   if (imageSrc) {
     const image = feedElement('img', 'feed-post-image');
     image.alt = appEnglish() ? 'Community post image' : 'صورة من منشور المجتمع';
@@ -5742,11 +5766,14 @@ function openFeedImage(src) {
   const image = document.getElementById('feed-image-viewer-img');
   if (!image || !src) return;
   image.src = src;
+  activeChatImageData = src;
+  activeChatImageName = 'rabatghash-post.' + (src.match(/^data:image\/(png|webp)/)?.[1] || 'jpg');
   openFullscreenModal('feed-image-viewer');
 }
 function closeFeedImage() {
   const image = document.getElementById('feed-image-viewer-img');
   if (image) image.removeAttribute('src');
+  activeChatImageData = null;
   closeFullscreenModal('feed-image-viewer');
 }
 if (socket.connected) loadCommunityFeed();
@@ -5935,7 +5962,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     head.append(avatar(author),who(author));art.append(head);
     const t=translation(post);if(t)art.append(t);
     if(post.text)art.append(text('xd-text',post.text));
-    if(post.hasImage===true){const src=RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}
+    if(post.image||post.hasImage===true){const src=post.image||RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}
     const d=new Date(post.createdAt||Date.now()), loc=appEnglish()?'en-GB':'ar';
     art.append(el('div','xd-date',d.toLocaleTimeString(appEnglish()?'en-US':'ar',{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString(loc)));
 
