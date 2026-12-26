@@ -165,8 +165,8 @@
         <section id="feed-composer" class="feed-composer citizen-only" style="display:none">
           <div class="feed-composer-top"><span class="feed-avatar" id="feed-current-avatar">م</span><div><strong id="feed-current-name">مواطن</strong><small>مشاركة جديدة</small></div><span class="feed-composer-lock">للمواطنين</span></div>
           <textarea id="feed-post-text" rows="3" maxlength="1500" placeholder="بماذا تفكر اليوم؟ شارك المجتمع..." dir="auto"></textarea>
-          <div id="feed-image-preview" class="feed-image-preview" hidden><img id="feed-image-preview-img" alt="معاينة الصورة"><button type="button" onclick="removeFeedImage()" aria-label="إزالة الصورة">×</button></div>
-          <div class="feed-composer-bottom"><div class="feed-composer-tools"><label class="feed-attach-btn" title="إضافة صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>صورة</span><input id="feed-image-input" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleFeedImage(event)" hidden></label><div class="rg-select rg-select-compact" id="feed-category-control"><button type="button" class="rg-select-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRgSelect('feed-category-control')"><span id="feed-category-label">حديث المملكة</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="rg-select-menu" role="listbox"><button type="button" class="selected" data-value="update" onclick="chooseRgValue('feed-post-category','feed-category-control','حديث المملكة','update',this)">حديث المملكة <span>✓</span></button><button type="button" data-value="question" onclick="chooseRgValue('feed-post-category','feed-category-control','سؤال ونقاش','question',this)">سؤال ونقاش <span></span></button><button type="button" data-value="achievement" onclick="chooseRgValue('feed-post-category','feed-category-control','إنجاز','achievement',this)">إنجاز <span></span></button><button type="button" data-value="announcement" onclick="chooseRgValue('feed-post-category','feed-category-control','إعلان','announcement',this)">إعلان <span></span></button></div><select id="feed-post-category" aria-label="تصنيف المشاركة" hidden><option value="update">حديث المملكة</option><option value="question">سؤال ونقاش</option><option value="achievement">إنجاز</option><option value="announcement">إعلان</option></select></div></div><button type="button" class="feed-publish-btn" id="feed-publish-btn" onclick="publishCommunityPost()">نشر المشاركة <span>↗</span></button></div>
+          <div id="feed-gif-preview" class="feed-gif-preview" hidden><img id="feed-gif-preview-img" alt="GIF"><button type="button" onclick="removeFeedGif()" aria-label="إزالة GIF">×</button></div><div id="feed-image-preview" class="feed-image-preview" hidden><img id="feed-image-preview-img" alt="معاينة الصورة"><button type="button" onclick="removeFeedImage()" aria-label="إزالة الصورة">×</button></div>
+          <div class="feed-composer-bottom"><div class="feed-composer-tools"><button type="button" class="feed-gif-btn" onclick="openKlipyPicker('feed')" title="إضافة GIF">GIF</button><label class="feed-attach-btn" title="إضافة صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>صورة</span><input id="feed-image-input" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleFeedImage(event)" hidden></label><div class="rg-select rg-select-compact" id="feed-category-control"><button type="button" class="rg-select-trigger" aria-haspopup="listbox" aria-expanded="false" onclick="toggleRgSelect('feed-category-control')"><span id="feed-category-label">حديث المملكة</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="rg-select-menu" role="listbox"><button type="button" class="selected" data-value="update" onclick="chooseRgValue('feed-post-category','feed-category-control','حديث المملكة','update',this)">حديث المملكة <span>✓</span></button><button type="button" data-value="question" onclick="chooseRgValue('feed-post-category','feed-category-control','سؤال ونقاش','question',this)">سؤال ونقاش <span></span></button><button type="button" data-value="achievement" onclick="chooseRgValue('feed-post-category','feed-category-control','إنجاز','achievement',this)">إنجاز <span></span></button><button type="button" data-value="announcement" onclick="chooseRgValue('feed-post-category','feed-category-control','إعلان','announcement',this)">إعلان <span></span></button></div><select id="feed-post-category" aria-label="تصنيف المشاركة" hidden><option value="update">حديث المملكة</option><option value="question">سؤال ونقاش</option><option value="achievement">إنجاز</option><option value="announcement">إعلان</option></select></div></div><button type="button" class="feed-publish-btn" id="feed-publish-btn" onclick="publishCommunityPost()">نشر المشاركة <span>↗</span></button></div>
         </section>
         <div id="feed-guest-note" class="feed-guest-note" style="display:none"><span>👀</span><div><strong>أنت تتصفح كضيف</strong><small>سجّل الدخول كمواطن لتكتب المنشورات وتشارك بالتعليقات والتفاعلات.</small></div></div>
 
@@ -410,7 +410,7 @@
     <div id="private-editing-hint" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="private-reply-preview" class="chat-reply-preview" hidden></div>
     <div id="typing-indicator-private" class="typing-indicator-bar"></div>
-    <div class="chat-footer"><label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><input type="file" accept="image/*" style="display:none" onchange="sendPrivateImage(event)"></label><input type="text" id="private-chat-input" placeholder="اكتب رسالة خاصة…" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button></div>
+    <div class="chat-footer"><button type="button" class="chat-gif-btn" onclick="openKlipyPicker('private')" title="إرسال GIF">GIF</button><label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><input type="file" accept="image/*" style="display:none" onchange="sendPrivateImage(event)"></label><input type="text" id="private-chat-input" placeholder="اكتب رسالة خاصة…" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button></div>
   </div>
   <div id="chat-modal-public" class="fullscreen-modal">
     <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closeChat('public')" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong>الدردشة العامة</strong><small>مجتمع المملكة الربطخشاوية</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
@@ -422,6 +422,7 @@
     <div id="editing-hint-public" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-public" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
+      <button type="button" class="chat-gif-btn" onclick="openKlipyPicker('public')" title="إرسال GIF">GIF</button>
       <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
         <input type="file" accept="image/*" style="display:none;" onchange="sendImage(event, 'public')">
@@ -441,6 +442,7 @@
     <div id="editing-hint-shura" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-shura" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
+      <button type="button" class="chat-gif-btn" onclick="openKlipyPicker('shura')" title="إرسال GIF">GIF</button>
       <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
         <input type="file" accept="image/*" style="display:none;" onchange="sendImage(event, 'shura')">
@@ -2159,6 +2161,14 @@ localStorage.removeItem('rg_dm_token');
       reader.readAsDataURL(file);
     }
 
+    function sendChatGif(type, gif) {
+      const scope = type || 'public';
+      if (!gif?.url || !socket.connected) { showAppNotice('تعذر إرسال GIF حالياً.'); return; }
+      socket.emit('send_message', { type: scope, text: '', gifUrl: gif.url, gifSlug: gif.slug || '', sender: currentUser || 'مواطن', replyTo: getReplyPayload(scope) }, res => {
+        if (!res?.ok) showAppNotice(res?.error || 'تعذر إرسال GIF.'); else clearPendingReply(scope);
+      });
+    }
+
     // تسجيل الرسائل الصوتية يعمل عبر MediaRecorder في المتصفحات الحديثة.
    let pendingVoiceBlob = null;
 let activeVoiceRecorder = null;
@@ -2390,6 +2400,13 @@ socket.on('user_stop_typing', data => { if(!data?.type)return;const set=typingUs
         img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChatImage(data.image,data._id||Date.now());}}); img.tabIndex=0; img.setAttribute('role','button');
         wrap.appendChild(img); bubble.appendChild(wrap);
         if (!data.text && !data.replyTo?.text) bubble.classList.add('chat-message-image-only');
+      }
+      if (data.gifUrl && /^https:\/\//i.test(data.gifUrl)) {
+        const wrap = document.createElement('div'); wrap.className = 'chat-image-wrap chat-gif-wrap';
+        const gif = document.createElement('img'); gif.className = 'chat-message-image chat-message-gif'; gif.src = data.gifUrl; gif.alt = 'GIF'; gif.loading = 'lazy'; gif.decoding = 'async';
+        gif.addEventListener('error', () => { gif.hidden = true; });
+        wrap.appendChild(gif); bubble.appendChild(wrap);
+        if (!data.text && !data.image && !data.replyTo?.text) bubble.classList.add('chat-message-image-only');
       }
       if (data.audio && /^data:audio\/(webm|ogg|mp4|mpeg|wav);base64,/.test(data.audio)) {
         const audio = document.createElement('audio');
@@ -2805,6 +2822,12 @@ function cancelChatEdit(type) {
       if (!file) return;
       if (file.size > 4 * 1024 * 1024 || !/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { showAppNotice('يرجى اختيار صورة لا يتجاوز حجمها 4 ميغابايت.'); return; }
       const reader = new FileReader(); reader.onload = () => sendPrivateMessage(reader.result); reader.readAsDataURL(file); event.target.value = '';
+    }
+    function sendPrivateGif(gif) {
+      if (!privatePeer || !privateAuth || !gif?.url) return;
+      socket.emit('private_send', { to: privatePeer, text: '', gifUrl: gif.url, gifSlug: gif.slug || '' }, res => {
+        if (!res?.ok) showAppNotice(res?.error || 'تعذر إرسال GIF.'); else clearPendingReply('private');
+      });
     }
     socket.on('private_receive', data => renderPrivateMessage(data));
     socket.on('connect', () => {
@@ -3353,6 +3376,7 @@ let communityFeedOffset = 0;
 let communityFeedHasMore = false;
 let communityFeedFilter = 'all';
 let selectedFeedImage = '';
+let selectedFeedGif = null;
 let savedFeedPostIds = [];
 try { savedFeedPostIds = JSON.parse(localStorage.getItem('rg_saved_feed_posts') || '[]'); if (!Array.isArray(savedFeedPostIds)) savedFeedPostIds = []; } catch (_) { savedFeedPostIds = []; }
 
@@ -3701,6 +3725,12 @@ function buildCommunityPostCard(post) {
     image.src = imageSrc;
     article.appendChild(image);
   }
+  if (post.gifUrl) {
+    const gif = feedElement('img', 'feed-post-gif');
+    gif.alt = 'GIF'; gif.loading = 'lazy'; gif.decoding = 'async'; gif.src = post.gifUrl;
+    gif.addEventListener('error', () => { gif.hidden = true; });
+    article.appendChild(gif);
+  }
 
   const actions = feedElement('div', 'feed-post-actions');
   const likeBtn = feedElement('button', `feed-post-action${liked ? ' liked' : ''}`);
@@ -3904,17 +3934,17 @@ function publishCommunityPost() {
   const input = document.getElementById('feed-post-text');
   const text = String(input?.value || '').trim();
   const category = document.getElementById('feed-post-category')?.value || 'update';
-  if (!text && !selectedFeedImage) { showAppNotice('اكتب نصاً أو أرفق صورة قبل النشر.'); return; }
+  if (!text && !selectedFeedImage && !selectedFeedGif) { showAppNotice('اكتب نصاً أو أرفق صورة أو GIF قبل النشر.'); return; }
   const button = document.getElementById('feed-publish-btn');
   feedPublishInFlight = true;
   if (button) button.disabled = true;
-  feedSafeEmit('feed_create', { text, category, image: selectedFeedImage }, result => {
+  feedSafeEmit('feed_create', { text, category, image: selectedFeedImage, gifUrl: selectedFeedGif?.url || '', gifSlug: selectedFeedGif?.slug || '' }, result => {
     feedPublishInFlight = false;
     if (button) button.disabled = false;
     if (!result?.ok) { showAppNotice(result?.error || 'تعذر نشر المشاركة.'); return; }
     feedPublishNextAt = Date.now() + 12000;
     if (input) input.value = '';
-    removeFeedImage();
+    removeFeedImage(); removeFeedGif();
     if (document.getElementById('feed-post-category')) document.getElementById('feed-post-category').value = 'update';
     const categoryControl=document.getElementById('feed-category-control');if(categoryControl)chooseRgValue('feed-post-category','feed-category-control','حديث المملكة','update');
     showAppNotice('تم نشر مشاركتك في المجتمع.');
@@ -4011,7 +4041,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   box.addEventListener('click',e=>{ if(e.target.closest('.feed-composer-top')){ open(); ta.focus(); } });
   document.addEventListener('click',e=>{
     if(!box.classList.contains('is-open')||box.contains(e.target)||e.target.closest('.rg-select-menu')) return;
-    if(!ta.value.trim() && !(typeof selectedFeedImage!=='undefined' && selectedFeedImage)) box.classList.remove('is-open');
+    if(!ta.value.trim() && !(typeof selectedFeedImage!=='undefined' && selectedFeedImage) && !(typeof selectedFeedGif!=='undefined' && selectedFeedGif)) box.classList.remove('is-open');
   },true);
 })();
 </script>
@@ -4120,7 +4150,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     head.append(avatar(author),who(author));art.append(head);
     const t=translation(post);if(t)art.append(t);
     if(post.text)art.append(text('xd-text',post.text));
-    if(post.image||post.hasImage===true){const src=post.image||RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}
+    if(post.image||post.hasImage===true){const src=post.image||RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}if(post.gifUrl){const gif=el('img','xd-image xd-gif');gif.src=post.gifUrl;gif.alt='GIF';gif.loading='lazy';gif.onerror=()=>gif.hidden=true;art.append(gif);}
     const d=new Date(post.createdAt||Date.now()), loc=appEnglish()?'en-GB':'ar';
     art.append(el('div','xd-date',d.toLocaleTimeString(appEnglish()?'en-US':'ar',{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString(loc)));
 
@@ -4354,6 +4384,61 @@ try{updateHomeComposeFab()}catch(e){}
 })();
 </script>
 
+
+<div id="klipy-picker" class="klipy-picker" aria-hidden="true">
+  <div class="klipy-picker-card" role="dialog" aria-modal="true" aria-label="البحث عن GIF">
+    <div class="klipy-picker-head"><strong>اختيار GIF</strong><button type="button" onclick="closeKlipyPicker()" aria-label="إغلاق">×</button></div>
+    <div class="klipy-picker-search"><input id="klipy-search-input" type="search" placeholder="ابحث عن GIF..." onkeydown="if(event.key==='Enter')searchKlipyGifs()"><button type="button" onclick="searchKlipyGifs()">بحث</button></div>
+    <div id="klipy-results" class="klipy-results"><p class="klipy-hint">الأكثر تداولاً من KLIPY</p></div>
+    <div class="klipy-attribution">Search KLIPY · Powered by KLIPY</div>
+  </div>
+</div>
+<script>
+// KLIPY client integration: KLIPY requires requests and media delivery to originate directly from the user's app/browser.
+const KLIPY_APP_KEY = 'hg9QUgyHpccRbOUskacmxlYt4H9XiGAnTBlHAW3NaA2Aw97sGFVg0bKgdy6EU4se';
+let klipyTarget = 'public';
+let klipySearchTimer = null;
+function klipyFindItems(payload) {
+  const found=[]; const seen=new Set();
+  function walk(value, depth=0) {
+    if (!value || typeof value!=='object' || depth>5 || seen.has(value)) return; seen.add(value);
+    if (Array.isArray(value)) { value.forEach(v=>walk(v,depth+1)); return; }
+    const url = value.file?.url || value.media?.url || value.gif?.url || value.url || value.src || value.gif_url || value.preview_url || value.previewUrl;
+    if (typeof url==='string' && /^https:\/\//i.test(url)) {
+      const preview = value.preview?.url || value.preview_url || value.previewUrl || value.file?.preview_url || url;
+      found.push({url, preview, slug:String(value.slug||value.id||value.content_id||''), title:String(value.title||value.name||'GIF')});
+      return;
+    }
+    Object.values(value).forEach(v=>walk(v,depth+1));
+  }
+  walk(payload); return found;
+}
+function openKlipyPicker(target) {
+  klipyTarget=target||'public'; const modal=document.getElementById('klipy-picker'); if(!modal)return; modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  const en=typeof appEnglish==='function'&&appEnglish(); const title=modal.querySelector('.klipy-picker-head strong'), input=document.getElementById('klipy-search-input'), search=modal.querySelector('.klipy-picker-search button');
+  if(title)title.textContent=en?'Choose a GIF':'اختيار GIF'; if(input){input.value='';input.placeholder=en?'Search GIFs…':'ابحث عن GIF...';} if(search)search.textContent=en?'Search':'بحث'; loadKlipyTrending();
+}
+function closeKlipyPicker(){const modal=document.getElementById('klipy-picker');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}}
+async function requestKlipy(path, params={}) {
+  const query=new URLSearchParams({page:'1',per_page:'24',locale:'ar_SA',content_filter:'medium',format_filter:'gif,webp,mp4',...params});
+  const response=await fetch('https://api.klipy.com/api/v1/'+encodeURIComponent(KLIPY_APP_KEY)+'/gifs/'+path+'?'+query.toString(),{method:'GET',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('KLIPY HTTP '+response.status); return response.json();
+}
+function renderKlipyResults(items) {
+  const root=document.getElementById('klipy-results');if(!root)return;root.replaceChildren();
+  if(!items.length){const p=document.createElement('p');p.className='klipy-hint';p.textContent=(typeof appEnglish==='function'&&appEnglish())?'No GIFs found. Try another search.':'لم يتم العثور على GIFs. جرّب كلمة أخرى.';root.appendChild(p);return;}
+  items.forEach(item=>{const btn=document.createElement('button');btn.type='button';btn.className='klipy-result';const img=document.createElement('img');img.src=item.preview;img.alt=item.title;img.loading='lazy';const label=document.createElement('span');label.textContent=(typeof appEnglish==='function'&&appEnglish())?'Select':'اختيار';btn.append(img,label);btn.addEventListener('click',()=>selectKlipyGif(item));root.appendChild(btn);});
+}
+async function loadKlipyTrending(){const root=document.getElementById('klipy-results');if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Loading GIFs…':'جارٍ تحميل GIFs...';try{const data=await requestKlipy('trending');renderKlipyResults(klipyFindItems(data));}catch(e){if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Could not load GIFs. Check your connection and KLIPY settings.':'تعذر تحميل GIFs. تحقق من اتصالك وإعدادات KLIPY.';console.error('[KLIPY]',e);}}
+async function searchKlipyGifs(){const q=document.getElementById('klipy-search-input')?.value?.trim();if(!q){loadKlipyTrending();return;}const root=document.getElementById('klipy-results');if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Searching…':'جارٍ البحث...';try{const data=await requestKlipy('search',{q});renderKlipyResults(klipyFindItems(data));}catch(e){if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'KLIPY search is unavailable right now.':'تعذر البحث في KLIPY حالياً.';console.error('[KLIPY]',e);}}
+function selectKlipyGif(gif){
+  if(klipyTarget==='feed'){selectedFeedGif={url:gif.url,slug:gif.slug,title:gif.title};const preview=document.getElementById('feed-gif-preview'),img=document.getElementById('feed-gif-preview-img');if(img)img.src=gif.preview||gif.url;if(preview)preview.hidden=false;}
+  else if(klipyTarget==='private')sendPrivateGif(gif);else sendChatGif(klipyTarget,gif);
+  closeKlipyPicker();
+}
+function removeFeedGif(){selectedFeedGif=null;const preview=document.getElementById('feed-gif-preview'),img=document.getElementById('feed-gif-preview-img');if(img)img.removeAttribute('src');if(preview)preview.hidden=true;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeKlipyPicker();});
+</script>
 </body>
 </html>
 
