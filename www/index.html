@@ -411,7 +411,7 @@
   </div>
 
   <div id="private-chat-modal" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closePrivateChat()" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
+    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closePrivateChat()" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><span class="chat-top-logo" id="private-chat-avatar" aria-hidden="true"></span></div>
     <div id="private-chat-box" class="chat-box-body" aria-live="polite"></div>
     <div id="private-editing-hint" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="private-reply-preview" class="chat-reply-preview" hidden></div>
@@ -2759,6 +2759,7 @@ function cancelChatEdit(type) {
     }
     function openPrivateChat(contact) {
       privatePeer = contact.id;
+      applyAvatar(document.getElementById('private-chat-avatar'), privatePeer);
       const room = 'dm:' + [currentUser, privatePeer].sort().join(':');
       document.getElementById('private-chat-title').textContent = '✉️ ' + (appEnglish() ? (CITIZEN_EN_NAMES[String(contact.id||contact.name||'').toLowerCase()] || contact.name) : contact.name);
       const box = document.getElementById('private-chat-box');
@@ -3403,7 +3404,7 @@ function requestCitizenProfiles(){
     refreshAvatarSurfaces();
   });
 }
-function refreshAvatarSurfaces(){const mine=document.getElementById('feed-current-avatar');if(mine)applyAvatar(mine,currentUser);const preview=document.getElementById('rg-profile-preview');if(preview)applyAvatar(preview,currentUser);const side=document.getElementById('side-menu-avatar');if(side)applyAvatar(side,currentUser);renderCommunityFeed();document.querySelectorAll('.chat-message-row').forEach(row=>{const sender=row.dataset.sender;const av=row.querySelector('.chat-row-avatar');if(sender&&av)applyAvatar(av,sender);});document.querySelectorAll('.private-contact-avatar[data-user]').forEach(av=>applyAvatar(av,av.dataset.user));if(typeof rgServiceState!=='undefined'&&rgServiceState.loaded?.[rgServiceState.active])renderRgService(rgServiceState.active);}
+function refreshAvatarSurfaces(){if(privatePeer)applyAvatar(document.getElementById('private-chat-avatar'),privatePeer);const mine=document.getElementById('feed-current-avatar');if(mine)applyAvatar(mine,currentUser);const preview=document.getElementById('rg-profile-preview');if(preview)applyAvatar(preview,currentUser);const side=document.getElementById('side-menu-avatar');if(side)applyAvatar(side,currentUser);renderCommunityFeed();document.querySelectorAll('.chat-message-row').forEach(row=>{const sender=row.dataset.sender;const av=row.querySelector('.chat-row-avatar');if(sender&&av)applyAvatar(av,sender);});document.querySelectorAll('.private-contact-avatar[data-user]').forEach(av=>applyAvatar(av,av.dataset.user));if(typeof rgServiceState!=='undefined'&&rgServiceState.loaded?.[rgServiceState.active])renderRgService(rgServiceState.active);}
 document.addEventListener('click',e=>{if(!e.target.closest('.rg-select'))document.querySelectorAll('.rg-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');});});
 function toggleRgSelect(id){const box=document.getElementById(id);if(!box)return;const open=!box.classList.contains('open');document.querySelectorAll('.rg-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');});box.classList.toggle('open',open);box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded',String(open));}
 function chooseRgSort(value,button){const select=document.getElementById('feed-sort');if(select)select.value=value;const box=document.getElementById('feed-sort-control');if(!box)return;box.querySelectorAll('[data-value]').forEach(b=>{const active=b.dataset.value===value;b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active));b.querySelector('span').textContent=active?'✓':'';});const label=document.getElementById('feed-sort-label');if(label)label.textContent=value==='popular'?'الأكثر تفاعلاً':'الأحدث';box.classList.remove('open');box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');renderCommunityFeed();}
