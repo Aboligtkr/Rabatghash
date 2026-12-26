@@ -33,6 +33,22 @@
   <title>IKR Service</title>
 
 <link rel="stylesheet" href="styles.css">
+<script>
+/* تطبيق الثيم قبل رسم الصفحة حتى تظهر شاشة التحميل بنفس ثيم التطبيق */
+(function(){
+  var r=document.documentElement,m='light';
+  try{m=localStorage.getItem('theme_mode')||'light';}catch(e){}
+  if(m==='dark')m='oled';
+  if(m==='auto')m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'oled':'light';
+  r.classList.toggle('light-mode',m==='light');
+  r.classList.toggle('theme-oled',m==='oled');
+  r.classList.toggle('theme-navy',m==='navy');
+  /* ارتفاع ثابت لواجهة الدخول: لا يتغير عند ظهور لوحة المفاتيح، فقط عند تدوير الجهاز أو تغيير العرض */
+  var w=0;
+  function size(){if(innerWidth!==w){w=innerWidth;r.style.setProperty('--login-h',innerHeight+'px');}}
+  size();addEventListener('resize',size);
+})();
+</script>
 </head>
 <body class="rg-startup-pending">
 
