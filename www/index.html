@@ -4339,11 +4339,14 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   function sync(){
     const n=ta?ta.value.length:0,max=1500;
     if(ring){ring.style.setProperty('--p',Math.min(100,n/max*100)+'%');ring.dataset.left=n>max-100?String(max-n):'';ring.classList.toggle('on',n>0);}
-    const empty=!(ta&&ta.value.trim())&&!(prev&&!prev.hidden);
+    const gp=$('feed-gif-preview');
+    const empty=!(ta&&ta.value.trim())&&!(prev&&!prev.hidden)&&!(gp&&!gp.hidden);
     if(pub)pub.classList.toggle('x-empty',empty);
   }
   if(ta)ta.addEventListener('input',sync);
   if(prev)new MutationObserver(sync).observe(prev,{attributes:true,attributeFilter:['hidden']});
+  const gifBox=$('feed-gif-preview');
+  if(gifBox)new MutationObserver(sync).observe(gifBox,{attributes:true,attributeFilter:['hidden']});
   if(modal)new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['class']});
   sync();
 })();
@@ -4387,7 +4390,7 @@ try{updateHomeComposeFab()}catch(e){}
 
 <div id="klipy-picker" class="klipy-picker" aria-hidden="true">
   <div class="klipy-picker-card" role="dialog" aria-modal="true" aria-label="البحث عن GIF">
-    <div class="klipy-picker-head"><strong>اختيار GIF</strong><button type="button" onclick="closeKlipyPicker()" aria-label="إغلاق">×</button></div>
+    <div class="klipy-picker-head"><strong>GIF</strong><button type="button" onclick="closeKlipyPicker()" aria-label="إغلاق">×</button></div>
     <div class="klipy-picker-search"><input id="klipy-search-input" type="search" placeholder="ابحث عن GIF..." onkeydown="if(event.key==='Enter')searchKlipyGifs()"><button type="button" onclick="searchKlipyGifs()">بحث</button></div>
     <div id="klipy-results" class="klipy-results"><p class="klipy-hint">الأكثر تداولاً من KLIPY</p></div>
     <div class="klipy-attribution">Search KLIPY · Powered by KLIPY</div>
@@ -4403,6 +4406,13 @@ function klipyFindItems(payload) {
   function walk(value, depth=0) {
     if (!value || typeof value!=='object' || depth>5 || seen.has(value)) return; seen.add(value);
     if (Array.isArray(value)) { value.forEach(v=>walk(v,depth+1)); return; }
+    const sizes = value.file || value.files;
+    if (sizes && (sizes.hd || sizes.md || sizes.sm || sizes.xs)) {
+      const pick = (order, types) => { for (const s of order) for (const t of types) { const u = sizes[s]?.[t]?.url; if (u) return u; } return ''; };
+      const full = pick(['md','hd','sm','xs'], ['gif','webp']);
+      if (full && !seen.has(full)) { seen.add(full); found.push({url: full, preview: pick(['sm','xs','md','hd'], ['webp','gif']) || full, slug: String(value.slug||value.id||''), title: String(value.title||'GIF')}); }
+      return;
+    }
     const url = value.file?.url || value.media?.url || value.gif?.url || value.url || value.src || value.gif_url || value.preview_url || value.previewUrl;
     if (typeof url==='string' && /^https:\/\//i.test(url)) {
       const preview = value.preview?.url || value.preview_url || value.previewUrl || value.file?.preview_url || url;
@@ -4416,7 +4426,7 @@ function klipyFindItems(payload) {
 function openKlipyPicker(target) {
   klipyTarget=target||'public'; const modal=document.getElementById('klipy-picker'); if(!modal)return; modal.classList.add('open');modal.setAttribute('aria-hidden','false');
   const en=typeof appEnglish==='function'&&appEnglish(); const title=modal.querySelector('.klipy-picker-head strong'), input=document.getElementById('klipy-search-input'), search=modal.querySelector('.klipy-picker-search button');
-  if(title)title.textContent=en?'Choose a GIF':'اختيار GIF'; if(input){input.value='';input.placeholder=en?'Search GIFs…':'ابحث عن GIF...';} if(search)search.textContent=en?'Search':'بحث'; loadKlipyTrending();
+  if(title)title.textContent='GIF'; if(input){input.value='';input.placeholder=en?'Search GIFs…':'ابحث عن GIF...';} if(search)search.textContent=en?'Search':'بحث'; loadKlipyTrending();
 }
 function closeKlipyPicker(){const modal=document.getElementById('klipy-picker');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}}
 async function requestKlipy(path, params={}) {
@@ -4427,7 +4437,7 @@ async function requestKlipy(path, params={}) {
 function renderKlipyResults(items) {
   const root=document.getElementById('klipy-results');if(!root)return;root.replaceChildren();
   if(!items.length){const p=document.createElement('p');p.className='klipy-hint';p.textContent=(typeof appEnglish==='function'&&appEnglish())?'No GIFs found. Try another search.':'لم يتم العثور على GIFs. جرّب كلمة أخرى.';root.appendChild(p);return;}
-  items.forEach(item=>{const btn=document.createElement('button');btn.type='button';btn.className='klipy-result';const img=document.createElement('img');img.src=item.preview;img.alt=item.title;img.loading='lazy';const label=document.createElement('span');label.textContent=(typeof appEnglish==='function'&&appEnglish())?'Select':'اختيار';btn.append(img,label);btn.addEventListener('click',()=>selectKlipyGif(item));root.appendChild(btn);});
+  items.forEach(item=>{const btn=document.createElement('button');btn.type='button';btn.className='klipy-result';const img=document.createElement('img');img.src=item.preview;img.alt=item.title;img.loading='lazy';btn.setAttribute('aria-label',item.title);btn.append(img);btn.addEventListener('click',()=>selectKlipyGif(item));root.appendChild(btn);});
 }
 async function loadKlipyTrending(){const root=document.getElementById('klipy-results');if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Loading GIFs…':'جارٍ تحميل GIFs...';try{const data=await requestKlipy('trending');renderKlipyResults(klipyFindItems(data));}catch(e){if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Could not load GIFs. Check your connection and KLIPY settings.':'تعذر تحميل GIFs. تحقق من اتصالك وإعدادات KLIPY.';console.error('[KLIPY]',e);}}
 async function searchKlipyGifs(){const q=document.getElementById('klipy-search-input')?.value?.trim();if(!q){loadKlipyTrending();return;}const root=document.getElementById('klipy-results');if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'Searching…':'جارٍ البحث...';try{const data=await requestKlipy('search',{q});renderKlipyResults(klipyFindItems(data));}catch(e){if(root)root.textContent=(typeof appEnglish==='function'&&appEnglish())?'KLIPY search is unavailable right now.':'تعذر البحث في KLIPY حالياً.';console.error('[KLIPY]',e);}}
@@ -4437,7 +4447,7 @@ function selectKlipyGif(gif){
   closeKlipyPicker();
 }
 function removeFeedGif(){selectedFeedGif=null;const preview=document.getElementById('feed-gif-preview'),img=document.getElementById('feed-gif-preview-img');if(img)img.removeAttribute('src');if(preview)preview.hidden=true;}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeKlipyPicker();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('klipy-picker')?.classList.contains('open')){e.stopImmediatePropagation();closeKlipyPicker();}},true);
 </script>
 </body>
 </html>
