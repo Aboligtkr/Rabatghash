@@ -9016,3 +9016,29 @@ body #game-panels.game-window-active #game-memory .memory-grid,
   content:none!important;
   display:none!important;
 }
+
+/* ===== تناسق الآيباد والكمبيوتر: عمود واحد موحد ===== */
+@media (min-width:768px){
+  :root{--col:760px}
+  body #main-screen .header,
+  body #tab-feed .feed-toolbar,
+  body #tab-feed .feed-filter-row{padding-inline:max(16px,calc((100% - var(--col))/2))!important}
+  body #main-screen > .app-screen-section{width:100%;max-width:var(--col)!important;margin-inline:auto!important;padding-inline:16px!important}
+  body #main-screen > #tab-feed{max-width:none!important;padding-inline:0!important}
+  body #tab-feed #community-feed-list{width:100%;max-width:var(--col)!important;margin-inline:auto!important}
+  body .fullscreen-modal .modal-body,
+  body .fullscreen-modal .chat-box-body{width:100%;max-width:var(--col)!important;margin-inline:auto!important}
+  body .fullscreen-modal .chat-footer{max-width:var(--col)!important}
+  body .fullscreen-modal .modal-header{padding-inline:max(16px,calc((100% - var(--col))/2))!important}
+  body #app-bottom-nav{max-width:560px}
+  body #home-compose-fab{left:max(20px,calc(50% - var(--col)/2 - 80px))!important;right:auto!important}
+}
+
+/* نافذة قص الصورة الشخصية */
+#avatar-crop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:#000c}
+#avatar-crop .crop-card{width:min(100%,360px);max-height:100%;overflow:auto;padding:18px;border-radius:22px;background:var(--card-bg);border:1px solid var(--border-color);text-align:center}
+#avatar-crop canvas{display:block;width:min(100%,300px)!important;height:auto!important;max-height:none!important;margin:12px auto;border-radius:12px;touch-action:none;cursor:grab}
+#avatar-crop input{width:100%}
+#avatar-crop .crop-actions{display:flex;gap:10px;margin-top:12px}
+#avatar-crop button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--border-color);background:var(--bg-main);color:var(--text-main);font:inherit;font-weight:800;cursor:pointer}
+#avatar-crop button.ok{background:var(--primary);color:#fff;border-color:transparent}

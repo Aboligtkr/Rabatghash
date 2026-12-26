@@ -3408,7 +3408,57 @@ document.addEventListener('click',e=>{if(!e.target.closest('.rg-select'))documen
 function toggleRgSelect(id){const box=document.getElementById(id);if(!box)return;const open=!box.classList.contains('open');document.querySelectorAll('.rg-select.open').forEach(x=>{x.classList.remove('open');x.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');});box.classList.toggle('open',open);box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded',String(open));}
 function chooseRgSort(value,button){const select=document.getElementById('feed-sort');if(select)select.value=value;const box=document.getElementById('feed-sort-control');if(!box)return;box.querySelectorAll('[data-value]').forEach(b=>{const active=b.dataset.value===value;b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active));b.querySelector('span').textContent=active?'✓':'';});const label=document.getElementById('feed-sort-label');if(label)label.textContent=value==='popular'?'الأكثر تفاعلاً':'الأحدث';box.classList.remove('open');box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');renderCommunityFeed();}
 function chooseRgValue(selectId,controlId,label,value,button){const select=document.getElementById(selectId);if(select)select.value=value;const box=document.getElementById(controlId);if(!box)return;box.querySelectorAll('[data-value]').forEach(b=>{const active=b.dataset.value===value;b.classList.toggle('selected',active);b.setAttribute('aria-selected',String(active));const mark=b.querySelector('span');if(mark)mark.textContent=active?'✓':'';});const labelNode=box.querySelector('.rg-select-trigger span');if(labelNode)labelNode.textContent=label;box.classList.remove('open');box.querySelector('.rg-select-trigger')?.setAttribute('aria-expanded','false');}
-async function uploadCitizenAvatar(event){const input=event?.currentTarget||event?.target;const file=input?.files?.[0];if(input)input.value='';if(!file)return;if(!isCitizenUser||!currentUser||currentUser==='الضيف'){showAppNotice(appEnglish()?'Sign in as a citizen to change your profile photo.':'سجّل الدخول كمواطن لتغيير صورتك الشخصية.');return;}try{const avatar=await compressCommunityImage(file);if(!socket?.connected)throw new Error(appEnglish()?'No connection to the server.':'لا يوجد اتصال بالسيرفر.');socket.emit('profile_avatar_update',{avatar},res=>{if(!res?.ok)return showAppNotice(res?.error||'تعذر حفظ الصورة');citizenProfiles[currentUser]={...(citizenProfiles[currentUser]||{}),avatar};refreshAvatarSurfaces();showAppNotice(appEnglish()?'Profile photo updated.':'تم تحديث صورتك الشخصية.');});}catch(err){showAppNotice(err.message||'تعذر تجهيز الصورة.');}}
+// نافذة قص الصورة: سحب للتحريك وشريط للتكبير. تعيد الصورة المقصوصة أو null عند الإلغاء.
+function cropAvatar(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image(),en=appEnglish();
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error(en?'Could not open the image.':'تعذر فتح الصورة.'));};
+    img.onload=()=>{
+      const size=640,box=document.createElement('div');box.id='avatar-crop';
+      box.innerHTML=`<div class="crop-card" role="dialog" aria-modal="true"><strong>${en?'Crop your photo':'قص الصورة'}</strong><canvas width="${size}" height="${size}"></canvas><input type="range" min="1" max="4" step="0.01" value="1" aria-label="${en?'Zoom':'تكبير'}"><div class="crop-actions"><button type="button">${en?'Cancel':'إلغاء'}</button><button type="button" class="ok">${en?'Confirm':'تأكيد'}</button></div></div>`;
+      document.body.appendChild(box);
+      const canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d'),zoom=box.querySelector('input');
+      const base=size/Math.min(img.naturalWidth,img.naturalHeight);
+      let x=0,y=0,last=null;
+      const draw=()=>{
+        const s=base*Number(zoom.value),w=img.naturalWidth*s,h=img.naturalHeight*s;
+        x=Math.max(-(w-size)/2,Math.min((w-size)/2,x));y=Math.max(-(h-size)/2,Math.min((h-size)/2,y));
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,(size-w)/2+x,(size-h)/2+y,w,h);
+      };
+      const done=value=>{URL.revokeObjectURL(url);box.remove();resolve(value);};
+      canvas.onpointerdown=e=>{last=e;canvas.setPointerCapture(e.pointerId);};
+      canvas.onpointermove=e=>{if(!last)return;const r=size/canvas.clientWidth;x+=(e.clientX-last.clientX)*r;y+=(e.clientY-last.clientY)*r;last=e;draw();};
+      canvas.onpointerup=canvas.onpointercancel=()=>{last=null;};
+      zoom.oninput=draw;
+      const [cancel,ok]=box.querySelectorAll('button');
+      cancel.onclick=()=>done(null);
+      ok.onclick=()=>done(canvas.toDataURL('image/jpeg',0.85));
+      draw();
+    };
+    img.src=url;
+  });
+}
+async function uploadCitizenAvatar(event){
+  const input=event?.currentTarget||event?.target,file=input?.files?.[0];
+  if(input)input.value='';
+  if(!file)return;
+  const en=appEnglish();
+  if(!isCitizenUser||!currentUser||currentUser==='الضيف'){showAppNotice(en?'Sign in as a citizen to change your profile photo.':'سجّل الدخول كمواطن لتغيير صورتك الشخصية.');return;}
+  if(!/^image\/(png|jpeg|webp)$/.test(file.type)){showAppNotice(en?'Choose a PNG, JPG or WEBP image.':'اختر صورة PNG أو JPG أو WEBP.');return;}
+  if(file.size>25*1024*1024){showAppNotice(en?'The image must be under 25 MB.':'حجم الصورة يجب أن يكون أقل من 25 ميغابايت.');return;}
+  try{
+    const avatar=await cropAvatar(file);
+    if(!avatar)return;
+    if(!socket?.connected)throw new Error(en?'No connection to the server.':'لا يوجد اتصال بالسيرفر.');
+    socket.emit('profile_avatar_update',{avatar},res=>{
+      if(!res?.ok)return showAppNotice(res?.error||'تعذر حفظ الصورة');
+      citizenProfiles[currentUser]={...(citizenProfiles[currentUser]||{}),avatar};
+      refreshAvatarSurfaces();
+      showAppNotice(en?'Profile photo updated.':'تم تحديث صورتك الشخصية.');
+    });
+  }catch(err){showAppNotice(err.message||'تعذر تجهيز الصورة.');}
+}
 function removeCitizenAvatar(){if(!isCitizenUser)return;socket.emit('profile_avatar_update',{avatar:''},res=>{if(!res?.ok)return showAppNotice(res?.error||'تعذر إزالة الصورة');citizenProfiles[currentUser]={...(citizenProfiles[currentUser]||{}),avatar:''};refreshAvatarSurfaces();showAppNotice('تمت إزالة الصورة الشخصية.');});}
 
 const feedCategoryLabels = {
