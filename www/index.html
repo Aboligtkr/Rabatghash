@@ -361,13 +361,7 @@
       <h3>📜 التقديم على الجواز الربطخشاوي</h3>
       <button class="close-chat-btn" onclick="closeFullscreenModal('passport-fullscreen-modal')">إغلاق ✕</button>
     </div>
-    <div class="modal-body">
-      <div style="background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
-        <label style="display:block; margin-bottom:8px; font-weight:700; font-size:14px; color:var(--text-main);">الاسم الكامل للمتقدم:</label>
-        <input type="text" id="pass-fullname" placeholder="الاسم الكامل" style="width:100%; padding:14px; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:16px; font-size:15px; background:var(--card-bg); color:var(--text-main);">
-        <button class="btn" onclick="sendPassportRequest()">إرسال الطلب عبر البريد</button>
-      </div>
-    </div>
+    <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h2>الجواز الربطخشاوي</h2><p>طلب إصدار أو تجديد الجواز الرسمي</p></div></div><div class="sv-card"><div class="sv-field"><label>نوع الطلب</label><div class="sv-seg"><label><input type="radio" name="pass-kind" value="إصدار جديد" checked><span>إصدار جديد</span></label><label><input type="radio" name="pass-kind" value="تجديد"><span>تجديد</span></label></div></div><div class="sv-field"><label>الاسم الكامل</label><input type="text" id="pass-fullname" maxlength="80" placeholder="الاسم الكامل"></div><button type="button" class="sv-btn" onclick="sendPassportRequest()">إرسال الطلب</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
 
   <div id="complaint-fullscreen-modal" class="fullscreen-modal">
@@ -375,13 +369,7 @@
       <h3>📩 الشكاوى والمقترحات</h3>
       <button class="close-chat-btn" onclick="closeFullscreenModal('complaint-fullscreen-modal')">إغلاق ✕</button>
     </div>
-    <div class="modal-body">
-      <div style="background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
-        <label style="display:block; margin-bottom:8px; font-weight:700; font-size:14px; color:var(--text-main);">نص الرسالة أو الشكوى:</label>
-        <textarea id="complaint-text" placeholder="اكتب شكواك أو اقتراحك هنا..." style="width:100%; padding:14px; height:130px; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:16px; font-size:15px; resize:none; background:var(--card-bg); color:var(--text-main);"></textarea>
-        <button class="btn" onclick="sendComplaintEmail()">إرسال عبر البريد الإلكتروني</button>
-      </div>
-    </div>
+    <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2>الشكاوى والمقترحات</h2><p>رأيك يصل إلى إدارة المملكة مباشرة</p></div></div><div class="sv-card"><div class="sv-field"><label>نوع الرسالة</label><div class="sv-seg"><label><input type="radio" name="complaint-kind" value="شكوى" checked><span>شكوى</span></label><label><input type="radio" name="complaint-kind" value="اقتراح"><span>اقتراح</span></label></div></div><div class="sv-field"><label>التفاصيل</label><textarea id="complaint-text" maxlength="1000" placeholder="اكتب التفاصيل هنا..."></textarea></div><button type="button" class="sv-btn" onclick="sendComplaintEmail()">إرسال الرسالة</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
 
   <div id="social-fullscreen-modal" class="fullscreen-modal">
@@ -389,11 +377,7 @@
       <h3>🌐 حسابات المملكة الربطخشاوية</h3>
       <button class="close-chat-btn" onclick="closeFullscreenModal('social-fullscreen-modal')">إغلاق ✕</button>
     </div>
-    <div class="modal-body">
-      <a href="https://x.com/RabatghashEN" target="_blank" class="social-btn twitter">تويتر: @RabatghashEN</a>
-      <a href="https://instagram.com/rabatghash" target="_blank" class="social-btn instagram">إنستغرام: @rabatghash</a>
-      <a href="https://tiktok.com/@rabatghash" target="_blank" class="social-btn tiktok">تيك توك: @rabatghash</a>
-    </div>
+    <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h2>حسابات المملكة</h2><p>تابع أخبارنا على حساباتنا الرسمية</p></div></div><div class="sv-accounts"><a class="sv-account x" href="https://x.com/RabatghashEN" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4 5 20"/></svg></span><span class="sv-who"><b>إكس (تويتر)</b><small dir="ltr">@RabatghashEN</small></span><em>متابعة</em></a><a class="sv-account ig" href="https://instagram.com/rabatghash" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/></svg></span><span class="sv-who"><b>إنستغرام</b><small dir="ltr">@rabatghash</small></span><em>متابعة</em></a><a class="sv-account tt" href="https://tiktok.com/@rabatghash" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="sv-who"><b>تيك توك</b><small dir="ltr">@rabatghash</small></span><em>متابعة</em></a></div></div>
   </div>
 
   <div id="shura-fullscreen-modal" class="fullscreen-modal">
@@ -401,13 +385,7 @@
       <h3>🏛️ تقديم طلب رسمي للمملكة</h3>
       <button class="close-chat-btn" onclick="closeFullscreenModal('shura-fullscreen-modal')">إغلاق ✕</button>
     </div>
-    <div class="modal-body">
-      <div style="background:var(--card-bg); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
-        <input type="text" id="shura-fullname" placeholder="الاسم الثلاثي (مطلوب)" style="width:100%; padding:14px; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:12px; font-size:15px; background:var(--card-bg); color:var(--text-main);">
-        <textarea id="shura-reason" placeholder="سبب الطلب والخبرات..." style="width:100%; padding:14px; height:130px; border:1px solid var(--border-color); border-radius:var(--radius-sm); margin-bottom:16px; font-size:15px; resize:none; background:var(--card-bg); color:var(--text-main);"></textarea>
-        <button class="btn" onclick="sendShuraRequest()">إرسال الطلب</button>
-      </div>
-    </div>
+    <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 10h20"/></svg></span><div><h2><span id="sv-join-title">طلب العضوية</span></h2><p><span id="sv-join-desc">قدّم طلبك للحصول على المواطنة الربطخشاوية</span></p></div></div><ol class="sv-steps"><li>املأ الطلب</li><li>أرسله بالبريد</li><li>انتظر رد المجلس</li></ol><div class="sv-card"><div class="sv-field"><label>الاسم الثلاثي</label><input type="text" id="shura-fullname" maxlength="80" placeholder="الاسم الثلاثي (مطلوب)"></div><div class="sv-field"><label>سبب الطلب والخبرات</label><textarea id="shura-reason" maxlength="1000" placeholder="سبب الطلب والخبرات..."></textarea></div><button type="button" class="sv-btn" onclick="sendShuraRequest()">إرسال الطلب</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
 
   <div id="private-chat-modal" class="fullscreen-modal">
@@ -1181,6 +1159,11 @@ localStorage.removeItem('rg_dm_token');
         if (openModal !== modal) openModal.classList.remove('open', 'closing');
       });
       modal.classList.remove('closing');
+      if (id === 'shura-fullscreen-modal') {
+        const set = (el, text) => { document.getElementById(el).textContent = appEnglish() ? translateAppString(text) : text; };
+        set('sv-join-title', isCitizenUser ? 'طلب الإشراف' : 'طلب العضوية');
+        set('sv-join-desc', isCitizenUser ? 'ترشّح للإشراف في مجلس الشورى' : 'قدّم طلبك للحصول على المواطنة الربطخشاوية');
+      }
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -1563,7 +1546,7 @@ localStorage.removeItem('rg_dm_token');
         showAppNotice(appEnglish()?'Please enter the complaint or suggestion details first.':'الرجاء كتابة تفاصيل الشكوى أو الاقتراح أولاً.');
         return;
       }
-      const subject = `شكوى/اقتراح من: ${currentUser}`;
+      const subject = `${document.querySelector('input[name="complaint-kind"]:checked').value} من: ${currentUser}`;
       const body = `اسم المستخدم: ${currentUser}\nتفاصيل الرسالة:\n${text}`;
       window.location.href = `mailto:rabatghash@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
@@ -1574,8 +1557,9 @@ localStorage.removeItem('rg_dm_token');
         showAppNotice(appEnglish()?'Please enter your full name.':'الرجاء كتابة الاسم الكامل.');
         return;
       }
-      const subject = `طلب إصدار جواز ربطخشاوي: ${currentUser}`;
-      const body = `اسم الحساب: ${currentUser}\nالاسم الكامل: ${name}\nيرجى النظر في طلب إصدار الجواز الربطخشاوي.`;
+      const kind = document.querySelector('input[name="pass-kind"]:checked').value;
+      const subject = `طلب جواز ربطخشاوي (${kind}): ${currentUser}`;
+      const body = `اسم الحساب: ${currentUser}\nالاسم الكامل: ${name}\nنوع الطلب: ${kind}\nيرجى النظر في الطلب.`;
       window.location.href = `mailto:rabatghash@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
@@ -2890,6 +2874,30 @@ function cancelChatEdit(type) {
 function showAppNotice(message){const box=document.getElementById('app-notice');const text=document.getElementById('app-notice-text');if(!box||!text){console.warn(message);return;}text.textContent=message;box.classList.add('open');box.setAttribute('aria-hidden','false');}
 function closeAppNotice(){const box=document.getElementById('app-notice');if(box){box.classList.remove('open');box.setAttribute('aria-hidden','true');}}
 const APP_TRANSLATIONS={
+'الجواز الربطخشاوي':'Rabatghash Passport',
+'نوع الطلب':'Request type',
+'إصدار جديد':'New passport',
+'تجديد':'Renewal',
+'سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.':'Your email app opens with a ready message. Review it, then send.',
+'رأيك يصل إلى إدارة المملكة مباشرة':'Your message goes straight to the administration',
+'نوع الرسالة':'Message type',
+'شكوى':'Complaint',
+'اقتراح':'Suggestion',
+'التفاصيل':'Details',
+'اكتب التفاصيل هنا...':'Write the details here...',
+'إرسال الرسالة':'Send message',
+'طلب الإشراف':'Moderator request',
+'قدّم طلبك للحصول على المواطنة الربطخشاوية':'Apply for Rabatghash citizenship',
+'ترشّح للإشراف في مجلس الشورى':'Apply to moderate the Shura Council',
+'املأ الطلب':'Fill in the form',
+'أرسله بالبريد':'Send by email',
+'انتظر رد المجلس':'Await the reply',
+'سبب الطلب والخبرات':'Reason and experience',
+'الاسم الثلاثي':'Full name',
+'تابع أخبارنا على حساباتنا الرسمية':'Follow our official accounts',
+'إكس (تويتر)':'X (Twitter)',
+'إنستغرام':'Instagram',
+'تيك توك':'TikTok',
 'الخدمات':'Services','الألعاب':'Games','الدردشة':'Chat','الأذكار':'Dhikrs','الإعدادات':'Settings',
 'حسابك وتفضيلاتك':'Account & Preferences','إدارة المظهر واللغة والحسابات الرسمية والسجلات':'Manage appearance, language, official accounts and records',
 'تبديل الوضع (ليلي / نهاري)':'Toggle appearance (Dark / Light)','تغيير مظهر السمة بين الوضع الفاتح والداكن':'Switch between light and dark appearance',

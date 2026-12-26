@@ -9026,3 +9026,36 @@ body #game-panels.game-window-active #game-memory .memory-grid,
 /* صورة الشخص في أعلى المحادثة الخاصة */
 #private-chat-avatar{display:grid;place-items:center;overflow:hidden;background:var(--primary-light);color:var(--primary);font-weight:900}
 #private-chat-avatar img{width:100%;height:100%;object-fit:cover}
+
+/* ===== نوافذ الخدمات وحسابات المملكة ===== */
+body .fullscreen-modal .sv-body{max-width:620px;margin-inline:auto;padding:18px 16px 32px}
+.sv-hero{display:flex;align-items:center;gap:14px;padding:20px;border-radius:22px;margin-bottom:14px;color:#fff;background:linear-gradient(130deg,#35536b,#668ba5)}
+.sv-hero h2{font-size:21px;line-height:1.5}
+.sv-hero p{font-size:12px;line-height:1.7;opacity:.9}
+.sv-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:#ffffff26}
+.sv-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-card{display:grid;gap:16px;padding:18px;border:1px solid var(--border-color);border-radius:22px;background:var(--card-bg)}
+.sv-field{display:grid;gap:7px;font-size:13px;font-weight:800}
+.sv-field:has(> #shura-fullname[style*="none"]){display:none}
+body .sv-card :is(#pass-fullname,#complaint-text,#shura-fullname,#shura-reason){width:100%;padding:13px 14px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-main);color:var(--text-main);font:inherit;font-size:16px;font-weight:500}
+body .sv-card textarea{min-height:130px;resize:vertical}
+.sv-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:15px;background:var(--bg-main);border:1px solid var(--border-color)}
+.sv-seg input{position:absolute;opacity:0}
+.sv-seg span{display:block;padding:10px;text-align:center;border-radius:11px;color:var(--text-muted);cursor:pointer}
+.sv-seg input:checked+span{background:var(--primary);color:#fff}
+.sv-seg input:focus-visible+span{outline:2px solid var(--primary)}
+.sv-btn{padding:14px;border:0;border-radius:14px;background:var(--primary);color:#fff;font:inherit;font-size:14px;font-weight:900;cursor:pointer}
+.sv-note{font-size:11px;line-height:1.7;text-align:center;color:var(--text-muted)}
+.sv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;list-style:none;counter-reset:s}
+.sv-steps li{counter-increment:s;padding:10px 6px;text-align:center;font-size:11px;border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg)}
+.sv-steps li::before{content:counter(s);display:block;width:24px;height:24px;line-height:24px;margin:0 auto 6px;border-radius:50%;background:var(--primary-light);color:var(--primary);font-weight:900}
+.sv-accounts{display:grid;gap:12px}
+.sv-account{display:flex;align-items:center;gap:14px;padding:15px;border:1px solid var(--border-color);border-radius:20px;background:var(--card-bg);color:var(--text-main);text-decoration:none}
+.sv-account .sv-icon{color:#fff}
+.sv-account.x .sv-icon{background:#15181c;border:1px solid #ffffff30}
+.sv-account.ig .sv-icon{background:linear-gradient(45deg,#f59e0b,#db2777,#7c3aed)}
+.sv-account.tt .sv-icon{background:linear-gradient(135deg,#0e7490,#111 55%,#be123c)}
+.sv-who{display:grid;gap:3px;flex:1;min-width:0;text-align:start}
+.sv-who small{color:var(--text-muted);text-align:start}
+.sv-account em{font-style:normal;font-size:12px;font-weight:800;padding:8px 14px;border-radius:99px;background:var(--primary-light);color:var(--primary)}
+body #shura-fullscreen-modal .modal-body > .sv-hero{flex-direction:row;align-items:center}
