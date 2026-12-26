@@ -76,6 +76,8 @@ const messageSchema = new mongoose.Schema({
     type: { type: String, default: "public" },
     text: String,
     image: String,
+    gifUrl: { type: String, default: '', maxlength: 2048 },
+    gifSlug: { type: String, default: '', maxlength: 180 },
     audio: String,
     sender: String,
     senderId: String,
@@ -119,6 +121,8 @@ const communityPostSchema = new mongoose.Schema({
   author: { type: String, required: true, index: true },
   text: { type: String, default: '', maxlength: 1500 },
   image: { type: String, default: '' },
+  gifUrl: { type: String, default: '', maxlength: 2048 },
+  gifSlug: { type: String, default: '', maxlength: 180 },
   category: { type: String, enum: ['update', 'question', 'achievement', 'announcement'], default: 'update' },
   likes: { type: [String], default: [] },
   comments: [{
@@ -133,6 +137,13 @@ const communityPostSchema = new mongoose.Schema({
 });
 communityPostSchema.index({ pinned: -1, createdAt: -1 });
 const CommunityPost = mongoose.model('CommunityPost', communityPostSchema);
+
+// Accept only original HTTPS media URLs served by KLIPY; never proxy, rewrite, or cache them.
+function sanitizeKlipyMediaUrl(value) {
+  if (typeof value !== 'string' || value.length > 2048) return '';
+  try { const parsed = new URL(value); if (parsed.protocol !== 'https:' || !(parsed.hostname === 'klipy.com' || parsed.hostname.endsWith('.klipy.com'))) return ''; return value; } catch { return ''; }
+}
+
 
 // Community services: expiring stories, calendar events, polls, official documents and inbox.
 const storySchema = new mongoose.Schema({
@@ -582,12 +593,15 @@ io.on('connection', (socket) => {
       if (now - Number(socket.data.feedLastPostAt || 0) < 12000) return fail('انتظر قليلاً قبل نشر مشاركة جديدة');
       const text = typeof payload?.text === 'string' ? payload.text.trim().slice(0, 1500) : '';
       const image = typeof payload?.image === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(payload.image) && payload.image.length <= 850000 ? payload.image : '';
+      const gifUrl = sanitizeKlipyMediaUrl(payload?.gifUrl);
+      const gifSlug = typeof payload?.gifSlug === 'string' ? payload.gifSlug.slice(0, 180) : '';
       const category = ['update', 'question', 'achievement', 'announcement'].includes(payload?.category) ? payload.category : 'update';
-      if (!text && !image) return fail('اكتب نصاً أو أرفق صورة قبل النشر');
+      if (!text && !image && !gifUrl) return fail('اكتب نصاً أو أرفق صورة أو GIF قبل النشر');
       if (payload?.image && !image) return fail('الصورة غير مدعومة أو حجمها كبير');
+      if (payload?.gifUrl && !gifUrl) return fail('رابط GIF غير صالح');
       try {
         socket.data.feedLastPostAt = now;
-        const post = await new CommunityPost({ author: user, text, image, category, createdAt: new Date(), updatedAt: new Date() }).save();
+        const post = await new CommunityPost({ author: user, text, image, gifUrl, gifSlug, category, createdAt: new Date(), updatedAt: new Date() }).save();
         const data = post.toObject();
         io.emit('feed_post_created', data);
         if (typeof ack === 'function') ack({ ok: true, post: data });
@@ -977,15 +991,17 @@ io.on('connection', (socket) => {
         const text = typeof payload?.text === 'string' ? payload.text.trim().slice(0, 4000) : '';
         const image = typeof payload?.image === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(payload.image) && payload.image.length < 7_000_000 ? payload.image : '';
         const audio = typeof payload?.audio === 'string' && /^data:audio\/(webm|ogg|mp4|mpeg|wav);base64,/.test(payload.audio) && payload.audio.length < 3_500_000 ? payload.audio : '';
-        if (!me || !validCitizen(me) || !validCitizen(other) || other === me || (!text && !image && !audio)) {
+        const gifUrl = sanitizeKlipyMediaUrl(payload?.gifUrl);
+        const gifSlug = typeof payload?.gifSlug === 'string' ? payload.gifSlug.slice(0, 180) : '';
+        if (!me || !validCitizen(me) || !validCitizen(other) || other === me || (!text && !image && !audio && !gifUrl)) {
             if (typeof ack === 'function') ack({ ok: false, error: 'تعذر إرسال الرسالة' });
             return;
         }
         try {
-            const saved = await new Message({ type: privateRoom(me, other), sender: me, senderId: me, text, image, audio, replyTo: sanitizeReply(payload?.replyTo), createdAt: new Date(), updatedAt: new Date() }).save();
+            const saved = await new Message({ type: privateRoom(me, other), sender: me, senderId: me, text, image, gifUrl, gifSlug, audio, replyTo: sanitizeReply(payload?.replyTo), createdAt: new Date(), updatedAt: new Date() }).save();
             const data = saved.toObject();
             io.to('citizen:' + me).to('citizen:' + other).emit('private_receive', { ...data, peer: other });
-            sendChatPush({ sender: me, recipient: other, text, image: image || (audio ? 'audio' : ''), chatType: 'private' }).catch(err => console.error('[FCM] private:', err));
+            sendChatPush({ sender: me, recipient: other, text, image: image || (audio ? 'audio' : (gifUrl ? 'GIF' : '')) , chatType: 'private' }).catch(err => console.error('[FCM] private:', err));
             if (typeof ack === 'function') ack({ ok: true });
         } catch (err) { console.error('Private send error:', err); if (typeof ack === 'function') ack({ ok: false, error: 'فشل حفظ الرسالة' }); }
     });
@@ -1340,7 +1356,9 @@ io.on('connection', (socket) => {
             const text = typeof data.text === 'string' ? data.text.trim().slice(0, 4000) : '';
             const audio = typeof data.audio === 'string' && /^data:audio\/(webm|ogg|mp4|mpeg|wav);base64,/.test(data.audio) && data.audio.length < 3_500_000 ? data.audio : '';
             const image = typeof data.image === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,/.test(data.image) && data.image.length < 7_000_000 ? data.image : '';
-            if (!text && !image && !audio) {
+            const gifUrl = sanitizeKlipyMediaUrl(data.gifUrl);
+            const gifSlug = typeof data.gifSlug === 'string' ? data.gifSlug.slice(0, 180) : '';
+            if (!text && !image && !audio && !gifUrl) {
               if (typeof ack === 'function') ack({ ok: false, error: 'الرسالة فارغة أو نوع المرفق غير مدعوم' });
               return;
             }
@@ -1350,6 +1368,8 @@ io.on('connection', (socket) => {
                 type: data.type,
                 text,
                 image,
+                gifUrl,
+                gifSlug,
                 audio,
                 sender: senderName,
                 senderId: socket.data.citizen || socket.id,
@@ -1361,7 +1381,7 @@ io.on('connection', (socket) => {
             if (data.type === 'shura') io.to('shura').emit('receive_message', savedMsg);
             else io.to('citizens').emit('receive_message', savedMsg);
 
-            sendChatPush({ sender: senderName, text, image: image || (audio ? 'audio' : ''), chatType: data.type }).catch(err => console.error('[FCM] chat:', err));
+            sendChatPush({ sender: senderName, text, image: image || (audio ? 'audio' : (gifUrl ? 'GIF' : '')), chatType: data.type }).catch(err => console.error('[FCM] chat:', err));
             if (typeof ack === 'function') ack({ ok: true, messageId: String(savedMsg._id) });
         } catch (err) {
             console.error("خطأ في حفظ أو إرسال الرسالة:", err);
