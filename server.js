@@ -553,7 +553,7 @@ io.on('connection', (socket) => {
     const user=citizenOf(socket);
     if(!user||!validCitizen(user))return typeof ack==='function'&&ack({ok:false,error:'سجّل الدخول كمواطن أولاً'});
     const avatar=typeof payload?.avatar==='string'?payload.avatar:'';
-    if(avatar && (!/^data:image\/webp;base64,/.test(avatar)||avatar.length>850000))return typeof ack==='function'&&ack({ok:false,error:'الصورة غير صالحة أو حجمها كبير'});
+    if(avatar && (!/^data:image\/(webp|jpeg);base64,/.test(avatar)||avatar.length>850000))return typeof ack==='function'&&ack({ok:false,error:'الصورة غير صالحة أو حجمها كبير'});
     try { await CitizenProfile.findOneAndUpdate({user},{user,avatar,updatedAt:new Date()},{upsert:true,new:true}); io.emit('profile_updated',{user,avatar}); if(typeof ack==='function')ack({ok:true}); }
     catch(err){console.error('[Profiles] update:',err);if(typeof ack==='function')ack({ok:false,error:'تعذر حفظ الصورة الشخصية'});}
   });
