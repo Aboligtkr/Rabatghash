@@ -441,11 +441,11 @@
         <button onclick="reactToSelectedMessage('❤️')">❤️</button><button onclick="reactToSelectedMessage('😂')">😂</button><button onclick="reactToSelectedMessage('😮')">😮</button><button onclick="reactToSelectedMessage('😢')">😢</button><button onclick="reactToSelectedMessage('👍')">👍</button><button onclick="reactToSelectedMessage('🔥')">🔥</button>
       </div>
       <div id="selected-reaction-details" data-no-icon class="selected-reaction-details" aria-live="polite"></div>
-      <button class="message-action-item" onclick="showSelectedMessageSeen()">👁️ <span>من شاهد الرسالة؟</span></button>
-      <button class="message-action-item" onclick="replyToSelectedMessage()">↩️ <span>الرد على الرسالة</span></button>
-      <button class="message-action-item" onclick="copySelectedMessage()">⧉ <span>نسخ النص</span></button>
-      <button class="message-action-item" id="edit-message-action" onclick="editSelectedMessage()">✏️ <span>تعديل الرسالة</span></button>
-      <button class="message-action-item" id="delete-message-action" onclick="deleteSelectedMessage()" style="color:#dc2626;display:none">🗑️ <span>حذف الرسالة</span></button>
+      <button class="message-action-item" onclick="showSelectedMessageSeen()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>من شاهد الرسالة؟</span></button>
+      <button class="message-action-item" onclick="replyToSelectedMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h9a7 7 0 0 1 7 7"/></svg><span>الرد على الرسالة</span></button>
+      <button class="message-action-item" onclick="copySelectedMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>نسخ النص</span></button>
+      <button class="message-action-item" id="edit-message-action" onclick="editSelectedMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>تعديل الرسالة</span></button>
+      <button class="message-action-item" id="delete-message-action" onclick="deleteSelectedMessage()" style="color:#dc2626;display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg><span>حذف الرسالة</span></button>
     </div>
   </div>
 
@@ -2514,7 +2514,7 @@ socket.on('user_stop_typing', data => { if(!data?.type)return;const set=typingUs
       if (popup && !popup.classList.contains('open')) popup.dataset.armed = '';
       popup?.classList.add('open');
       if (sheet) {
-        const w = Math.min(330, window.innerWidth - 16), h = sheet.offsetHeight || 130;
+        const w = sheet.offsetWidth || 270, h = sheet.offsetHeight || 130;
         const left = Math.max(8, Math.min((x ?? window.innerWidth/2) - w/2, window.innerWidth - w - 8));
         const top = Math.max(8, Math.min((y ?? window.innerHeight/2) - h - 10, window.innerHeight - h - 8));
         sheet.style.left = left + 'px'; sheet.style.top = top + 'px';
