@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo/logo.png">
   <script src="assets/vendor/socket.io.min.js"></script>
   <script>window.io||document.write('<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"><\/script>');</script>
-  <script>window.io||document.write('<script src="https://rabatghash.onrender.com/socket.io/socket.io.js"><\/script>');</script>
+  <script>window.io||document.write('<script src="http://cz-prg03.altare.global:25348/socket.io/socket.io.js"><\/script>');</script>
   <script>
   /* إذا تعذر تحميل مكتبة socket.io (جهاز بدون اتصال) يعمل التطبيق بوضع غير متصل بدل أن ينكسر */
   (function(){
@@ -43,6 +43,15 @@
   r.classList.toggle('light-mode',m==='light');
   r.classList.toggle('theme-oled',m==='oled');
   r.classList.toggle('theme-navy',m==='navy');
+  var scales=[.88,.94,1,1.1,1.2];
+  window.rgApplyLook=function(){
+    var step=2,accent='blue';
+    try{var s=localStorage.getItem('font_step');if(s!==null&&scales[+s])step=+s;accent=localStorage.getItem('accent_color')||'blue';}catch(e){}
+    r.style.setProperty('--fs',scales[step]);
+    if(/^(yellow|pink|purple|orange|green)$/.test(accent))r.setAttribute('data-accent',accent);else{r.removeAttribute('data-accent');accent='blue';}
+    return{step:step,accent:accent};
+  };
+  window.rgApplyLook();
   /* ارتفاع ثابت لواجهة الدخول: لا يتغير عند ظهور لوحة المفاتيح، فقط عند تدوير الجهاز أو تغيير العرض */
   var w=0;
   function size(){if(innerWidth!==w){w=innerWidth;r.style.setProperty('--login-h',innerHeight+'px');}}
@@ -291,16 +300,10 @@
               <div><h4 id="language-setting-title">لغة التطبيق: العربية</h4><p id="language-setting-desc">التبديل بين العربية والإنجليزية</p></div>
             </div>
           </div>
-          <div class="service-card" id="system-theme-card" role="button" tabindex="0" onclick="useSystemTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useSystemTheme();}">
+          <div class="service-card" id="appearance-card" role="button" tabindex="0" onclick="openFullscreenModal('appearance-modal')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFullscreenModal('appearance-modal');}">
             <div class="service-header">
-              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></div>
-              <div><h4 id="system-theme-title">تلقائي حسب الجهاز</h4><p id="system-theme-desc">اتباع الوضع الفاتح أو الداكن في إعدادات جهازك</p></div>
-            </div>
-          </div>
-          <div class="service-card" id="cycle-theme-card" role="button" tabindex="0" onclick="toggleDarkMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDarkMode();}">
-            <div class="service-header">
-              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/></svg></div>
-              <div><h4 id="cycle-theme-title">تغيير المظهر</h4><p id="cycle-theme-desc">المظهر الحالي: تلقائي حسب الجهاز — اضغط للتغيير</p></div>
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2.2-.5-1.3.2-2.3 1.5-2.3h2.500A3.500 3.500 0 0 0 21 13c0-5.500-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.500" r="1"/><circle cx="15.500" cy="8.500" r="1"/></svg></div>
+              <div><h4>العرض</h4><p>حجم الخط واللون والثيم</p></div>
             </div>
           </div>
           <div role="button" tabindex="0" class="service-card citizen-only" id="enable-web-push-btn" onclick="enableBrowserPush()" style="display:none">
@@ -354,7 +357,7 @@
       <div id="citizens-list"></div>
       <div id="profile-detail-card" class="profile-modal-card">
         <h4 id="prof-name" style="color:var(--primary); font-weight:800;">اسم العضو</h4>
-        <p id="prof-title" style="font-size:12px; font-weight:700; color:var(--text-muted); margin-top:3px;">المنصب</p>
+        <p id="prof-title" style="font-size:calc(12px * var(--fs,1)); font-weight:700; color:var(--text-muted); margin-top:3px;">المنصب</p>
         
         <div class="profile-info-grid">
           <div><strong>الأصل:</strong> <span id="prof-origin"></span></div>
@@ -363,11 +366,11 @@
           <div><strong>السمعة:</strong> <span id="prof-rep"></span></div>
         </div>
 
-        <p style="font-size:11px; color:var(--text-muted); font-weight:700; margin-bottom:4px;">الأوسمة والانجازات:</p>
+        <p style="font-size:calc(11px * var(--fs,1)); color:var(--text-muted); font-weight:700; margin-bottom:4px;">الأوسمة والانجازات:</p>
         <div id="prof-badges" style="margin-bottom:8px;"></div>
 
-        <p style="font-size:11px; color:var(--text-muted); font-weight:700; margin-bottom:4px;">السيرة التاريخية داخل المملكة:</p>
-        <p id="prof-bio" style="font-size:12px; line-height:1.5; background:var(--primary-light); padding:10px; border-radius:8px; color:var(--primary); font-weight:600;"></p>
+        <p style="font-size:calc(11px * var(--fs,1)); color:var(--text-muted); font-weight:700; margin-bottom:4px;">السيرة التاريخية داخل المملكة:</p>
+        <p id="prof-bio" style="font-size:calc(12px * var(--fs,1)); line-height:1.5; background:var(--primary-light); padding:10px; border-radius:8px; color:var(--primary); font-weight:600;"></p>
       </div>
     </div>
   </div>
@@ -388,6 +391,38 @@
     <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2>الشكاوى والمقترحات</h2><p>رأيك يصل إلى إدارة المملكة مباشرة</p></div></div><div class="sv-card"><div class="sv-field"><label>نوع الرسالة</label><div class="sv-seg"><label><input type="radio" name="complaint-kind" value="شكوى" checked><span>شكوى</span></label><label><input type="radio" name="complaint-kind" value="اقتراح"><span>اقتراح</span></label></div></div><div class="sv-field"><label>التفاصيل</label><textarea id="complaint-text" maxlength="1000" placeholder="اكتب التفاصيل هنا..."></textarea></div><button type="button" class="sv-btn" onclick="sendComplaintEmail()">إرسال الرسالة</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
 
+  <div id="appearance-modal" class="fullscreen-modal">
+    <div class="modal-header">
+      <h3>العرض</h3>
+      <button type="button" onclick="closeFullscreenModal('appearance-modal')" class="rg-x" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body sv-body">
+      <section class="sv-card ap-section">
+        <h4>حجم الخط</h4>
+        <article class="ap-preview"><img src="assets/logo/logo.png" alt=""><div><p class="ap-who"><strong>المملكة</strong> <small>@kingdom · 10m</small></p><p class="ap-text">هكذا ستظهر المنشورات والرسائل في التطبيق. حرّك الشريط لتختار الحجم المريح لك، مع <span>@المملكة</span>.</p><div class="ap-actions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.500-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.500 12 20 12 20Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 14v6h14v-6"/></svg></div></div></article>
+        <div class="ap-slider" dir="ltr"><span class="ap-a-small" aria-hidden="true">Aa</span><input type="range" id="ap-font-range" min="0" max="4" step="1" value="2" aria-label="حجم الخط" oninput="setFontStep(this.value)"><span class="ap-a-big" aria-hidden="true">Aa</span></div>
+      </section>
+      <section class="sv-card ap-section">
+        <h4>اللون</h4>
+        <div class="ap-colors" role="radiogroup" aria-label="اللون"><button type="button" class="ap-color" role="radio" data-accent-choice="blue" style="--swatch:#668ba5" aria-label="أزرق" onclick="setAccent('blue')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="yellow" style="--swatch:#ffd400" aria-label="أصفر" onclick="setAccent('yellow')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="pink" style="--swatch:#f91880" aria-label="وردي" onclick="setAccent('pink')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="purple" style="--swatch:#7856ff" aria-label="بنفسجي" onclick="setAccent('purple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="orange" style="--swatch:#ff7a00" aria-label="برتقالي" onclick="setAccent('orange')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="green" style="--swatch:#00ba7c" aria-label="أخضر" onclick="setAccent('green')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button></div>
+      </section>
+      <section class="ap-themes">
+        <h4>الثيم</h4>
+          <div class="service-card" id="system-theme-card" role="button" tabindex="0" onclick="useSystemTheme()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();useSystemTheme();}">
+            <div class="service-header">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></div>
+              <div><h4 id="system-theme-title">تلقائي حسب الجهاز</h4><p id="system-theme-desc">اتباع الوضع الفاتح أو الداكن في إعدادات جهازك</p></div>
+            </div>
+          </div>
+          <div class="service-card" id="cycle-theme-card" role="button" tabindex="0" onclick="toggleDarkMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDarkMode();}">
+            <div class="service-header">
+              <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/><path d="M16 3v4m-2-2h4"/></svg></div>
+              <div><h4 id="cycle-theme-title">تغيير المظهر</h4><p id="cycle-theme-desc">المظهر الحالي: تلقائي حسب الجهاز — اضغط للتغيير</p></div>
+            </div>
+          </div>
+      </section>
+    </div>
+  </div>
   <div id="social-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>🌐 حسابات المملكة الربطخشاوية</h3>
@@ -405,15 +440,23 @@
   </div>
 
   <div id="private-chat-modal" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button onclick="closePrivateChat()" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><span class="chat-top-logo" id="private-chat-avatar" aria-hidden="true"></span></div>
+    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closePrivateChat()" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="chat-top-center"><span class="chat-top-logo" id="private-chat-avatar" aria-hidden="true"></span><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div></div><button type="button" class="chat-mute-btn" data-scope="private" onclick="toggleChatMute('private')"></button></div>
     <div id="private-chat-box" class="chat-box-body" aria-live="polite"></div>
     <div id="private-editing-hint" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="private-reply-preview" class="chat-reply-preview" hidden></div>
     <div id="typing-indicator-private" class="typing-indicator-bar"></div>
-    <div class="chat-footer"><button type="button" class="chat-gif-btn" onclick="openKlipyPicker('private')" title="إرسال GIF">GIF</button><label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><input type="file" accept="image/*" style="display:none" onchange="sendPrivateImage(event)"></label><input type="text" id="private-chat-input" placeholder="اكتب رسالة خاصة…" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button></div>
+    <div class="chat-footer">
+      <button type="button" class="chat-plus-btn" aria-label="إرفاق" aria-expanded="false" onclick="toggleAttachMenu(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="chat-attach-menu" hidden>
+        <button type="button" class="attach-item" onclick="closeAttachMenus();openKlipyPicker('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 10H8a1.5 1.5 0 0 0-1.500 1.500v1A1.500 1.500 0 0 0 8 14h2v-2M13.500 10v4M17.500 10H16v4m0-2h1.200"/></svg><span>GIF</span></button>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500z"/><circle cx="12" cy="13" r="3.5"/></svg><span>الكاميرا</span><input type="file" accept="image/*" capture="environment" hidden onchange="closeAttachMenus();sendPrivateImage(event)"></label>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg><span>الصور</span><input type="file" accept="image/*" hidden onchange="closeAttachMenus();sendPrivateImage(event)"></label>
+      </div>
+      <div class="chat-input-pill"><input type="text" id="private-chat-input" placeholder="رسالة" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
+    </div>
   </div>
   <div id="chat-modal-public" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button onclick="closeChat('public')" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong>الدردشة العامة</strong><small>مجتمع المملكة الربطخشاوية</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
+    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closeChat('public')" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="chat-top-center"><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"><div class="chat-top-title"><strong>الدردشة العامة</strong><small>مجتمع المملكة الربطخشاوية</small></div></div><button type="button" class="chat-mute-btn" data-scope="public" onclick="toggleChatMute('public')"></button></div>
 
     <div id="chat-box-public" class="chat-box-body">
       <div class="chat-msg"><b>النظام:</b> أهلاً بك في الدردشة العامة للمملكة 👑</div>
@@ -422,18 +465,18 @@
     <div id="editing-hint-public" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-public" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
-      <button type="button" class="chat-gif-btn" onclick="openKlipyPicker('public')" title="إرسال GIF">GIF</button>
-      <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-        <input type="file" accept="image/*" style="display:none;" onchange="sendImage(event, 'public')">
-      </label>
-      <input type="text" id="chat-input-public" placeholder="اكتب رسالتك هنا…" onkeypress="handleKeyPress(event, 'public')">
-      <span id="public-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('public')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendMessage('public')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button>
+      <button type="button" class="chat-plus-btn" aria-label="إرفاق" aria-expanded="false" onclick="toggleAttachMenu(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="chat-attach-menu" hidden>
+        <button type="button" class="attach-item" onclick="closeAttachMenus();openKlipyPicker('public')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 10H8a1.5 1.5 0 0 0-1.500 1.500v1A1.500 1.500 0 0 0 8 14h2v-2M13.500 10v4M17.500 10H16v4m0-2h1.200"/></svg><span>GIF</span></button>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500z"/><circle cx="12" cy="13" r="3.5"/></svg><span>الكاميرا</span><input type="file" accept="image/*" capture="environment" hidden onchange="closeAttachMenus();sendImage(event, 'public')"></label>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg><span>الصور</span><input type="file" accept="image/*" hidden onchange="closeAttachMenus();sendImage(event, 'public')"></label>
+      </div>
+      <div class="chat-input-pill"><input type="text" id="chat-input-public" placeholder="رسالة" onkeypress="handleKeyPress(event, 'public')"><span id="public-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('public')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendMessage('public')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
     </div>
   </div>
 
   <div id="chat-modal-shura" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button onclick="closeChat('shura')" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong>مجلس الشورى</strong><small>المحادثة الخاصة بالأعضاء</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
+    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closeChat('shura')" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><div class="chat-top-center"><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"><div class="chat-top-title"><strong>مجلس الشورى</strong><small>المحادثة الخاصة بالأعضاء</small></div></div><button type="button" class="chat-mute-btn" data-scope="shura" onclick="toggleChatMute('shura')"></button></div>
 
     <div id="chat-box-shura" class="chat-box-body">
       <div class="chat-msg"><b>النظام:</b> مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️</div>
@@ -442,13 +485,13 @@
     <div id="editing-hint-shura" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="reply-preview-shura" class="chat-reply-preview" hidden></div>
     <div class="chat-footer">
-      <button type="button" class="chat-gif-btn" onclick="openKlipyPicker('shura')" title="إرسال GIF">GIF</button>
-      <label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
-        <input type="file" accept="image/*" style="display:none;" onchange="sendImage(event, 'shura')">
-      </label>
-      <input type="text" id="chat-input-shura" placeholder="اكتب رسالتك لأعضاء المجلس..." onkeypress="handleKeyPress(event, 'shura')">
-      <span id="shura-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('shura')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" style="background-color: var(--primary);" aria-label="إرسال" title="إرسال" onclick="sendMessage('shura')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button>
+      <button type="button" class="chat-plus-btn" aria-label="إرفاق" aria-expanded="false" onclick="toggleAttachMenu(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <div class="chat-attach-menu" hidden>
+        <button type="button" class="attach-item" onclick="closeAttachMenus();openKlipyPicker('shura')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M10 10H8a1.5 1.5 0 0 0-1.500 1.500v1A1.500 1.500 0 0 0 8 14h2v-2M13.500 10v4M17.500 10H16v4m0-2h1.200"/></svg><span>GIF</span></button>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h-4L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500z"/><circle cx="12" cy="13" r="3.5"/></svg><span>الكاميرا</span><input type="file" accept="image/*" capture="environment" hidden onchange="closeAttachMenus();sendImage(event, 'shura')"></label>
+        <label class="attach-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-5-5L5 21"/></svg><span>الصور</span><input type="file" accept="image/*" hidden onchange="closeAttachMenus();sendImage(event, 'shura')"></label>
+      </div>
+      <div class="chat-input-pill"><input type="text" id="chat-input-shura" placeholder="رسالة" onkeypress="handleKeyPress(event, 'shura')"><span id="shura-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('shura')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendMessage('shura')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button></div>
     </div>
   </div>
 
@@ -1258,11 +1301,11 @@ localStorage.removeItem('rg_dm_token');
         const title = citizenText(c.title);
         div.innerHTML = `
           <div>
-            <strong style="color:var(--text-main); font-size:14px;">${name}</strong>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">${title} (${en ? 'Reputation:' : 'السمعة:'} <span>${c.rep}</span>)</div>
+            <strong style="color:var(--text-main); font-size:calc(14px * var(--fs,1));">${name}</strong>
+            <div style="font-size:calc(12px * var(--fs,1)); color:var(--text-muted); margin-top:3px;">${title} (${en ? 'Reputation:' : 'السمعة:'} <span>${c.rep}</span>)</div>
           </div>
           <div>
-            <button class="logout-btn" style="background:var(--primary-light); color:var(--primary); padding:6px 14px; font-size:12px;" onclick="viewProfile('${key}')">${en ? 'View profile 📜' : 'عرض السيرة 📜'}</button>
+            <button class="logout-btn" style="background:var(--primary-light); color:var(--primary); padding:6px 14px; font-size:calc(12px * var(--fs,1));" onclick="viewProfile('${key}')">${en ? 'View profile 📜' : 'عرض السيرة 📜'}</button>
           </div>`;
         listContainer.appendChild(div);
       }
@@ -1335,9 +1378,9 @@ localStorage.removeItem('rg_dm_token');
       const card = document.createElement('div');
       card.style.cssText = 'width:min(100%,420px);padding:28px 22px;border:1px solid var(--border-color,#ffffff22);border-radius:24px;background:var(--card-bg,#172333);color:var(--text-main,#fff);text-align:center;box-shadow:0 24px 80px #0009;';
       const h = document.createElement('h2'); h.textContent = title;
-      h.style.cssText = 'font-size:clamp(22px,5vw,30px);margin:0 0 12px;font-weight:900;';
+      h.style.cssText = 'font-size:calc(clamp(22px,5vw,30px) * var(--fs,1));margin:0 0 12px;font-weight:900;';
       const p = document.createElement('p'); p.textContent = message;
-      p.style.cssText = 'font-size:15px;line-height:1.8;color:var(--text-muted,#b8c4d0);margin:0 0 22px;';
+      p.style.cssText = 'font-size:calc(15px * var(--fs,1));line-height:1.8;color:var(--text-muted,#b8c4d0);margin:0 0 22px;';
       const actions = document.createElement('div');
       actions.style.cssText = 'display:flex;gap:10px;justify-content:center;flex-wrap:wrap;';
       const replay = document.createElement('button');
@@ -1916,7 +1959,9 @@ localStorage.removeItem('rg_dm_token');
   </script>
 
   <script>
-    const RG_API_BASE = "https://rabatghash.onrender.com";
+    // من المتصفح: نفس السيرفر اللي فتح الصفحة. من التطبيق المثبت: سيرفر Altare.
+    const RG_API_BASE = /^https?:$/.test(location.protocol) && !['localhost','127.0.0.1'].includes(location.hostname)
+      ? location.origin : "http://cz-prg03.altare.global:25348";
     const socket = io(RG_API_BASE, {
       // يرسل رمز الجلسة مع كل اتصال حتى يعرف السيرفر المستخدم قبل أي رسالة أو منشور.
       auth: cb => cb({ token: localStorage.getItem('rg_dm_token') || '' }),
@@ -2170,129 +2215,148 @@ localStorage.removeItem('rg_dm_token');
       });
     }
 
-    // تسجيل الرسائل الصوتية يعمل عبر MediaRecorder في المتصفحات الحديثة.
-   let pendingVoiceBlob = null;
-let activeVoiceRecorder = null;
-let activeVoiceStream = null;
-let activeVoiceScope = null;
+    // تسجيل الرسائل الصوتية: تسجيل ← إيقاف ← معاينة ← إرسال
+let voiceSession = null;
+const VOICE_BARS = 34;
+const VOICE_ICONS = {
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/></svg>',
+  send: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg>'
+};
+const voiceFooter = scope => document.querySelector(`#${scope === 'private' ? 'private-chat-modal' : `chat-modal-${scope}`} .chat-footer`);
+const voiceClock = sec => { const s = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+let voiceStarting = false;
 
 async function toggleVoiceRecording(scope) {
-  if (activeVoiceRecorder && activeVoiceScope === scope) {
-    activeVoiceRecorder.stop(); 
+  if (voiceSession || voiceStarting) return;
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+    showAppNotice('تسجيل الصوت غير مدعوم في هذا المتصفح.');
     return;
   }
-  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { 
-    showAppNotice('تسجيل الصوت غير مدعوم في هذا المتصفح.'); 
-    return; 
-  }
-  
+  voiceStarting = true;
+  let stream;
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const footer = voiceFooter(scope);
+    if (!footer || !footer.closest('.fullscreen-modal.open')) { stream.getTracks().forEach(t => t.stop()); return; }
     const mime = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported?.(t)) || '';
     const recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-    const chunks = [];
-    
-    activeVoiceRecorder = recorder; 
-    activeVoiceStream = stream; 
-    activeVoiceScope = scope;
-    
-    const voiceBtn = document.querySelector(`#${scope === 'private' ? 'private-chat-modal' : `chat-modal-${scope}`} .chat-voice-btn`);
-    const label = document.getElementById(`${scope}-recording-label`);
-    voiceBtn?.classList.add('is-recording'); 
-    if (label) label.classList.add('active');
+    const bar = document.createElement('div');
+    bar.className = 'voice-bar is-recording';
+    bar.dir = 'ltr';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'التسجيل الصوتي');
+    bar.innerHTML = `<button type="button" class="voice-trash" aria-label="حذف التسجيل">${VOICE_ICONS.trash}</button>
+      <div class="voice-pill"><button type="button" class="voice-toggle" aria-label="إيقاف التسجيل">${VOICE_ICONS.stop}</button>
+      <div class="voice-dots" aria-hidden="true">${'<i></i>'.repeat(VOICE_BARS)}</div><span class="voice-time">0:00</span>
+      <button type="button" class="voice-send" aria-label="إرسال التسجيل">${VOICE_ICONS.send}</button></div>`;
+    const s = voiceSession = { scope, bar, recorder, stream, chunks: [], levels: [], started: Date.now(), seconds: 0, audio: null, url: '', blob: null, sendWhenReady: false };
+    const dots = [...bar.querySelectorAll('.voice-dots i')];
+    const toggle = bar.querySelector('.voice-toggle');
+    const time = bar.querySelector('.voice-time');
+    footer.appendChild(bar);
+    footer.classList.add('is-voice');
 
-    recorder.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+    // موجة حية من مستوى الميكروفون
+    let analyser = null, samples = null;
+    try {
+      s.context = new (window.AudioContext || window.webkitAudioContext)();
+      s.context.resume?.();
+      analyser = s.context.createAnalyser();
+      analyser.fftSize = 512;
+      s.context.createMediaStreamSource(stream).connect(analyser);
+      samples = new Uint8Array(analyser.fftSize);
+    } catch (_) {}
+    s.timer = setInterval(() => {
+      s.seconds = (Date.now() - s.started) / 1000;
+      time.textContent = voiceClock(s.seconds);
+      let level = 0;
+      if (analyser) {
+        analyser.getByteTimeDomainData(samples);
+        level = Math.min(1, Math.sqrt(samples.reduce((sum, v) => sum + ((v - 128) / 128) ** 2, 0) / samples.length) * 5);
+      }
+      s.levels.push(level);
+      const recent = s.levels.slice(-VOICE_BARS);
+      dots.forEach((dot, i) => { dot.style.height = `${3 + (recent[i - (VOICE_BARS - recent.length)] || 0) * 19}px`; });
+    }, 100);
+
+    recorder.ondataavailable = e => { if (e.data?.size) s.chunks.push(e.data); };
     recorder.onstop = () => {
-      try { activeVoiceStream?.getTracks().forEach(t => t.stop()); } catch(_){}
-      voiceBtn?.classList.remove('is-recording');
-      if (label) label.classList.remove('active');
-      
-      pendingVoiceBlob = new Blob(chunks, { type: (recorder.mimeType || 'audio/webm').split(';')[0] });
-      showVoicePreviewUI(scope, pendingVoiceBlob);
-      
-      activeVoiceRecorder = null; 
-      activeVoiceStream = null; 
-      activeVoiceScope = null;
+      clearInterval(s.timer);
+      s.stream.getTracks().forEach(t => t.stop());
+      s.context?.close?.().catch(() => {});
+      if (voiceSession !== s) return;
+      s.blob = new Blob(s.chunks, { type: (recorder.mimeType || 'audio/webm').split(';')[0] });
+      if (s.sendWhenReady) { deliverVoice(s); return; }
+      s.url = URL.createObjectURL(s.blob);
+      s.audio = new Audio(s.url);
+      bar.classList.remove('is-recording');
+      dots.forEach(dot => { dot.style.height = ''; });
+      const paint = () => {
+        const playing = !s.audio.paused;
+        toggle.innerHTML = playing ? VOICE_ICONS.pause : VOICE_ICONS.play;
+        toggle.setAttribute('aria-label', playing ? 'إيقاف مؤقت' : 'معاينة التسجيل');
+        const ratio = s.seconds ? s.audio.currentTime / s.seconds : 0;
+        dots.forEach((dot, i) => dot.classList.toggle('played', ratio > 0 && i / VOICE_BARS <= ratio));
+        time.textContent = voiceClock(playing || s.audio.currentTime ? s.audio.currentTime : s.seconds);
+      };
+      ['play', 'pause', 'timeupdate'].forEach(ev => s.audio.addEventListener(ev, paint));
+      s.audio.addEventListener('ended', () => { s.audio.currentTime = 0; paint(); });
+      paint();
     };
 
+    toggle.onclick = () => {
+      if (recorder.state === 'recording') recorder.stop();
+      else if (s.audio) s.audio.paused ? s.audio.play().catch(() => {}) : s.audio.pause();
+    };
+    bar.querySelector('.voice-trash').onclick = () => discardVoice();
+    bar.querySelector('.voice-send').onclick = () => {
+      if (recorder.state === 'recording') { s.sendWhenReady = true; recorder.stop(); }
+      else if (s.blob) deliverVoice(s);
+    };
     recorder.start(250);
   } catch (err) {
+    stream?.getTracks().forEach(t => t.stop());
+    discardVoice();
     showAppNotice('تعذر الوصول إلى الميكروفون. تحقق من أذونات الموقع.');
+  } finally {
+    voiceStarting = false;
   }
 }
 
-function showVoicePreviewUI(scope, blob) {
-  const footer = document.querySelector(`#${scope === 'private' ? 'private-chat-modal' : `chat-modal-${scope}`} .chat-footer`);
-  if (!footer) return;
-
-  const audioUrl = URL.createObjectURL(blob);
-  footer.dataset.originalHTML = footer.innerHTML;
-  const playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5c0-.7.8-1.1 1.4-.8l9 5.2a1.2 1.2 0 0 1 0 2.1l-9 5.2c-.6.4-1.4-.1-1.4-.8z" fill="currentColor"/></svg>';
-  const pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5A1.5 1.5 0 0 1 8.5 4h.3A1.5 1.5 0 0 1 10.3 5.5v13A1.5 1.5 0 0 1 8.8 20h-.3A1.5 1.5 0 0 1 7 18.5zm6.7 0A1.5 1.5 0 0 1 15.2 4h.3A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-.3a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor"/></svg>';
-  const cancelIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const sendIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Z M12 13l8-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  footer.innerHTML = `
-    <div class="voice-preview-bar" role="group" aria-label="معاينة التسجيل الصوتي">
-      <button type="button" class="voice-action-btn voice-preview-play" onclick="toggleVoicePreview(this)" title="تشغيل التسجيل" aria-label="تشغيل التسجيل">${playIcon}</button>
-      <div class="voice-wave" aria-hidden="true">${[10,17,25,32,23,16,12,19,29,37,26,18,13,22,34,27,17,11,20,31,38,25,16,12,22,30,19,13].map(h=>`<i style="--bar-height:${h}px"></i>`).join('')}</div>
-      <span class="voice-preview-time">0:00</span>
-      <button type="button" class="voice-action-btn voice-preview-cancel" onclick="discardVoicePreview('${scope}')" title="إلغاء التسجيل" aria-label="إلغاء التسجيل">${cancelIcon}</button>
-      <button type="button" class="voice-action-btn voice-preview-send" onclick="confirmSendVoice('${scope}')" title="إرسال التسجيل" aria-label="إرسال التسجيل">${sendIcon}</button>
-      <audio hidden preload="metadata" src="${audioUrl}"></audio>
-    </div>
-  `;
-
-  const bar = footer.querySelector('.voice-preview-bar');
-  const audio = bar?.querySelector('audio');
-  const button = bar?.querySelector('.voice-preview-play');
-  const time = bar?.querySelector('.voice-preview-time');
-  const wave = bar?.querySelector('.voice-wave');
-  if (!audio || !button || !time || !wave) return;
-  const formatTime = value => {
-    const seconds = Number(value);
-    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-    const safe = Math.floor(seconds);
-    return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
-  };
-  const finiteDuration = () => Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
-  const update = () => {
-    time.textContent = formatTime(audio.currentTime);
-    const duration = finiteDuration();
-    const ratio = duration ? Math.max(0, Math.min(1, audio.currentTime / duration)) : 0;
-    Array.from(wave.children).forEach((item, index) => item.classList.toggle('played', index / Math.max(1, wave.children.length) <= ratio));
-  };
-  audio.addEventListener('loadedmetadata', () => {
-    if (!audio.currentTime) time.textContent = formatTime(finiteDuration());
-  });
-  audio.addEventListener('durationchange', () => {
-    if (!audio.currentTime) time.textContent = formatTime(finiteDuration());
-  });
-  audio.addEventListener('timeupdate', update);
-  audio.addEventListener('play', () => { button.innerHTML = pauseIcon; button.setAttribute('aria-label', 'إيقاف مؤقت'); });
-  audio.addEventListener('pause', () => { button.innerHTML = playIcon; button.setAttribute('aria-label', 'تشغيل التسجيل'); });
-  audio.addEventListener('ended', () => {
-    button.innerHTML = playIcon;
-    button.setAttribute('aria-label', 'تشغيل التسجيل');
-    audio.currentTime = 0;
-    update();
-  });
-  wave.addEventListener('click', event => {
-    const duration = finiteDuration();
-    const rect = wave.getBoundingClientRect();
-    if (duration && rect.width) {
-      audio.currentTime = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * duration;
-      update();
-    }
-  });
+function discardVoice() {
+  const s = voiceSession;
+  if (!s) return;
+  voiceSession = null;
+  clearInterval(s.timer);
+  try { if (s.recorder.state !== 'inactive') s.recorder.stop(); } catch (_) {}
+  s.stream.getTracks().forEach(t => t.stop());
+  s.audio?.pause();
+  if (s.url) URL.revokeObjectURL(s.url);
+  const footer = s.bar.parentElement;
+  s.bar.classList.add('leaving');
+  s.bar.inert = true;
+  setTimeout(() => {
+    s.bar.remove();
+    if (!footer || footer.querySelector('.voice-bar')) return;
+    footer.classList.remove('is-voice');
+    footer.classList.add('voice-done');
+    setTimeout(() => footer.classList.remove('voice-done'), 300);
+  }, 180);
 }
 
-function toggleVoicePreview(button) {
-  const audio = button?.closest('.voice-preview-bar')?.querySelector('audio');
-  if (!audio) return;
-  if (audio.paused) audio.play().catch(() => {});
-  else audio.pause();
+function deliverVoice(s) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    if (voiceSession !== s) return;
+    sendVoiceMessage(s.scope, reader.result);
+    discardVoice();
+  };
+  reader.readAsDataURL(s.blob);
 }
+
 function sendVoiceMessage(scope, dataUrl) {
   if (!dataUrl || !socket?.connected) { showAppNotice('الاتصال بالسيرفر غير متاح حالياً.'); return; }
   if (scope === 'private') {
@@ -2306,30 +2370,6 @@ function sendVoiceMessage(scope, dataUrl) {
       if (!res?.ok) showAppNotice(res?.error || 'تعذر إرسال الرسالة الصوتية');
       else clearPendingReply(scope);
     });
-  }
-}
-
-function discardVoicePreview(scope) {
-  pendingVoiceBlob = null;
-  restoreChatFooter(scope);
-}
-
-function confirmSendVoice(scope) {
-  if (!pendingVoiceBlob) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    sendVoiceMessage(scope, reader.result);
-    pendingVoiceBlob = null;
-    restoreChatFooter(scope);
-  };
-  reader.readAsDataURL(pendingVoiceBlob);
-}
-
-function restoreChatFooter(scope) {
-  const footer = document.querySelector(`#${scope === 'private' ? 'private-chat-modal' : `chat-modal-${scope}`} .chat-footer`);
-  if (footer && footer.dataset.originalHTML) {
-    footer.innerHTML = footer.dataset.originalHTML;
-    delete footer.dataset.originalHTML;
   }
 }
 
@@ -2664,7 +2704,7 @@ function cancelChatEdit(type) {
   
   if (input) { 
     input.value = ''; 
-    input.placeholder = ctx.private ? 'اكتب رسالة خاصة…' : 'اكتب رسالتك هنا…'; 
+    input.placeholder = 'رسالة'; 
     const sendBtn = input.parentElement?.querySelector('button.btn'); 
     if (sendBtn && editingOriginalHTML[scope]) {
       sendBtn.innerHTML = editingOriginalHTML[scope];
@@ -2856,7 +2896,7 @@ function cancelChatEdit(type) {
       upsertChatCache(type, data);
       renderSingleMessage(data, type);
       if (data.sender !== currentUser && (document.getElementById(`chat-modal-${type}`)?.classList.contains('open'))) markChatRead(type,[data]);
-      if (data.sender !== currentUser) {
+      if (data.sender !== currentUser && !window.isChatMuted?.(type)) {
         try { const audio = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3'); audio.volume = .35; audio.play().catch(() => {}); } catch (_) {}
       }
     });
@@ -3758,6 +3798,8 @@ function buildCommunityPostCard(post) {
     article.appendChild(gif);
   }
 
+  if (post.poll?.options?.length > 1) article.appendChild(buildFeedPoll(post));
+
   const actions = feedElement('div', 'feed-post-actions');
   const likeBtn = feedElement('button', `feed-post-action${liked ? ' liked' : ''}`);
   likeBtn.type = 'button'; likeBtn.disabled = !isCitizenUser;
@@ -3960,17 +4002,19 @@ function publishCommunityPost() {
   const input = document.getElementById('feed-post-text');
   const text = String(input?.value || '').trim();
   const category = document.getElementById('feed-post-category')?.value || 'update';
+  const poll = window.getFeedPollDraft ? window.getFeedPollDraft() : null;
+  if (poll && (!text || poll.options.length < 2)) { showAppNotice('اكتب سؤال التصويت وخيارين على الأقل.'); return; }
   if (!text && !selectedFeedImage && !selectedFeedGif) { showAppNotice('اكتب نصاً أو أرفق صورة أو GIF قبل النشر.'); return; }
   const button = document.getElementById('feed-publish-btn');
   feedPublishInFlight = true;
   if (button) button.disabled = true;
-  feedSafeEmit('feed_create', { text, category, image: selectedFeedImage, gifUrl: selectedFeedGif?.url || '', gifSlug: selectedFeedGif?.slug || '' }, result => {
+  feedSafeEmit('feed_create', { text, category, image: selectedFeedImage, gifUrl: selectedFeedGif?.url || '', gifSlug: selectedFeedGif?.slug || '', poll }, result => {
     feedPublishInFlight = false;
     if (button) button.disabled = false;
     if (!result?.ok) { showAppNotice(result?.error || 'تعذر نشر المشاركة.'); return; }
     feedPublishNextAt = Date.now() + 12000;
     if (input) input.value = '';
-    removeFeedImage(); removeFeedGif();
+    removeFeedImage(); removeFeedGif(); window.resetFeedPoll?.();
     if (document.getElementById('feed-post-category')) document.getElementById('feed-post-category').value = 'update';
     const categoryControl=document.getElementById('feed-category-control');if(categoryControl)chooseRgValue('feed-post-category','feed-category-control','حديث المملكة','update');
     showAppNotice('تم نشر مشاركتك في المجتمع.');
@@ -4176,6 +4220,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     head.append(avatar(author),who(author));art.append(head);
     const t=translation(post);if(t)art.append(t);
     if(post.text)art.append(text('xd-text',post.text));
+    if(post.poll?.options?.length>1)art.append(buildFeedPoll(post));
     if(post.image||post.hasImage===true){const src=post.image||RG_API_BASE+'/api/feed/image/'+encodeURIComponent(id),img=el('img','xd-image');img.src=src;img.alt='';img.onerror=()=>img.hidden=true;img.onclick=()=>openFeedImage(src);art.append(img);}if(post.gifUrl){const gif=el('img','xd-image xd-gif');gif.src=post.gifUrl;gif.alt='GIF';gif.loading='lazy';gif.onerror=()=>gif.hidden=true;art.append(gif);}
     const d=new Date(post.createdAt||Date.now()), loc=appEnglish()?'en-GB':'ar';
     art.append(el('div','xd-date',d.toLocaleTimeString(appEnglish()?'en-US':'ar',{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString(loc)));
@@ -4227,6 +4272,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   window.addEventListener('popstate',()=>closeCommunityPostDetail());
   window.addEventListener('app-language-changed',()=>{if(cur){const p=find(cur.postId);if(p){cur.layer.replaceChildren();cur.main=null;render(p);}}});
   // X-like compact navigation while scrolling down the home timeline.
+  let scrollTick=false;
   function onScroll(){
     if(scrollTick)return;scrollTick=true;
     requestAnimationFrame(()=>{
@@ -4349,7 +4395,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   const $=id=>document.getElementById(id);
   // زر الكتابة العائم: خارج أي حاوية عشان يبقى ثابت بالشاشة فعلاً
   const fab=$('home-compose-fab');
-  if(fab){document.body.appendChild(fab);const sv=fab.querySelector('svg');if(sv)sv.innerHTML='<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>';}
+  if(fab){document.body.appendChild(fab);}
   // نافذة النشر بنمط تويتر: ✕ و"نشر" بالأعلى
   const modal=$('feed-compose-modal'),head=modal&&modal.querySelector('.feed-compose-header');
   const pub=$('feed-publish-btn'),ta=$('feed-post-text'),prev=$('feed-image-preview');
@@ -4474,6 +4520,174 @@ function selectKlipyGif(gif){
 }
 function removeFeedGif(){selectedFeedGif=null;const preview=document.getElementById('feed-gif-preview'),img=document.getElementById('feed-gif-preview-img');if(img)img.removeAttribute('src');if(preview)preview.hidden=true;}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('klipy-picker')?.classList.contains('open')){e.stopImmediatePropagation();closeKlipyPicker();}},true);
+</script>
+<script id="feed-poll">
+function buildFeedPoll(post){
+  const me=String(currentUser||'').toLowerCase(), options=post.poll.options, en=appEnglish();
+  const total=options.reduce((n,o)=>n+(o.votes?.length||0),0);
+  const left=new Date(post.poll.closesAt).getTime()-Date.now(), closed=left<=0;
+  const voted=options.findIndex(o=>(o.votes||[]).includes(me));
+  const results=closed||voted>=0||!isCitizenUser;
+  const box=feedElement('div','rg-poll'); box.setAttribute('data-no-translate',''); box.dir=en?'ltr':'rtl';
+  box.addEventListener('click',e=>e.stopPropagation());
+  options.forEach((o,i)=>{
+    const percent=total?Math.round((o.votes?.length||0)*100/total):0;
+    const row=feedElement('button','rg-poll-option'+(results?' result':'')+(i===voted?' mine':''));
+    row.type='button'; row.disabled=results;
+    row.appendChild(feedElement('span','',(i===voted?'✓ ':'')+o.text,true));
+    if(results){row.appendChild(feedElement('b','',percent+'%',true));row.style.setProperty('--p',percent+'%');}
+    row.addEventListener('click',()=>{
+      if(!requireFeedConnection())return;
+      feedSafeEmit('feed_poll_vote',{postId:String(post._id),optionIndex:i},r=>{if(!r?.ok)showAppNotice(r?.error||'تعذر تسجيل التصويت');});
+    });
+    box.appendChild(row);
+  });
+  const hours=Math.ceil(left/36e5);
+  const time=closed?(en?'Poll closed':'انتهى التصويت'):hours>24?(en?Math.ceil(hours/24)+'d left':'باقي '+Math.ceil(hours/24)+' يوم'):(en?hours+'h left':'باقي '+hours+' س');
+  box.appendChild(feedElement('small','rg-poll-meta',(en?total+' votes':total+' صوت')+' · '+time,true));
+  return box;
+}
+(function(){
+  const composer=document.getElementById('feed-composer'), head=document.querySelector('#feed-compose-modal .feed-compose-header');
+  const pub=document.getElementById('feed-publish-btn'), tools=composer?.querySelector('.feed-composer-tools'), bottom=composer?.querySelector('.feed-composer-bottom');
+  if(!composer||!head||!pub||!tools||!bottom)return;
+  head.appendChild(pub);
+  const title=head.querySelector('h3'); if(title)title.textContent='منشور جديد';
+  const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
+  const toggle=make('button','rg-poll-toggle'); toggle.type='button'; toggle.setAttribute('aria-label','إضافة تصويت');
+  toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
+  tools.appendChild(toggle);
+  const editor=make('div','rg-poll-editor'); editor.hidden=true;
+  const list=make('div','rg-poll-inputs'), add=make('button','rg-poll-add','+ أضف خيار'); add.type='button';
+  const days=make('select','rg-poll-days'); days.setAttribute('aria-label','مدة التصويت');
+  [[1,'يوم واحد'],[3,'3 أيام'],[7,'أسبوع']].forEach(([v,t])=>days.add(new Option(t,v)));
+  const remove=make('button','rg-poll-remove','إزالة التصويت'); remove.type='button';
+  const foot=make('div','rg-poll-foot'); foot.append(days,remove); editor.append(list,add,foot);
+  bottom.before(editor);
+  function addInput(){
+    if(list.children.length>=4)return;
+    const input=make('input'); input.type='text'; input.maxLength=60; input.dir='auto';
+    input.placeholder='الخيار '+(list.children.length+1); list.appendChild(input);
+    add.hidden=list.children.length>=4;
+  }
+  const media=[composer.querySelector('.feed-attach-btn'),composer.querySelector('.feed-gif-btn')];
+  window.resetFeedPoll=()=>{editor.hidden=true;list.replaceChildren();days.value='1';toggle.classList.remove('active');media.forEach(m=>m&&(m.hidden=false));};
+  window.toggleFeedPoll=()=>{
+    if(!editor.hidden){window.resetFeedPoll();return;}
+    removeFeedImage();removeFeedGif();media.forEach(m=>m&&(m.hidden=true));
+    editor.hidden=false;toggle.classList.add('active');addInput();addInput();
+  };
+  window.getFeedPollDraft=()=>editor.hidden?null:{options:[...list.children].map(i=>i.value.trim()).filter(Boolean),days:Number(days.value)};
+  toggle.addEventListener('click',window.toggleFeedPoll); add.addEventListener('click',addInput); remove.addEventListener('click',window.resetFeedPoll);
+  const chips=make('div','rg-chips'), select=document.getElementById('feed-post-category');
+  [...select.options].forEach(o=>{const c=make('button','',o.textContent);c.type='button';c.dataset.value=o.value;c.addEventListener('click',()=>{select.value=o.value;sync();});chips.appendChild(c);});
+  function sync(){chips.querySelectorAll('button').forEach(c=>c.classList.toggle('active',c.dataset.value===select.value));}
+  composer.querySelector('.feed-composer-top').after(chips); sync();
+  new MutationObserver(sync).observe(document.getElementById('feed-compose-modal'),{attributes:true,attributeFilter:['class']});
+})();
+Object.assign(APP_TRANSLATIONS,{'منشور جديد':'New post','+ أضف خيار':'+ Add option','إزالة التصويت':'Remove poll','إضافة تصويت':'Add poll','يوم واحد':'1 day','3 أيام':'3 days','أسبوع':'1 week','الخيار 1':'Option 1','الخيار 2':'Option 2','الخيار 3':'Option 3','الخيار 4':'Option 4','اكتب سؤال التصويت وخيارين على الأقل.':'Write a question and at least two options.'});
+if(appEnglish())translateAppTree(document.body,'en');
+</script>
+<script id="x-redesign-controller">
+(function(){
+  // قائمة + للمرفقات
+  const hideMenu=m=>{m.hidden=true;m.classList.remove('closing');};
+  window.closeAttachMenus=function(){
+    document.querySelectorAll('.chat-attach-menu:not([hidden]):not(.closing)').forEach(m=>{
+      m.classList.add('closing');m.closeTimer=setTimeout(()=>hideMenu(m),170);
+    });
+    document.querySelectorAll('.chat-plus-btn').forEach(b=>b.setAttribute('aria-expanded','false'));
+  };
+  window.toggleAttachMenu=function(button){
+    const menu=button.nextElementSibling, open=menu.hidden||menu.classList.contains('closing');
+    closeAttachMenus();
+    if(open){clearTimeout(menu.closeTimer);hideMenu(menu);menu.hidden=false;button.setAttribute('aria-expanded','true');}
+  };
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chat-attach-menu,.chat-plus-btn'))closeAttachMenus();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAttachMenus();});
+  // إلغاء التسجيل وإغلاق القائمة عند مغادرة المحادثة
+  const watch=new MutationObserver(()=>{
+    if(voiceSession&&!voiceSession.bar.closest('.fullscreen-modal.open'))discardVoice();
+    document.querySelectorAll('.chat-attach-menu:not([hidden])').forEach(m=>{if(!m.closest('.fullscreen-modal.open'))closeAttachMenus();});
+  });
+  document.querySelectorAll('#private-chat-modal,[id^="chat-modal-"]').forEach(m=>watch.observe(m,{attributes:true,attributeFilter:['class']}));
+
+  // تشغيل/إيقاف إشعارات كل محادثة (محفوظ على هذا الجهاز)
+  const BELL='<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9M10 21h4"/>';
+  const key=()=>'rg_muted_chats:'+String(currentUser||'');
+  const muted=()=>{try{return JSON.parse(localStorage.getItem(key())||'[]');}catch(e){return[];}};
+  const roomOf=scope=>scope==='private'?(privatePeer?'dm:'+[currentUser,privatePeer].sort().join(':'):''):scope;
+  window.isChatMuted=room=>muted().includes(room);
+  function paint(){
+    document.querySelectorAll('.chat-mute-btn').forEach(b=>{
+      const off=isChatMuted(roomOf(b.dataset.scope));
+      const label=off?'تشغيل إشعارات المحادثة':'إيقاف إشعارات المحادثة';
+      b.classList.toggle('is-muted',off);b.setAttribute('aria-pressed',String(off));
+      b.setAttribute('aria-label',label);b.title=label;
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+BELL+(off?'<path d="M3 3l18 18"/>':'')+'</svg>';
+    });
+  }
+  const save=list=>{try{localStorage.setItem(key(),JSON.stringify(list));}catch(e){}};
+  const setLocal=(room,off)=>{const list=muted().filter(x=>x!==room);save(off?[...list,room]:list);paint();};
+  function ring(scope){
+    const b=document.querySelector('.chat-mute-btn[data-scope="'+scope+'"]');if(!b)return;
+    b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');
+  }
+  const pending=new Set();
+  window.toggleChatMute=function(scope){
+    const room=roomOf(scope);if(!room||pending.has(room))return;
+    const off=!isChatMuted(room);
+    pending.add(room);setLocal(room,off);ring(scope);
+    const done=res=>{
+      if(!pending.delete(room))return;
+      clearTimeout(timer);
+      if(!res?.ok){setLocal(room,!off);showAppNotice(res?.error||'تعذر حفظ إعداد الإشعارات، تأكد من الاتصال.');}
+    };
+    const timer=setTimeout(()=>done(null),8000);
+    socket.emit('chat_mute_set',{room,muted:off},done);
+  };
+  // السيرفر هو المرجع: نجلب القائمة عند فتح أي محادثة وعند عودة الاتصال
+  function sync(){
+    if(!isCitizenUser||!socket.connected)return;
+    socket.emit('chat_mutes_fetch',{},res=>{if(res?.ok&&Array.isArray(res.rooms)){save(res.rooms);paint();}});
+  }
+  socket.on('connect',sync);
+  socket.on('chat_mute_changed',d=>{if(d?.room)setLocal(d.room,!!d.muted);});
+  document.querySelectorAll('#private-chat-modal,[id^="chat-modal-"]').forEach(m=>{
+    let wasOpen=false;
+    new MutationObserver(()=>{const open=m.classList.contains('open');if(open&&!wasOpen){paint();sync();}wasOpen=open;}).observe(m,{attributes:true,attributeFilter:['class']});
+  });
+  paint();
+  // إيموجي التفاعل: حركة ظهور للجديد أو المتغير فقط
+  const seen=new Map();
+  document.querySelectorAll('.chat-box-body').forEach(box=>new MutationObserver(records=>{
+    records.forEach(r=>r.addedNodes.forEach(node=>{
+      if(node.nodeType!==1)return;
+      node.querySelectorAll('.chat-message[data-message-id]').forEach(msg=>msg.querySelectorAll('.chat-reaction-chip').forEach(chip=>{
+        const id=msg.dataset.messageId+'|'+chip.firstChild.textContent, value=chip.textContent;
+        if(seen.get(id)!==value){chip.classList.add('is-new');seen.set(id,value);}
+      }));
+    }));
+  }).observe(box,{childList:true}));
+  if(typeof APP_TRANSLATIONS==='object')Object.assign(APP_TRANSLATIONS,{'رسالة':'Message','الكاميرا':'Camera','الصور':'Photos','إرفاق':'Attach'});
+  try{if(appEnglish())translateAppTree(document.body,'en');}catch(e){}
+})();
+</script>
+<script id="appearance-controller">
+(function(){
+  const range=document.getElementById('ap-font-range');
+  const save=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+  function paint(look){
+    range.value=look.step;range.style.setProperty('--fill-pos',(look.step/4*100)+'%');
+    document.querySelectorAll('.ap-color').forEach(b=>{const on=b.dataset.accentChoice===look.accent;b.classList.toggle('selected',on);b.setAttribute('aria-checked',String(on));});
+  }
+  // إذا تعذر الحفظ (التصفح الخاص) نطبق الاختيار مباشرة على الصفحة
+  window.setFontStep=v=>{save('font_step',v);const look=rgApplyLook();document.documentElement.style.setProperty('--fs',[.88,.94,1,1.1,1.2][v]);paint({step:+v,accent:look.accent});};
+  window.setAccent=k=>{save('accent_color',k);const look=rgApplyLook(),r=document.documentElement;k==='blue'?r.removeAttribute('data-accent'):r.setAttribute('data-accent',k);paint({step:look.step,accent:k});};
+  paint(rgApplyLook());
+  if(typeof APP_TRANSLATIONS==='object')Object.assign(APP_TRANSLATIONS,{'العرض':'Appearance','حجم الخط واللون والثيم':'Font size, color and theme','حجم الخط':'Font size','اللون':'Color','الثيم':'Theme','المملكة':'Kingdom','هكذا ستظهر المنشورات والرسائل في التطبيق. حرّك الشريط لتختار الحجم المريح لك، مع':'This is how posts and messages will look in the app. Move the slider to pick a comfortable size, with','@المملكة':'@Kingdom','أزرق':'Blue','أصفر':'Yellow','وردي':'Pink','بنفسجي':'Purple','برتقالي':'Orange','أخضر':'Green'});
+  try{if(appEnglish())translateAppTree(document.getElementById('appearance-modal'),'en'),translateAppTree(document.getElementById('appearance-card'),'en');}catch(e){}
+})();
 </script>
 </body>
 </html>
