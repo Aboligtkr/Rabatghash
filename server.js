@@ -124,6 +124,10 @@ const communityPostSchema = new mongoose.Schema({
   gifUrl: { type: String, default: '', maxlength: 2048 },
   gifSlug: { type: String, default: '', maxlength: 180 },
   category: { type: String, enum: ['update', 'question', 'achievement', 'announcement'], default: 'update' },
+  poll: {
+    options: [{ _id: false, text: { type: String, maxlength: 60 }, votes: { type: [String], default: [] } }],
+    closesAt: Date
+  },
   likes: { type: [String], default: [] },
   comments: [{
     user: { type: String, required: true },
@@ -486,6 +490,26 @@ const fcmTokenSchema = new mongoose.Schema({
 });
 const FcmToken = mongoose.model("FcmToken", fcmTokenSchema);
 
+// المحادثات التي أوقف المواطن إشعاراتها (على مستوى الحساب، لكل أجهزته).
+const chatMuteSchema = new mongoose.Schema({
+  user: { type: String, required: true },
+  room: { type: String, required: true },
+  updatedAt: { type: Date, default: Date.now }
+});
+chatMuteSchema.index({ user: 1, room: 1 }, { unique: true });
+const ChatMute = mongoose.model('ChatMute', chatMuteSchema);
+
+async function withoutMuted(users, room) {
+  try {
+    const rows = await ChatMute.find({ room, user: { $in: users } }).select('user').lean();
+    const muted = new Set(rows.map(r => r.user));
+    return users.filter(user => !muted.has(user));
+  } catch (err) {
+    console.error('[Mute] lookup error:', err);
+    return users; // عند تعذر القراءة نرسل الإشعار بدل أن نضيعه
+  }
+}
+
 async function sendWebPushToUsers(users, payload) {
   if (!webPush || !vapidPublicKey || !vapidPrivateKey) return;
   const eligible = [...new Set((users || []).map(x => String(x || '').trim().toLowerCase()).filter(x => validCitizen(x)))];
@@ -503,6 +527,24 @@ async function sendWebPushToUsers(users, payload) {
   if (expired.length) await WebPushSubscription.deleteMany({ endpoint: { $in: expired } });
 }
 
+// صورة المرسل في الإشعار: FCM يحتاج رابط HTTPS وليس بيانات base64.
+const PUBLIC_URL = String(process.env.PUBLIC_URL || '').trim().replace(/\/+$/, '');
+app.get('/avatar/:user', async (req, res) => {
+  try {
+    const row = await CitizenProfile.findOne({ user: String(req.params.user).toLowerCase() }).lean();
+    const match = /^data:(image\/(?:webp|jpeg));base64,(.+)$/.exec(row?.avatar || '');
+    if (!match) return res.sendStatus(404);
+    res.set('Cache-Control', 'public, max-age=86400').type(match[1]).send(Buffer.from(match[2], 'base64'));
+  } catch (err) { console.error('[Avatar]', err); res.sendStatus(500); }
+});
+async function senderImageUrl(user) {
+  if (!PUBLIC_URL) return '';
+  try {
+    const row = await CitizenProfile.findOne({ user }).select('avatar updatedAt').lean();
+    return row?.avatar ? `${PUBLIC_URL}/avatar/${encodeURIComponent(user)}?v=${new Date(row.updatedAt).getTime()}` : '';
+  } catch (_) { return ''; }
+}
+
 // FCM + Web Push delivery. Only authenticated citizens can ever be recipients.
 async function sendChatPush({ sender, recipient = null, text = '', image = '', chatType = 'public' }) {
   const senderId = String(sender || '').trim().toLowerCase();
@@ -516,10 +558,14 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
     recipients = Object.keys(citizenCredentials).filter(user => user !== senderId);
   }
   if (!recipients.length) return;
+  const room = chatType === 'private' ? privateRoom(senderId, recipients[0]) : chatType;
+  recipients = await withoutMuted(recipients, room);
+  if (!recipients.length) return;
 
   const title = chatType === 'private' ? `رسالة خاصة من ${sender}` : chatType === 'shura' ? `رسالة في مجلس الشورى من ${sender}` : `رسالة جديدة من ${sender} 👑`;
   const body = image === 'audio' ? '🎙️ أرسل رسالة صوتية' : (image ? '📷 أرسل صورة جديدة' : String(text || 'رسالة جديدة').slice(0, 180));
-  const pushPayload = { title, body, url: '/', chatType };
+  const imageUrl = await senderImageUrl(senderId);
+  const pushPayload = { title, body, url: '/', chatType, ...(imageUrl && { icon: imageUrl }) };
   sendWebPushToUsers(recipients, pushPayload).catch(err => console.error('[WebPush] send error:', err));
 
   if (!getApps().length) {
@@ -534,9 +580,10 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
     try {
       const response = await getMessaging().sendEachForMulticast({
         tokens,
-        notification: { title, body },
+        notification: { title, body, ...(imageUrl && { imageUrl }) },
         data: { chatType },
-        android: { priority: 'high', notification: { sound: 'default' } }
+        android: { priority: 'high', notification: { sound: 'default', ...(imageUrl && { imageUrl }) } },
+        ...(imageUrl && { apns: { payload: { aps: { 'mutable-content': 1 } }, fcmOptions: { imageUrl } } })
       });
       console.log(`[FCM] ${chatType}: success=${response.successCount} failure=${response.failureCount}`);
       const invalid = [];
@@ -617,9 +664,16 @@ io.on('connection', (socket) => {
       if (!text && !image && !gifUrl) return fail('اكتب نصاً أو أرفق صورة أو GIF قبل النشر');
       if (payload?.image && !image) return fail('الصورة غير مدعومة أو حجمها كبير');
       if (payload?.gifUrl && !gifUrl) return fail('رابط GIF غير صالح');
+      let poll;
+      if (payload?.poll) {
+        const options = (Array.isArray(payload.poll.options) ? payload.poll.options : []).map(x => String(x || '').trim().slice(0, 60)).filter(Boolean).slice(0, 4);
+        const days = [1, 3, 7].includes(payload.poll.days) ? payload.poll.days : 1;
+        if (!text || options.length < 2) return fail('اكتب سؤال التصويت وخيارين على الأقل');
+        poll = { options: options.map(t => ({ text: t, votes: [] })), closesAt: new Date(now + days * 86400000) };
+      }
       try {
         socket.data.feedLastPostAt = now;
-        const post = await new CommunityPost({ author: user, text, image, gifUrl, gifSlug, category, createdAt: new Date(), updatedAt: new Date() }).save();
+        const post = await new CommunityPost({ poll, author: user, text, image, gifUrl, gifSlug, category, createdAt: new Date(), updatedAt: new Date() }).save();
         const data = post.toObject();
         io.emit('feed_post_created', data);
         if (typeof ack === 'function') ack({ ok: true, post: data });
@@ -627,6 +681,26 @@ io.on('connection', (socket) => {
         console.error('[Feed] create error:', err);
         fail('تعذر نشر المشاركة حالياً');
       }
+    });
+
+    socket.on('feed_poll_vote', async (payload, ack) => {
+      const user = citizenOf(socket);
+      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
+      if (!user || !validCitizen(user)) return fail('سجّل الدخول للتصويت');
+      const id = String(payload?.postId || ''), index = Number(payload?.optionIndex);
+      if (!mongoose.isValidObjectId(id) || !Number.isInteger(index) || index < 0 || index > 3) return fail('الخيار غير صالح');
+      try {
+        // تحديث ذري: صوت واحد لكل مواطن.
+        const post = await CommunityPost.findOneAndUpdate(
+          { _id: id, [`poll.options.${index}`]: { $exists: true }, 'poll.closesAt': { $gt: new Date() }, 'poll.options.votes': { $ne: user } },
+          { $addToSet: { [`poll.options.${index}.votes`]: user }, $set: { updatedAt: new Date() } },
+          { new: true }
+        ).lean();
+        if (!post) return fail('سبق وصوّت أو انتهى التصويت');
+        delete post.image;
+        io.emit('feed_post_updated', post);
+        if (typeof ack === 'function') ack({ ok: true });
+      } catch (err) { console.error('[Feed] poll vote:', err); fail('تعذر تسجيل التصويت'); }
     });
 
     socket.on('feed_like', async (payload, ack) => {
@@ -1172,6 +1246,32 @@ io.on('connection', (socket) => {
             await message.save();
             broadcastUpdatedMessage(message);
         } catch (err) { console.error('Message edit error:', err); }
+    });
+
+    socket.on('chat_mutes_fetch', async (_payload, ack) => {
+      if (typeof ack !== 'function') return;
+      const user = citizenOf(socket);
+      if (!user || !validCitizen(user)) return ack({ ok: false });
+      try {
+        const rows = await ChatMute.find({ user }).select('room').lean();
+        ack({ ok: true, rooms: rows.map(r => r.room) });
+      } catch (err) { console.error('[Mute] fetch error:', err); ack({ ok: false }); }
+    });
+
+    socket.on('chat_mute_set', async (payload, ack) => {
+      const reply = result => { if (typeof ack === 'function') ack(result); };
+      const user = citizenOf(socket);
+      const room = String(payload?.room || '');
+      if (!user || !validCitizen(user)) return reply({ ok: false, error: 'يلزم تسجيل الدخول مجدداً' });
+      const isDm = Object.keys(citizenCredentials).some(other => other !== user && room === privateRoom(user, other));
+      if (!(room === 'public' || (room === 'shura' && canAccessShura(user)) || isDm)) return reply({ ok: false, error: 'محادثة غير مسموحة' });
+      try {
+        if (payload?.muted) await ChatMute.updateOne({ user, room }, { user, room, updatedAt: new Date() }, { upsert: true });
+        else await ChatMute.deleteOne({ user, room });
+        // مزامنة باقي أجهزة المواطن
+        socket.to('citizen:' + user).emit('chat_mute_changed', { room, muted: !!payload?.muted });
+        reply({ ok: true });
+      } catch (err) { console.error('[Mute] save error:', err); reply({ ok: false, error: 'تعذر حفظ الإعداد' }); }
     });
 
     socket.on('register_fcm_token', async (payload, ack) => {
