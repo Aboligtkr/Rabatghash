@@ -3696,7 +3696,6 @@ function renderCommunityFeed() {
   else if (communityFeedFilter !== 'all') posts = posts.filter(post => post.category === communityFeedFilter);
   if (query) posts = posts.filter(post => `${post.text || ''} ${feedUserLabel(post.author)} ${feedT(feedCategoryLabels[post.category] || '')}`.toLowerCase().includes(query));
   posts.sort((a, b) => {
-    if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
     if (sort === 'popular') return (b.likes?.length || 0) - (a.likes?.length || 0) || new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
     return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
   });
@@ -3733,7 +3732,7 @@ function buildCommunityPostCard(post) {
   const isShura = !!isCitizenUser && Array.isArray(shuraMembers) && shuraMembers.includes(String(currentUser).toLowerCase());
   const liked = !!isCitizenUser && (post.likes || []).includes(String(currentUser).toLowerCase());
   const saved = savedFeedPostIds.includes(id);
-  const article = feedElement('article', `feed-post${post.pinned ? ' pinned-post' : ''}`);
+  const article = feedElement('article', `feed-post`);
   article.dataset.postId = id;
 
   const header = feedElement('div', 'feed-post-head');
@@ -3758,13 +3757,6 @@ function buildCommunityPostCard(post) {
   header.append(avatar, authorBlock);
 
   const menu = feedElement('div', 'feed-post-menu');
-  if (isShura) {
-    const pinBtn = feedElement('button', 'feed-mini-action rg-pin-btn');
-    pinBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4v2H6v-2l3-4z"/></svg>'; pinBtn.classList.toggle('active', !!post.pinned);
-    pinBtn.type = 'button'; pinBtn.title = post.pinned ? 'إلغاء تثبيت المنشور' : 'تثبيت المنشور'; pinBtn.setAttribute('aria-label', pinBtn.title);
-    pinBtn.addEventListener('click', () => setCommunityPostPinned(id));
-    menu.appendChild(pinBtn);
-  }
   if (isOwner) {
     const deleteBtn = feedElement('button', 'feed-mini-action feed-mini-danger'); deleteBtn.append(feedIcon('trash'));
     deleteBtn.type = 'button'; deleteBtn.title = 'حذف المشاركة'; deleteBtn.setAttribute('aria-label', deleteBtn.title);
@@ -3776,7 +3768,6 @@ function buildCommunityPostCard(post) {
 
   const badges = feedElement('div', 'feed-post-badges');
   badges.appendChild(feedElement('span', 'feed-category', feedCategoryLabels[post.category] || feedCategoryLabels.update));
-  if (post.pinned) badges.appendChild(feedElement('span', 'feed-pinned-label', 'منشور مثبت'));
   if (Array.isArray(shuraMembers) && shuraMembers.includes(author)) badges.appendChild(feedElement('span', 'feed-category', 'عضو مجلس الشورى'));
   article.appendChild(badges);
 
@@ -3944,10 +3935,6 @@ async function deleteCommunityPost(postId) {
   const message = appEnglish() ? 'Delete this post permanently?' : 'هل تريد حذف هذه المشاركة نهائياً؟';
   if (!(await appConfirm(message,{title:appEnglish()?'Delete post?':'حذف المشاركة؟',confirmText:appEnglish()?'Delete':'حذف'}))) return;
   feedSafeEmit('feed_delete', { postId }, result => { if (!result?.ok) showAppNotice(result?.error || 'تعذر حذف المشاركة.'); });
-}
-function setCommunityPostPinned(postId) {
-  if (!requireFeedConnection()) return;
-  feedSafeEmit('feed_pin', { postId }, result => { if (!result?.ok) showAppNotice(result?.error || 'تعذر تثبيت الإعلان.'); });
 }
 async function compressCommunityImage(file) {
   if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('اختر صورة PNG أو JPG أو WEBP.');
@@ -4213,7 +4200,6 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     const menu=el('div','xd-menu');menu.hidden=true;more.onclick=()=>menu.hidden=!menu.hidden;
     const item=(t,fn)=>{const b=el('button','',t);b.onclick=()=>{menu.hidden=true;fn();};menu.append(b);};
     item(L('مشاركة','Share'),()=>shareCommunityPost(post));
-    if(isCitizenUser&&shuraMembers.includes(me))item(post.pinned?L('إلغاء التثبيت','Unpin'):L('تثبيت','Pin'),()=>setCommunityPostPinned(id));
     if(isCitizenUser&&me===author)item(L('حذف المنشور','Delete post'),()=>deleteCommunityPost(id));
     top.append(back,el('strong','',L('المنشور','Post')),more,menu);
 
@@ -4241,7 +4227,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     rows.forEach(c=>{const g=el('div','xd-thread'),rs=c.replies||[];g.append(row(post,c,null,rs.length>0));rs.forEach((r,i)=>g.append(row(post,r,c._id,i<rs.length-1)));list.append(g);});
     if(!rows.length)list.append(el('p','xd-empty',L('لا توجد ردود بعد.','No replies yet.')));
     main.append(art,order,list);
-    if(cur.main){cur.top.replaceWith(top);cur.main.replaceChildren(...main.childNodes);cur.top=top;cur.main.scrollTop=y;return;}
+    if(cur.main){cur.top.replaceWith(top);const imgs=[...cur.main.querySelectorAll('img[src]')];main.querySelectorAll('img[src]').forEach(n=>{const k=imgs.findIndex(o=>o.outerHTML===n.outerHTML);if(k>=0)n.replaceWith(imgs.splice(k,1)[0]);});cur.main.replaceChildren(...main.childNodes);cur.top=top;cur.main.scrollTop=y;return;}
     cur.top=top;cur.main=main;layer.append(top,main);
 
     if(isCitizenUser)layer.append(composer(layer,id));
@@ -4762,6 +4748,45 @@ if(appEnglish())translateAppTree(document.body,'en');
   const sync=()=>{if(poll)poll.hidden=!img.hidden||!gif.hidden;};
   [img,gif].forEach(n=>new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['hidden']}));
   sync();
+})();
+</script>
+<script id="rg-stable">
+(function(){
+  // لا تستبدل إلا العنصر اللي تغير فعلاً، عشان ما تهتز القائمة مع كل تحديث من السيرفر
+  function stable(render,getBox){
+    return function(...args){
+      const box=getBox();
+      const old=box?[...box.children]:[];
+      const images=new Map();
+      if(box)box.querySelectorAll('img[src]').forEach(i=>{const k=i.className+'|'+i.getAttribute('src');(images.get(k)||images.set(k,[]).get(k)).push(i);});
+      const result=render.apply(this,args);
+      if(!box||!old.length)return result;
+      box.classList.add('rg-settled');
+      const pool=new Map();
+      old.forEach(n=>(pool.get(n.outerHTML)||pool.set(n.outerHTML,[]).get(n.outerHTML)).push(n));
+      [...box.children].forEach(n=>{
+        const same=pool.get(n.outerHTML)?.shift();
+        if(same&&same!==n&&!n.contains(document.activeElement)){n.replaceWith(same);return;}
+        n.querySelectorAll('img[src]').forEach(i=>{const o=images.get(i.className+'|'+i.getAttribute('src'))?.shift();if(o&&o!==i&&o.outerHTML===i.outerHTML)i.replaceWith(o);});
+      });
+      return result;
+    };
+  }
+  const byId=id=>()=>document.getElementById(id);
+  [['renderCommunityFeed','community-feed-list'],['renderCitizens','citizens-list'],['renderPrivateContacts','private-contacts-list']].forEach(([name,id])=>{
+    if(typeof window[name]==='function')window[name]=stable(window[name],byId(id));
+  });
+
+  // الآيفون: أخفِ الصفحة اللي ورا نافذة الكتابة حتى ما تبان من خلف الكيبورد الشفاف
+  const modal=document.getElementById('feed-compose-modal');
+  if(!modal)return;
+  let page=document.getElementById('tab-feed');
+  while(page&&page.parentElement!==document.body)page=page.parentElement;
+  const behind=[page,document.getElementById('app-bottom-nav')].filter(n=>n&&!n.contains(modal));
+  const cover=on=>{behind.forEach(n=>n.classList.toggle('rg-behind',on));document.documentElement.classList.toggle('rg-composing',on);};
+  new MutationObserver(()=>cover(modal.classList.contains('open'))).observe(modal,{attributes:true,attributeFilter:['class']});
+  const close=window.closeFeedComposerModal;
+  window.closeFeedComposerModal=function(){cover(false);return close.apply(this,arguments);};
 })();
 </script>
 </body>

@@ -9411,10 +9411,6 @@ body #feed-compose-modal .rg-dock{margin-top:auto;position:sticky;bottom:0;z-ind
 body #feed-compose-modal .rg-dock .rg-chips{display:flex;overflow-x:auto;margin:0}
 body #feed-compose-modal .rg-dock #feed-publish-btn{margin-inline-start:auto!important;min-width:84px;min-height:40px;border-radius:999px}
 
-.rg-pin-btn{display:inline-grid;place-items:center}
-.rg-pin-btn.active{color:var(--primary)}
-.rg-pin-btn.active svg{fill:currentColor}
-
 @media (min-width:700px){
   body #tab-feed.community-feed-section{width:100%;max-width:720px!important;margin-inline:auto!important;padding-inline:16px!important}
   body #tab-feed .feed-toolbar,body #tab-feed .feed-filter-row,body #community-feed-list{max-width:100%!important}
@@ -9426,3 +9422,8 @@ body #feed-compose-modal .rg-dock #feed-publish-btn{margin-inline-start:auto!imp
   body #tab-feed.community-feed-section{max-width:800px!important}
   body #home-compose-fab.home-compose-fab{right:max(32px,calc(50% - 490px))!important}
 }
+
+.rg-settled>*{animation:none!important}
+.rg-behind{opacity:0!important;pointer-events:none!important}
+html.rg-composing,html.rg-composing body{background:var(--bg-main,var(--card-bg))!important}
+body #feed-compose-modal.open{box-shadow:0 0 0 100vmax var(--bg-main,var(--card-bg))!important}
