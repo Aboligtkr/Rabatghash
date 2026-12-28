@@ -132,7 +132,12 @@ const communityPostSchema = new mongoose.Schema({
   comments: [{
     user: { type: String, required: true },
     text: { type: String, required: true, maxlength: 500 },
-    createdAt: { type: Date, default: Date.now }
+    createdAt: { type: Date, default: Date.now },
+    replies: [{
+      user: { type: String, required: true },
+      text: { type: String, required: true, maxlength: 500 },
+      createdAt: { type: Date, default: Date.now }
+    }]
   }],
   pinned: { type: Boolean, default: false },
   pinnedBy: { type: String, default: '' },
@@ -750,6 +755,44 @@ io.on('connection', (socket) => {
       } catch (err) { console.error('[Feed] comment error:', err); fail('تعذر إضافة التعليق'); }
     });
 
+    // ----- الردود وحذف التعليقات -----
+    const editComments = (event, change) => socket.on(event, async (payload, ack) => {
+      const user = citizenOf(socket);
+      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
+      if (!user || !validCitizen(user)) return fail('سجّل الدخول أولاً');
+      if (!mongoose.isValidObjectId(String(payload?.postId || ''))) return fail('المشاركة غير موجودة');
+      try {
+        const post = await CommunityPost.findById(payload.postId);
+        if (!post) return fail('المشاركة غير موجودة');
+        const comment = post.comments.id(String(payload?.commentId || ''));
+        if (!comment) return fail('التعليق غير موجود');
+        const error = change(comment, payload, user);
+        if (error) return fail(error);
+        post.updatedAt = new Date();
+        await post.save();
+        const update = post.toObject();
+        delete update.image;
+        io.emit('feed_post_updated', update);
+        if (typeof ack === 'function') ack({ ok: true });
+      } catch (err) { console.error(`[Feed] ${event}:`, err); fail('تعذر تنفيذ العملية'); }
+    });
+    editComments('feed_comment_reply', (comment, payload, user) => {
+      const text = typeof payload?.text === 'string' ? payload.text.trim().slice(0, 500) : '';
+      if (!text) return 'اكتب الرد أولاً';
+      if (comment.replies.length >= 100) return 'وصلت الردود إلى الحد الأقصى';
+      comment.replies.push({ user, text });
+    });
+    editComments('feed_comment_reply_delete', (comment, payload, user) => {
+      const reply = comment.replies.id(String(payload?.replyId || ''));
+      if (!reply) return 'الرد غير موجود';
+      if (reply.user !== user && !canAccessShura(user)) return 'لا تملك صلاحية حذف هذا الرد';
+      reply.deleteOne();
+    });
+    editComments('feed_comment_delete', (comment, payload, user) => {
+      if (comment.user !== user && !canAccessShura(user)) return 'لا تملك صلاحية حذف هذا التعليق';
+      comment.deleteOne();
+    });
+
     socket.on('feed_delete', async (payload, ack) => {
       const user = citizenOf(socket);
       const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
@@ -773,7 +816,6 @@ io.on('connection', (socket) => {
       try {
         const post = await CommunityPost.findById(payload.postId);
         if (!post) return fail('المشاركة غير موجودة');
-        if (post.category !== 'announcement') return fail('يمكن تثبيت الإعلانات الرسمية فقط');
         post.pinned = !post.pinned;
         post.pinnedBy = post.pinned ? user : '';
         post.updatedAt = new Date();
