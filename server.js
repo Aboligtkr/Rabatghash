@@ -647,7 +647,7 @@ io.on('connection', (socket) => {
         const since = _payload?.since ? new Date(_payload.since) : null;
         const validSince = since && Number.isFinite(since.getTime()) ? since : null;
         const filter = validSince ? { createdAt: { $gt: validSince } } : {};
-        const posts = await CommunityPost.find(filter).sort({ pinned: -1, createdAt: -1 }).skip(validSince ? 0 : offset).limit(20).lean();
+        const posts = await CommunityPost.find(filter).sort({ createdAt: -1 }).skip(validSince ? 0 : offset).limit(20).lean();
         ack({ ok: true, posts, hasMore: posts.length === 20, offset: validSince ? 0 : offset, incremental: !!validSince });
       } catch (err) {
         console.error('[Feed] fetch error:', err);
@@ -808,25 +808,6 @@ io.on('connection', (socket) => {
       } catch (err) { console.error('[Feed] delete error:', err); fail('تعذر حذف المشاركة'); }
     });
 
-    socket.on('feed_pin', async (payload, ack) => {
-      const user = citizenOf(socket);
-      const fail = error => { if (typeof ack === 'function') ack({ ok: false, error }); };
-      if (!user || !validCitizen(user) || !canAccessShura(user)) return fail('تثبيت الإعلانات متاح لأعضاء مجلس الشورى فقط');
-      if (!mongoose.isValidObjectId(String(payload?.postId || ''))) return fail('المشاركة غير موجودة');
-      try {
-        const post = await CommunityPost.findById(payload.postId);
-        if (!post) return fail('المشاركة غير موجودة');
-        post.pinned = !post.pinned;
-        post.pinnedBy = post.pinned ? user : '';
-        post.updatedAt = new Date();
-        await post.save();
-        const data = post.toObject();
-        const update = { ...data };
-        delete update.image;
-        io.emit('feed_post_updated', update);
-        if (typeof ack === 'function') ack({ ok: true });
-      } catch (err) { console.error('[Feed] pin error:', err); fail('تعذر تحديث تثبيت المشاركة'); }
-    });
 
     // ----- Stories -----
     socket.on('stories_fetch', async (_payload, ack) => {
