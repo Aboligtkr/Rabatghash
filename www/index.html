@@ -1074,7 +1074,7 @@
               showDashboard(res.user, res.role, true);
               if (typeof authenticatePrivate === 'function') authenticatePrivate();
               if (typeof requestCitizenProfiles === 'function') requestCitizenProfiles();
-              if (window.savedFcmToken && socket.connected) socket.emit('register_fcm_token', { token: window.savedFcmToken });
+              if (window.savedFcmToken && socket.connected) socket.emit('register_fcm_token', { token: window.savedFcmToken, chat: window.Capacitor?.getPlatform?.() === 'android' });
               if (typeof syncExistingBrowserPush === 'function') syncExistingBrowserPush();
               errorMsg.style.display = 'none';
             } else {
@@ -2000,7 +2000,7 @@ localStorage.removeItem('rg_dm_token');
           if (activeChatType === 'shura') requestChatHistory('shura');
           socket.emit('fetch_leaderboard');
           const token = (typeof cachedFcmToken !== 'undefined' && cachedFcmToken) || window.savedFcmToken;
-          if (token) socket.emit('register_fcm_token', { token });
+          if (token) socket.emit('register_fcm_token', { token, chat: window.Capacitor?.getPlatform?.() === 'android' });
           if (typeof syncExistingBrowserPush === 'function') syncExistingBrowserPush();
         });
       }
@@ -2587,6 +2587,12 @@ socket.on('user_stop_typing', data => { if(!data?.type)return;const set=typingUs
       if (popup && !popup.classList.contains('open')) popup.dataset.armed = '';
       popup?.classList.add('open');
       if (sheet) {
+        const items=[...sheet.querySelectorAll('.message-action-item')];
+        items.forEach(b=>b.classList.remove('is-first','is-last'));
+        const shown=items.filter(b=>getComputedStyle(b).display!=='none');
+        shown[0]?.classList.add('is-first');shown.at(-1)?.classList.add('is-last');
+      }
+      if (sheet) {
         const w = sheet.offsetWidth || 270, h = sheet.offsetHeight || 130;
         const left = Math.max(8, Math.min((x ?? window.innerWidth/2) - w/2, window.innerWidth - w - 8));
         const top = Math.max(8, Math.min((y ?? window.innerHeight/2) - h - 10, window.innerHeight - h - 8));
@@ -2942,7 +2948,7 @@ function cancelChatEdit(type) {
                     window.savedFcmToken = token.value;
                     console.log("تم استلام FCM Token بنجاح");
                     if (typeof socket !== 'undefined' && socket.connected && isCitizenUser && window.savedFcmToken) {
-                    socket.emit('register_fcm_token', { token: window.savedFcmToken });
+                    socket.emit('register_fcm_token', { token: window.savedFcmToken, chat: window.Capacitor?.getPlatform?.() === 'android' });
                     }
                 }
             });
