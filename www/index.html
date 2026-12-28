@@ -4789,6 +4789,18 @@ if(appEnglish())translateAppTree(document.body,'en');
   window.closeFeedComposerModal=function(){cover(false);return close.apply(this,arguments);};
 })();
 </script>
+<script id="rg-poll-days">
+(function(){
+  // اختيار مدة التصويت من داخل التطبيق بدل قائمة النظام
+  const select=document.querySelector('#feed-composer .rg-poll-days'), editor=document.querySelector('#feed-composer .rg-poll-editor');
+  if(!select||!editor)return;
+  const group=document.createElement('div');group.className='rg-days';group.setAttribute('role','group');group.setAttribute('aria-label','مدة التصويت');
+  const sync=()=>[...group.children].forEach(b=>{const on=b.dataset.value===select.value;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+  [...select.options].forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.dataset.value=o.value;b.addEventListener('pointerdown',e=>e.preventDefault());b.addEventListener('click',()=>{select.value=o.value;sync();});group.appendChild(b);});
+  select.before(group);sync();
+  new MutationObserver(sync).observe(editor,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
 </body>
 </html>
 

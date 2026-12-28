@@ -9427,3 +9427,35 @@ body #feed-compose-modal .rg-dock #feed-publish-btn{margin-inline-start:auto!imp
 .rg-behind{opacity:0!important;pointer-events:none!important}
 html.rg-composing,html.rg-composing body{background:var(--bg-main,var(--card-bg))!important}
 body #feed-compose-modal.open{box-shadow:0 0 0 100vmax var(--bg-main,var(--card-bg))!important}
+
+/* ===== نوافذ الخدمات: بدون فراغ علوي ===== */
+body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal).fullscreen-modal{padding-top:env(safe-area-inset-top,0px)!important}
+body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal) .modal-header{padding:10px 16px!important;min-height:56px!important;gap:10px;flex:0 0 auto}
+body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal) .modal-header h3{margin:0;min-width:0;font-size:calc(17px * var(--fs,1));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal) .modal-body{min-height:0;padding-top:12px!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+@media (min-width:700px){body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal) .modal-header{width:100%;max-width:720px;margin-inline:auto}body :is(#citizens-fullscreen-modal,#social-fullscreen-modal,#passport-fullscreen-modal,#complaint-fullscreen-modal,#shura-fullscreen-modal,#appearance-modal,#leaderboard-modal) .modal-body{max-width:720px!important}}
+
+/* ===== نافذة المنشور ===== */
+body #feed-compose-modal .feed-compose-header{position:relative!important;justify-content:flex-end!important;min-height:56px;padding-inline:12px!important}
+body #feed-compose-modal .feed-compose-header>div{position:absolute;left:56px;right:56px;text-align:center!important;pointer-events:none}
+body #feed-compose-modal #feed-compose-modal-body #feed-composer{display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;grid-template-rows:repeat(4,auto) 1fr!important;column-gap:12px!important;row-gap:10px!important;align-content:stretch;padding-top:12px!important}
+body #feed-compose-modal #feed-composer>.feed-composer-top{grid-column:1!important;grid-row:1!important;margin:0!important;align-self:start}
+body #feed-compose-modal #feed-composer .feed-composer-top>div,body #feed-compose-modal #feed-composer .feed-composer-lock{display:none!important}
+body #feed-compose-modal #feed-composer .feed-composer-top .feed-avatar{width:40px!important;height:40px!important}
+body #feed-compose-modal #feed-composer>#feed-post-text{grid-column:2!important;grid-row:1!important;margin:0!important;padding:7px 0!important;min-height:120px!important;height:120px!important}
+body #feed-compose-modal #feed-composer>.feed-gif-preview{grid-column:2!important;grid-row:2!important}
+body #feed-compose-modal #feed-composer>.feed-image-preview{grid-column:2!important;grid-row:3!important}
+body #feed-compose-modal #feed-composer>.rg-poll-editor{grid-column:2!important;grid-row:4!important;align-self:start}
+body #feed-compose-modal #feed-composer>.rg-dock{grid-column:1/-1!important;grid-row:5!important;align-self:end}
+body #feed-compose-modal .rg-dock .rg-chips{flex-wrap:wrap!important;overflow:visible!important;gap:8px}
+body #feed-compose-modal .rg-poll-days{display:none!important}
+body #feed-compose-modal .rg-poll-foot{display:grid!important;gap:8px}
+body #feed-compose-modal .rg-days{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--border-color);border-radius:14px}
+body #feed-compose-modal .rg-days button{border:0;border-radius:10px;min-height:36px;background:transparent;color:var(--text-muted);font:inherit;font-weight:700}
+body #feed-compose-modal .rg-days button.active{background:var(--primary);color:#fff}
+body #feed-compose-modal .rg-poll-remove{justify-self:center}
+body #feed-compose-modal .rg-dock .rg-chips{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body #feed-compose-modal .rg-dock .rg-chips button{width:100%;min-width:0;min-height:34px;padding:4px!important;white-space:normal;line-height:1.2;font-size:calc(12px * var(--fs,1))}
+body #feed-compose-modal .rg-poll-foot{grid-template-columns:minmax(0,1fr)!important}
+body #feed-compose-modal .rg-days{width:100%}
+body #feed-compose-modal #feed-composer:has(.rg-poll-editor:not([hidden]))>#feed-post-text{height:64px!important;min-height:64px!important}
