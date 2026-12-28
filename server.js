@@ -554,7 +554,25 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
 // اسم المواطن المسجل على هذا الاتصال (أو نص فارغ).
 const citizenOf = socket => String(socket.data.citizen || '').trim().toLowerCase();
 
+// استعادة الدخول من رمز الجلسة قبل استقبال أي حدث (يمنع "سجّل الدخول" بعد إعادة الاتصال).
+io.use(async (socket, next) => {
+  const token = String(socket.handshake.auth?.token || '');
+  if (token && token.length <= 256) {
+    try {
+      const session = await CitizenSession.findOne({ tokenHash: hashSession(token), expiresAt: { $gt: new Date() } }).lean();
+      if (session && validCitizen(session.citizen)) socket.data.citizen = session.citizen;
+    } catch (err) { console.error('[Session] restore error:', err); }
+  }
+  next();
+});
+
 io.on('connection', (socket) => {
+  const restored = citizenOf(socket);
+  if (restored) {
+    socket.join('citizens');
+    socket.join('citizen:' + restored);
+    if (canAccessShura(restored)) socket.join('shura');
+  }
   socket.on('profiles_fetch', async (_payload, ack) => {
     if(typeof ack!=='function')return;
     try { const rows=await CitizenProfile.find({}).select('user avatar -_id').lean(); const profiles={}; rows.forEach(row=>{profiles[row.user]={avatar:row.avatar||''};}); ack({ok:true,profiles}); }
@@ -879,8 +897,11 @@ io.on('connection', (socket) => {
           ) {
             citizen = session.citizen;
           }
+        }
 
-        } else if (
+        // إذا كان الرمز منتهياً نجرّب كلمة المرور إن وُجدت.
+        if (
+          !citizen && password &&
           validCitizen(name) &&
           citizenCredentials[name] === password
         ) {
@@ -918,6 +939,7 @@ io.on('connection', (socket) => {
         if (typeof ack === 'function') {
           ack({
             ok: !!citizen,
+            error: citizen ? undefined : 'session expired or invalid',
             user: citizen,
             token: issuedToken
           });
