@@ -618,9 +618,6 @@ body{
 .nav-item.active .nav-icon svg{
   transform:translateY(-1px) scale(1.06);
 }
-.nav-item:active{
-  transform:scale(.96);
-}
 html:not(.light-mode) .bottom-nav{
   background:rgba(15,23,42,.58);
   border-color:#ffffff24;
@@ -6212,42 +6209,6 @@ body.rg-startup-pending #rg-startup-screen{
   padding:0 20px!important;
   background:var(--primary)!important;
 }
-body.feed-scroll-compact #app-bottom-nav{
-  position:fixed!important;
-  left:max(13px,env(safe-area-inset-left))!important;
-  right:auto!important;
-  bottom:calc(max(12px,env(safe-area-inset-bottom)) + 5px)!important;
-  width:52px!important;
-  height:52px!important;
-  min-height:52px!important;
-  padding:4px!important;
-  border-radius:50%!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  transform:translateY(0) scale(1)!important;
-  animation:feed-nav-pop .22s ease both;
-}
-@keyframes feed-nav-pop{from{transform:translateY(15px) scale(.7);opacity:.3}to{transform:translateY(0) scale(1);opacity:1}}
-body.feed-scroll-compact #app-bottom-nav .nav-item{
-  display:none!important;
-}
-body.feed-scroll-compact #app-bottom-nav .nav-item:first-child{
-  display:flex!important;
-  flex:0 0 42px!important;
-  width:42px!important;
-  height:42px!important;
-  padding:0!important;
-  align-items:center!important;
-  justify-content:center!important;
-}
-body.feed-scroll-compact #app-bottom-nav .nav-item:first-child>span:not(.nav-icon){
-  display:none!important;
-}
-body.feed-scroll-compact #app-bottom-nav .nav-item:first-child .nav-icon{
-  width:26px!important;
-  height:26px!important;
-}
 body.feed-scroll-compact #home-compose-fab.home-compose-fab{
   display:grid!important;
   position:fixed!important;
@@ -7163,9 +7124,9 @@ button{
   line-height:1.8;
 }
 html .bottom-nav,html.theme-oled .bottom-nav,html.theme-navy .bottom-nav{
-  background:color-mix(in srgb,var(--card-bg) 48%,transparent)!important;
-  -webkit-backdrop-filter:blur(26px) saturate(1.6)!important;
-  backdrop-filter:blur(26px) saturate(1.6)!important;
+  background:color-mix(in srgb,var(--card-bg) 26%,transparent)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.7)!important;
+  backdrop-filter:blur(18px) saturate(1.7)!important;
   border:1px solid rgba(255,255,255,.55)!important;
   box-shadow:0 10px 34px rgba(15,30,45,.18),inset 0 1px 0 rgba(255,255,255,.5)!important;
   border-radius:999px!important;
@@ -9203,12 +9164,6 @@ body .rg-poll-editor select{width:auto;background:var(--bg-main)}
 :root{--x-glass:color-mix(in srgb,var(--card-bg) 72%,transparent);--x-line:color-mix(in srgb,var(--text-main) 14%,transparent)}
 
 /* ١) الرئيسية: تحوّل الشريط السفلي وزر + مع التمرير */
-#app-bottom-nav{width:min(600px,calc(100% - 18px));height:66px;overflow:hidden;
-  transition:left .38s cubic-bezier(.3,.8,.25,1),width .38s cubic-bezier(.3,.8,.25,1),height .38s cubic-bezier(.3,.8,.25,1),transform .38s cubic-bezier(.3,.8,.25,1),padding .38s!important}
-#app-bottom-nav .nav-item{min-width:0;overflow:hidden;white-space:nowrap;transition:flex-grow .38s,flex-basis .38s,width .38s,opacity .2s,background-color .2s!important}
-body.feed-scroll-compact #app-bottom-nav{width:58px!important;height:58px!important;min-height:58px!important;gap:0!important;transform:none!important;animation:none!important}
-body.feed-scroll-compact #app-bottom-nav .nav-item:not(:first-child){display:flex!important;flex:0 0 0!important;width:0!important;padding:0!important;margin:0!important;border:0!important;opacity:0!important;pointer-events:none}
-body.feed-scroll-compact #app-bottom-nav .nav-item:first-child{flex:0 0 48px!important;width:48px!important;height:48px!important;opacity:1;background:transparent!important;box-shadow:none!important}
 body #home-compose-fab.home-compose-fab{width:58px!important;height:58px!important;background:var(--fill)!important;color:#fff!important;box-shadow:0 8px 24px color-mix(in srgb,var(--fill) 34%,transparent)!important;
   transition:bottom .38s cubic-bezier(.3,.8,.25,1),right .38s,scale .15s!important}
 body #home-compose-fab svg{width:28px;height:28px;stroke-width:2.2}
@@ -9326,7 +9281,6 @@ body .chat-message>.chat-reactions .chat-reaction-chip.is-new{animation:x-pop .3
 .xd-layer .xd-send:not(:disabled){animation:x-pop .24s cubic-bezier(.2,1.4,.4,1)}
 .xd-layer .xd-chip:not([hidden]){animation:x-up .2s ease}
 /* زر الرئيسية وزر + */
-body.feed-scroll-compact #app-bottom-nav .nav-item:first-child .nav-icon{animation:x-pop .34s cubic-bezier(.2,1.4,.4,1)}
 #home-compose-fab svg{transition:rotate .25s}
 #home-compose-fab:active svg{rotate:90deg}
 
@@ -9504,3 +9458,22 @@ html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.feed-comp
 html body #feed-compose-modal #feed-composer>#feed-category-control .rg-select-trigger{box-shadow:none!important}
 html body #feed-compose-modal #feed-composer>#feed-category-control{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html body #feed-compose-modal #feed-compose-modal-body #feed-composer>#feed-post-text{height:56px!important;min-height:56px!important}
+
+/* الشريط السفلي: تحول سلس بدون إعادة حساب التخطيط */
+#app-bottom-nav{width:min(600px,calc(100% - 18px));height:66px;overflow:hidden;
+  clip-path:inset(-40px -40px -40px -40px round 73px);
+  transition:transform .45s cubic-bezier(.32,.72,0,1),clip-path .45s cubic-bezier(.32,.72,0,1)!important}
+#app-bottom-nav .nav-item{min-width:0;white-space:nowrap;transition:opacity .25s,translate .45s cubic-bezier(.32,.72,0,1),background-color .2s!important}
+#app-bottom-nav .nav-item>span{transition:opacity .2s,translate .45s cubic-bezier(.32,.72,0,1)}
+#app-bottom-nav .nav-item:active{scale:none!important;transform:none!important}
+#app-bottom-nav::after{content:"";position:absolute;top:3px;left:calc(var(--home-x,43px) - 30px);width:58px;height:58px;box-sizing:border-box;border-radius:50%;border:1px solid var(--x-line);opacity:0;pointer-events:none;transition:opacity .3s}
+body.feed-scroll-compact #app-bottom-nav{
+  transform:translateX(calc(-50% + 33px - var(--home-x,43px) - max(0px,50vw - 309px)))!important;
+  clip-path:inset(4px calc(100% - var(--home-x,43px) - 29px) 4px calc(var(--home-x,43px) - 29px) round 29px)}
+body.feed-scroll-compact #app-bottom-nav::after{opacity:1}
+body.feed-scroll-compact #app-bottom-nav .nav-item:not(:first-child){opacity:0;pointer-events:none}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child{opacity:1;background:transparent!important;box-shadow:none!important}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child>span:not(.nav-icon){opacity:0}
+body.feed-scroll-compact #app-bottom-nav .nav-item:first-child .nav-icon{translate:0 9px}
+body.feed-scroll-compact #home-compose-fab.home-compose-fab{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 9px)!important}
+@media (prefers-reduced-motion:reduce){#app-bottom-nav,#app-bottom-nav *,#app-bottom-nav::after{transition:none!important}}

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo/logo.png">
   <script src="assets/vendor/socket.io.min.js"></script>
   <script>window.io||document.write('<script src="https://cdn.socket.io/4.7.2/socket.io.min.js"><\/script>');</script>
-  <script>window.io||document.write('<script src="rabatghash.onrender.com"><\/script>');</script>
+  <script>window.io||document.write('<script src="https://rabatghash.onrender.com/socket.io/socket.io.js"><\/script>');</script>
   <script>
   /* إذا تعذر تحميل مكتبة socket.io (جهاز بدون اتصال) يعمل التطبيق بوضع غير متصل بدل أن ينكسر */
   (function(){
@@ -1007,7 +1007,7 @@
           showAppNotice('لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.');
           return;
         }
-        const keyResponse = await fetch('/api/push/vapid-public-key');
+        const keyResponse = await fetch(RG_API_BASE + '/api/push/vapid-public-key');
         if (!keyResponse.ok) throw new Error('لم يتم إعداد مفاتيح Web Push على السيرفر.');
         const keyData = await keyResponse.json();
         if (!keyData.publicKey) throw new Error('مفتاح Web Push العام غير متوفر.');
@@ -1959,9 +1959,8 @@ localStorage.removeItem('rg_dm_token');
   </script>
 
   <script>
-    // من المتصفح: نفس السيرفر اللي فتح الصفحة. من التطبيق المثبت: سيرفر Altare.
-    const RG_API_BASE = /^https?:$/.test(location.protocol) && !['localhost','127.0.0.1'].includes(location.hostname)
-      ? location.origin : "http://cz-prg03.altare.global:25348";
+    // السيرفر على Render (من المتصفح ومن التطبيق المثبت).
+    const RG_API_BASE = "https://rabatghash.onrender.com";
     const socket = io(RG_API_BASE, {
       // يرسل رمز الجلسة مع كل اتصال حتى يعرف السيرفر المستخدم قبل أي رسالة أو منشور.
       auth: cb => cb({ token: localStorage.getItem('rg_dm_token') || '' }),
@@ -4265,12 +4264,17 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     requestAnimationFrame(()=>{
       const home=$('tab-feed')?.classList.contains('active-tab');
       const y=window.scrollY||document.documentElement.scrollTop||0;
-      const down=y>lastY+5 && y>100, up=y<lastY-5;
+      const down=y-lastY>14 && y>100, up=lastY-y>14;
       if(home&&!document.body.classList.contains('is-typing')&&!cur){
-        if(down)document.body.classList.add('feed-scroll-compact');
-        else if(up||y<50)document.body.classList.remove('feed-scroll-compact');
+        const compact=document.body.classList.contains('feed-scroll-compact');
+        if(down&&!compact){
+          const nav=$('app-bottom-nav'),h=nav?.querySelector('.nav-item');
+          if(h)nav.style.setProperty('--home-x',(h.offsetLeft+h.offsetWidth/2+nav.clientLeft)+'px');
+          document.body.classList.add('feed-scroll-compact');lastY=y;
+        }else if(up||y<50){document.body.classList.remove('feed-scroll-compact');lastY=y;}
+        else lastY=compact?Math.max(lastY,y):Math.min(lastY,y);
       }else document.body.classList.remove('feed-scroll-compact');
-      lastY=y;scrollTick=false;
+      scrollTick=false;
     });
   }
   window.addEventListener('scroll',onScroll,{passive:true});
