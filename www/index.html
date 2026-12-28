@@ -4801,6 +4801,38 @@ if(appEnglish())translateAppTree(document.body,'en');
   new MutationObserver(sync).observe(editor,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
+<script id="xc-compose">
+(function(){
+  const modal=document.getElementById('feed-compose-modal'),box=document.getElementById('feed-composer');
+  if(!modal||!box)return;
+  const header=modal.querySelector('.feed-compose-header'),pub=document.getElementById('feed-publish-btn'),ta=document.getElementById('feed-post-text');
+  const tools=box.querySelector('.feed-composer-tools'),dock=box.querySelector('.rg-dock'),cat=document.getElementById('feed-category-control');
+  if(!header||!pub||!ta||!tools||!dock)return;
+  header.appendChild(pub);
+  if(cat)box.insertBefore(cat,ta);
+  ta.dir='auto';
+  const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+  // الكاميرا
+  const cam=document.createElement('label');cam.className='rg-camera';cam.title='التقاط صورة';cam.setAttribute('aria-label','التقاط صورة');
+  cam.innerHTML=svg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>');
+  const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('capture','environment');input.hidden=true;
+  input.addEventListener('change',e=>handleFeedImage(e));
+  cam.appendChild(input);tools.appendChild(cam);
+  // صف الردود مع التراجع والإعادة
+  const row=document.createElement('div');row.className='xc-reply';
+  row.innerHTML=svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>')+'<span>المواطنون يقدرون يردون</span>';
+  [['undo','تراجع','<path d="M9 7 4 12l5 5M4 12h10a5 5 0 0 1 0 10"/>'],['redo','إعادة','<path d="m15 7 5 5-5 5M20 12H10a5 5 0 0 0 0 10"/>']].forEach(([cmd,label,d])=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',label);b.innerHTML=svg(d);
+    b.addEventListener('click',()=>{ta.focus();document.execCommand(cmd);});row.appendChild(b);
+  });
+  dock.prepend(row);
+  // خانة الكتابة تكبر مع النص
+  const grow=()=>{if(!ta.value){ta.style.removeProperty('height');return;}ta.style.setProperty('height','auto','important');ta.style.setProperty('height',Math.max(56,ta.scrollHeight)+'px','important');};
+  ta.addEventListener('input',grow);
+  new MutationObserver(grow).observe(modal,{attributes:true,attributeFilter:['class']});
+  if(typeof appEnglish==='function'&&appEnglish())translateAppTree(modal,'en');
+})();
+</script>
 </body>
 </html>
 

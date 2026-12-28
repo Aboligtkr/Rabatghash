@@ -9459,3 +9459,48 @@ body #feed-compose-modal .rg-dock .rg-chips button{width:100%;min-width:0;min-he
 body #feed-compose-modal .rg-poll-foot{grid-template-columns:minmax(0,1fr)!important}
 body #feed-compose-modal .rg-days{width:100%}
 body #feed-compose-modal #feed-composer:has(.rg-poll-editor:not([hidden]))>#feed-post-text{height:64px!important;min-height:64px!important}
+
+/* ===== منع التحديد إلا في الرسائل وخانات الكتابة ===== */
+html body,html body *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+html body :is(input,textarea,[contenteditable="true"],.chat-message-text,.chat-message-text *,.chat-reply-quote,.chat-reply-quote *){-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+
+/* ===== نافذة النشر: التصميم الجديد (الألوان من إعدادات العرض) ===== */
+html body #feed-compose-modal .feed-compose-header{direction:ltr;justify-content:space-between!important;border:0!important;padding:8px 14px!important}
+html body #feed-compose-modal .feed-compose-header>div{display:none!important}
+html body #feed-compose-modal .feed-compose-header .rg-x{order:0;margin:0}
+html body #feed-compose-modal .feed-compose-header #feed-publish-btn{order:1;margin:0!important;min-width:76px;height:38px;padding:0 20px!important;border-radius:999px!important;background:var(--primary)!important;color:#fff!important}
+html body #feed-compose-modal .feed-compose-header #feed-publish-btn.x-empty{opacity:.5}
+html body #feed-compose-modal #feed-compose-modal-body{direction:ltr;padding:0!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer{padding:10px 0 0!important;row-gap:10px!important;grid-template-rows:repeat(5,auto) 1fr!important;max-width:720px}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.feed-composer-top{grid-column:1!important;grid-row:1/3!important;margin-left:12px!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>#feed-category-control{display:block!important;grid-column:2;grid-row:1;justify-self:start;position:relative;width:auto}
+html body #feed-compose-modal #feed-composer>#feed-category-control .rg-select-trigger{width:auto;min-height:34px;gap:6px;padding:0 14px;border-radius:999px;border:1px solid var(--border-color);background:transparent;color:var(--primary);font-weight:700}
+html body #feed-compose-modal #feed-composer>#feed-category-control .rg-select-menu{top:calc(100% + 6px);bottom:auto;left:0;right:auto;min-width:190px;z-index:20}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>#feed-post-text{grid-column:2!important;grid-row:2!important;padding:4px 14px 4px 0!important;height:76px!important;min-height:76px!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.feed-gif-preview{grid-row:3!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.feed-image-preview{grid-row:4!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>:is(.feed-gif-preview,.feed-image-preview):not([hidden]){display:block!important;grid-column:2!important;position:relative;margin:0 14px 0 0!important}
+html body #feed-compose-modal #feed-composer :is(.feed-gif-preview,.feed-image-preview) img{display:block;width:100%;height:auto;max-height:360px!important;object-fit:cover;border-radius:16px}
+html body #feed-compose-modal #feed-composer :is(.feed-gif-preview,.feed-image-preview) button{position:absolute;top:8px;right:8px;left:auto;width:30px;height:30px;border:0;border-radius:50%;background:#000c;color:#fff;font-size:20px;line-height:1}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.rg-poll-editor{grid-row:5!important;margin-right:14px}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.rg-dock{grid-row:6!important;gap:0;padding:0 0 env(safe-area-inset-bottom,0px)}
+html body #feed-compose-modal .rg-dock .rg-chips{display:none!important}
+html body #feed-compose-modal .xc-reply{display:flex;align-items:center;gap:8px;padding:6px 14px;border-block:1px solid var(--border-color);color:var(--primary);font-size:calc(14px * var(--fs,1));font-weight:600}
+html body #feed-compose-modal .xc-reply span{margin-right:auto}
+html body #feed-compose-modal .xc-reply svg,html body #feed-compose-modal .rg-camera svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #feed-compose-modal .xc-reply button,html body #feed-compose-modal .rg-camera{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--primary);cursor:pointer}
+html body #feed-compose-modal #feed-composer .feed-composer-bottom{direction:ltr!important;display:flex!important;align-items:center;justify-content:space-between;padding:4px 10px!important;margin:0!important;border:0!important}
+html body #feed-compose-modal .feed-composer-bottom .feed-composer-tools{display:flex!important;gap:6px}
+html body #feed-compose-modal .feed-composer-tools .feed-attach-btn{order:1!important}
+html body #feed-compose-modal .feed-composer-tools .rg-camera{order:2}
+html body #feed-compose-modal .feed-composer-tools .feed-gif-btn{order:3}
+html body #feed-compose-modal .feed-composer-tools .rg-poll-toggle{order:4}
+html body #feed-compose-modal .feed-composer-tools>*{color:var(--primary)!important}
+html body #feed-compose-modal #feed-composer:has(.rg-poll-editor:not([hidden])) .rg-camera{display:none!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer{padding-right:14px!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.rg-dock{margin-right:-14px!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>:is(.feed-gif-preview,.feed-image-preview,.rg-poll-editor){margin-right:0!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>.feed-composer-top{margin-top:0!important;padding:0!important}
+html body #feed-compose-modal #feed-composer>#feed-category-control .rg-select-trigger{box-shadow:none!important}
+html body #feed-compose-modal #feed-composer>#feed-category-control{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html body #feed-compose-modal #feed-compose-modal-body #feed-composer>#feed-post-text{height:56px!important;min-height:56px!important}
