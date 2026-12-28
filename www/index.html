@@ -3758,9 +3758,10 @@ function buildCommunityPostCard(post) {
   header.append(avatar, authorBlock);
 
   const menu = feedElement('div', 'feed-post-menu');
-  if (isShura && post.category === 'announcement') {
-    const pinBtn = feedElement('button', 'feed-mini-action', post.pinned ? '📌' : '⌖');
-    pinBtn.type = 'button'; pinBtn.title = post.pinned ? 'إلغاء تثبيت الإعلان' : 'تثبيت الإعلان'; pinBtn.setAttribute('aria-label', pinBtn.title);
+  if (isShura) {
+    const pinBtn = feedElement('button', 'feed-mini-action rg-pin-btn');
+    pinBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5M8 3h8l-1 6 3 4v2H6v-2l3-4z"/></svg>'; pinBtn.classList.toggle('active', !!post.pinned);
+    pinBtn.type = 'button'; pinBtn.title = post.pinned ? 'إلغاء تثبيت المنشور' : 'تثبيت المنشور'; pinBtn.setAttribute('aria-label', pinBtn.title);
     pinBtn.addEventListener('click', () => setCommunityPostPinned(id));
     menu.appendChild(pinBtn);
   }
@@ -3775,7 +3776,7 @@ function buildCommunityPostCard(post) {
 
   const badges = feedElement('div', 'feed-post-badges');
   badges.appendChild(feedElement('span', 'feed-category', feedCategoryLabels[post.category] || feedCategoryLabels.update));
-  if (post.pinned) badges.appendChild(feedElement('span', 'feed-pinned-label', '📌 إعلان مثبت'));
+  if (post.pinned) badges.appendChild(feedElement('span', 'feed-pinned-label', 'منشور مثبت'));
   if (Array.isArray(shuraMembers) && shuraMembers.includes(author)) badges.appendChild(feedElement('span', 'feed-category', 'عضو مجلس الشورى'));
   article.appendChild(badges);
 
@@ -4212,7 +4213,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
     const menu=el('div','xd-menu');menu.hidden=true;more.onclick=()=>menu.hidden=!menu.hidden;
     const item=(t,fn)=>{const b=el('button','',t);b.onclick=()=>{menu.hidden=true;fn();};menu.append(b);};
     item(L('مشاركة','Share'),()=>shareCommunityPost(post));
-    if(isCitizenUser&&post.category==='announcement'&&shuraMembers.includes(me))item(post.pinned?L('إلغاء التثبيت','Unpin'):L('تثبيت','Pin'),()=>setCommunityPostPinned(id));
+    if(isCitizenUser&&shuraMembers.includes(me))item(post.pinned?L('إلغاء التثبيت','Unpin'):L('تثبيت','Pin'),()=>setCommunityPostPinned(id));
     if(isCitizenUser&&me===author)item(L('حذف المنشور','Delete post'),()=>deleteCommunityPost(id));
     top.append(back,el('strong','',L('المنشور','Post')),more,menu);
 
@@ -4715,6 +4716,52 @@ if(appEnglish())translateAppTree(document.body,'en');
   vv.addEventListener('resize',fit);
   vv.addEventListener('scroll',fit);
   modals.forEach(m=>{let was=false;new MutationObserver(()=>{const now=m.classList.contains('open');if(now!==was){was=now;fit();}}).observe(m,{attributes:true,attributeFilter:['class']});});
+})();
+</script>
+<script id="rg-fixes">
+(function(){
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  const running=new Map();
+  function exit(el,done){
+    if(!el||still.matches||!el.animate||getComputedStyle(el).display==='none')return done();
+    if(running.has(el))return;
+    const a=el.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(28px)'}],{duration:220,easing:'ease-in',fill:'forwards'});
+    running.set(el,a);
+    a.onfinish=()=>{running.delete(el);done();a.cancel();};
+  }
+  const stop=el=>{const a=running.get(el);if(a){a.onfinish=null;a.cancel();running.delete(el);}};
+  function wrap(openName,closeName,find){
+    const open=window[openName],close=window[closeName];
+    if(typeof close==='function')window[closeName]=function(...args){exit(find(args),()=>close.apply(this,args));};
+    if(typeof open==='function')window[openName]=function(...args){stop(find(args));return open.apply(this,args);};
+  }
+  wrap('openFullscreenModal','closeFullscreenModal',a=>document.getElementById(a[0]));
+  wrap('openAppDialog','closeAppDialog',()=>document.getElementById('app-dialog'));
+  wrap('showGame','closeGamePanel',()=>document.getElementById('game-panels'));
+
+  const modal=document.getElementById('feed-compose-modal'),box=document.getElementById('feed-composer');
+  const bottom=box&&box.querySelector('.feed-composer-bottom');
+  if(!modal||!bottom)return;
+  const dock=document.createElement('div');dock.className='rg-dock';
+  const chips=box.querySelector('.rg-chips');
+  if(chips)dock.appendChild(chips);
+  dock.appendChild(bottom);box.appendChild(dock);
+  const pub=document.getElementById('feed-publish-btn');if(pub)bottom.appendChild(pub);
+  dock.addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault();});
+  const vv=window.visualViewport;
+  const fit=()=>{if(!vv)return;modal.style.setProperty('--vvh',vv.height+'px');modal.style.setProperty('--vvt',vv.offsetTop+'px');};
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit();}
+  const openComposer=window.openFeedComposerModal;
+  window.openFeedComposerModal=function(){
+    openComposer.apply(this,arguments);fit();
+    // التركيز داخل نفس الضغطة حتى يفتح الكيبورد على الجوال
+    if(modal.classList.contains('open'))document.getElementById('feed-post-text')?.focus({preventScroll:true});
+  };
+  const poll=box.querySelector('.rg-poll-toggle');
+  const img=document.getElementById('feed-image-preview'),gif=document.getElementById('feed-gif-preview');
+  const sync=()=>{if(poll)poll.hidden=!img.hidden||!gif.hidden;};
+  [img,gif].forEach(n=>new MutationObserver(sync).observe(n,{attributes:true,attributeFilter:['hidden']}));
+  sync();
 })();
 </script>
 </body>
