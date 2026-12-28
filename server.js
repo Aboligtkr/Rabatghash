@@ -581,6 +581,7 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
   const docs = await FcmToken.find({ user: { $in: recipients } }).lean();
   // أجهزة أندرويد المحدثة تستقبل بيانات فقط لترسم إشعار المحادثة بنفسها (عند وجود صورة).
   const chatTokens = new Set(imageUrl ? docs.filter(d => d.chat).map(d => d.token) : []);
+  console.log(`[FCM] style: image=${!!imageUrl} devices=${docs.length} chatDevices=${chatTokens.size}`);
   if (chatTokens.size) {
     const list = [...chatTokens];
     for (let offset = 0; offset < list.length; offset += 500) {
