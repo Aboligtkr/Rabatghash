@@ -491,6 +491,7 @@ const WebPushSubscription = mongoose.model('WebPushSubscription', webPushSchema)
 const fcmTokenSchema = new mongoose.Schema({
     token: { type: String, unique: true, required: true },
     user: String,
+    chat: { type: Boolean, default: false },
     updatedAt: { type: Date, default: Date.now }
 });
 const FcmToken = mongoose.model("FcmToken", fcmTokenSchema);
@@ -578,7 +579,21 @@ async function sendChatPush({ sender, recipient = null, text = '', image = '', c
     return;
   }
   const docs = await FcmToken.find({ user: { $in: recipients } }).lean();
-  const uniqueTokens = [...new Set(docs.map(d => d.token).filter(Boolean))];
+  // أجهزة أندرويد المحدثة تستقبل بيانات فقط لترسم إشعار المحادثة بنفسها (عند وجود صورة).
+  const chatTokens = new Set(imageUrl ? docs.filter(d => d.chat).map(d => d.token) : []);
+  if (chatTokens.size) {
+    const list = [...chatTokens];
+    for (let offset = 0; offset < list.length; offset += 500) {
+      try {
+        await getMessaging().sendEachForMulticast({
+          tokens: list.slice(offset, offset + 500),
+          data: { chat: '1', chatType, sender: senderId, body, avatar: imageUrl },
+          android: { priority: 'high' }
+        });
+      } catch (err) { console.error('[FCM] chat style error:', err); }
+    }
+  }
+  const uniqueTokens = [...new Set(docs.map(d => d.token).filter(t => t && !chatTokens.has(t)))];
   if (!uniqueTokens.length) return;
   for (let offset = 0; offset < uniqueTokens.length; offset += 500) {
     const tokens = uniqueTokens.slice(offset, offset + 500);
@@ -1305,7 +1320,7 @@ io.on('connection', (socket) => {
           return;
         }
         try {
-          await FcmToken.findOneAndUpdate({ token }, { user, updatedAt: new Date() }, { upsert: true, new: true });
+          await FcmToken.findOneAndUpdate({ token }, { user, chat: payload?.chat === true, updatedAt: new Date() }, { upsert: true, new: true });
           if (typeof ack === 'function') ack({ ok: true });
         } catch (err) {
           console.error('FCM token save error:', err);
