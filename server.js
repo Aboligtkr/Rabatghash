@@ -1322,6 +1322,7 @@ io.on('connection', (socket) => {
         }
         try {
           await FcmToken.findOneAndUpdate({ token }, { user, chat: payload?.chat === true, updatedAt: new Date() }, { upsert: true, new: true });
+          console.log(`[FCM] token registered: user=${user} chat=${payload?.chat === true}`);
           if (typeof ack === 'function') ack({ ok: true });
         } catch (err) {
           console.error('FCM token save error:', err);
