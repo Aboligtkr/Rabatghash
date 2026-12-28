@@ -207,12 +207,12 @@
         <div class="games-citizen-actions citizen-only"><button class="games-leaderboard-btn" onclick="openLeaderboard()">🏆 لوحة صدارة اللاعبين <span>عرض الترتيب الكامل ←</span></button></div>
 
         <section id="game-panels" class="game-panels">
-          <div id="game-clicker" class="game-panel" style="display:block"><div class="game-panel-heading"><span>⚡</span><div><b>النقر الخاطف</b><small>اضغط أكبر عدد ممكن خلال 15 ثانية</small></div><button onclick="closeGamePanel()">✕</button></div><h2 id="clicker-score" class="big-game-score">0</h2><button class="games-primary-btn game-main-action" id="clicker-btn" onclick="handleClickGame()">ابدأ التحدي</button></div>
-          <div id="game-sequence" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧩</span><div><b>تسلسل الذاكرة</b><small id="sequence-status">شاهد التسلسل ثم أعده بالترتيب</small></div><button onclick="closeGamePanel()">✕</button></div><div class="sequence-level">المرحلة <b id="sequence-level">1</b> · النقاط <b id="sequence-score">0</b></div><div id="sequence-grid" class="sequence-grid"><button data-pad="0"></button><button data-pad="1"></button><button data-pad="2"></button><button data-pad="3"></button></div><button class="games-primary-btn game-main-action" id="sequence-start" onclick="startSequenceGame()">ابدأ المرحلة الأولى</button></div>
-          <div id="game-math" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧮</span><div><b>سباق الحساب</b><small>30 ثانية · اختر الإجابة الصحيحة</small></div><button onclick="closeGamePanel()">✕</button></div><div class="math-meta"><span>النقاط <b id="math-score">0</b></span><span>الوقت <b id="math-time">30</b></span></div><h2 id="math-question" class="math-question">اضغط ابدأ</h2><div id="math-answers" class="math-answers"></div><button class="games-primary-btn game-main-action" id="math-start" onclick="startMathGame()">ابدأ اللعب</button></div>
-          <div id="game-memory" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧠</span><div><b>مطابقة الرموز</b><small id="memory-status">طابق الرموز المتشابهة! (الوقت: 0 ثانية)</small></div><button onclick="closeGamePanel()">✕</button></div><div class="memory-grid" id="memory-board"></div><button class="games-primary-btn game-main-action" onclick="initMemoryGame()">إعادة اللعبة</button></div>
-          <div id="game-rps" class="game-panel" style="display:none"><div class="game-panel-heading"><span>✊</span><div><b>حجر ورقة مقص</b><small id="rps-status">اختر سلاحك لتحدي النظام</small></div><button onclick="closeGamePanel()">✕</button></div><div class="rps-match-score" id="rps-match-score">أنت 0 — 0 النظام · أول من يصل إلى 3 يفوز</div><div class="rps-choices"><button class="rps-btn" onclick="playRPS('rock')" aria-label="حجر">✊</button><button class="rps-btn" onclick="playRPS('paper')" aria-label="ورقة">✋</button><button class="rps-btn" onclick="playRPS('scissors')" aria-label="مقص">✌️</button></div><h4 id="rps-result" class="rps-result" aria-live="polite"></h4><button class="games-primary-btn game-main-action" id="rps-reset" onclick="resetRPSMatch()">إعادة المواجهة</button></div>
-          <div id="game-arcade" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🕹️</span><div><b>عالم الأركيد</b><small>اختر اللعبة وابدأ المغامرة</small></div><button onclick="closeGamePanel()">✕</button></div><div id="game-tabs" class="arcade-tabs"><button class="btn" onclick="switchGame('bird', this)">Flappy Bird</button><button class="btn" onclick="switchGame('dino', this)">الديناصور والطيور</button></div><div class="scoreboard"><span>النقاط: <b id="current-score">0</b></span><span>أعلى نتيجة: <b id="high-score">0</b></span></div><div class="game-container" style="position:relative;display:inline-block;width:100%"><canvas id="gameCanvas" width="800" height="600" aria-label="Arcade game canvas"></canvas><div id="overlay" class="game-overlay"><h2 id="overlay-title">Flappy Bird</h2><p id="overlay-desc">اضغط للقفز وتفادي العقبات</p><button class="games-primary-btn" onclick="startGame()">ابدأ اللعب</button></div></div></div>
+          <div id="game-clicker" class="game-panel" style="display:block"><div class="game-panel-heading"><span>⚡</span><div><b>النقر الخاطف</b><small>اضغط أكبر عدد ممكن خلال 15 ثانية</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><h2 id="clicker-score" class="big-game-score">0</h2><button class="games-primary-btn game-main-action" id="clicker-btn" onclick="handleClickGame()">ابدأ التحدي</button></div>
+          <div id="game-sequence" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧩</span><div><b>تسلسل الذاكرة</b><small id="sequence-status">شاهد التسلسل ثم أعده بالترتيب</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><div class="sequence-level">المرحلة <b id="sequence-level">1</b> · النقاط <b id="sequence-score">0</b></div><div id="sequence-grid" class="sequence-grid"><button data-pad="0"></button><button data-pad="1"></button><button data-pad="2"></button><button data-pad="3"></button></div><button class="games-primary-btn game-main-action" id="sequence-start" onclick="startSequenceGame()">ابدأ المرحلة الأولى</button></div>
+          <div id="game-math" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧮</span><div><b>سباق الحساب</b><small>30 ثانية · اختر الإجابة الصحيحة</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><div class="math-meta"><span>النقاط <b id="math-score">0</b></span><span>الوقت <b id="math-time">30</b></span></div><h2 id="math-question" class="math-question">اضغط ابدأ</h2><div id="math-answers" class="math-answers"></div><button class="games-primary-btn game-main-action" id="math-start" onclick="startMathGame()">ابدأ اللعب</button></div>
+          <div id="game-memory" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🧠</span><div><b>مطابقة الرموز</b><small id="memory-status">طابق الرموز المتشابهة! (الوقت: 0 ثانية)</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><div class="memory-grid" id="memory-board"></div><button class="games-primary-btn game-main-action" onclick="initMemoryGame()">إعادة اللعبة</button></div>
+          <div id="game-rps" class="game-panel" style="display:none"><div class="game-panel-heading"><span>✊</span><div><b>حجر ورقة مقص</b><small id="rps-status">اختر سلاحك لتحدي النظام</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><div class="rps-match-score" id="rps-match-score">أنت 0 — 0 النظام · أول من يصل إلى 3 يفوز</div><div class="rps-choices"><button class="rps-btn" onclick="playRPS('rock')" aria-label="حجر">✊</button><button class="rps-btn" onclick="playRPS('paper')" aria-label="ورقة">✋</button><button class="rps-btn" onclick="playRPS('scissors')" aria-label="مقص">✌️</button></div><h4 id="rps-result" class="rps-result" aria-live="polite"></h4><button class="games-primary-btn game-main-action" id="rps-reset" onclick="resetRPSMatch()">إعادة المواجهة</button></div>
+          <div id="game-arcade" class="game-panel" style="display:none"><div class="game-panel-heading"><span>🕹️</span><div><b>عالم الأركيد</b><small>اختر اللعبة وابدأ المغامرة</small></div><button onclick="closeGamePanel()" class="rg-x" aria-label="إغلاق">✕</button></div><div id="game-tabs" class="arcade-tabs"><button class="btn" onclick="switchGame('bird', this)">Flappy Bird</button><button class="btn" onclick="switchGame('dino', this)">الديناصور والطيور</button></div><div class="scoreboard"><span>النقاط: <b id="current-score">0</b></span><span>أعلى نتيجة: <b id="high-score">0</b></span></div><div class="game-container" style="position:relative;display:inline-block;width:100%"><canvas id="gameCanvas" width="800" height="600" aria-label="Arcade game canvas"></canvas><div id="overlay" class="game-overlay"><h2 id="overlay-title">Flappy Bird</h2><p id="overlay-desc">اضغط للقفز وتفادي العقبات</p><button class="games-primary-btn" onclick="startGame()">ابدأ اللعب</button></div></div></div>
         </section>
       </div>
 
@@ -348,7 +348,7 @@
   <div id="citizens-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>🎖️ سجل السيرة الملكية والأوسمة</h3>
-      <button class="close-chat-btn" onclick="closeFullscreenModal('citizens-fullscreen-modal')">إغلاق ✕</button>
+      <button onclick="closeFullscreenModal('citizens-fullscreen-modal')" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body">
       <div id="citizens-list"></div>
@@ -375,7 +375,7 @@
   <div id="passport-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>📜 التقديم على الجواز الربطخشاوي</h3>
-      <button class="close-chat-btn" onclick="closeFullscreenModal('passport-fullscreen-modal')">إغلاق ✕</button>
+      <button onclick="closeFullscreenModal('passport-fullscreen-modal')" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><div><h2>الجواز الربطخشاوي</h2><p>طلب إصدار أو تجديد الجواز الرسمي</p></div></div><div class="sv-card"><div class="sv-field"><label>نوع الطلب</label><div class="sv-seg"><label><input type="radio" name="pass-kind" value="إصدار جديد" checked><span>إصدار جديد</span></label><label><input type="radio" name="pass-kind" value="تجديد"><span>تجديد</span></label></div></div><div class="sv-field"><label>الاسم الكامل</label><input type="text" id="pass-fullname" maxlength="80" placeholder="الاسم الكامل"></div><button type="button" class="sv-btn" onclick="sendPassportRequest()">إرسال الطلب</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
@@ -383,7 +383,7 @@
   <div id="complaint-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>📩 الشكاوى والمقترحات</h3>
-      <button class="close-chat-btn" onclick="closeFullscreenModal('complaint-fullscreen-modal')">إغلاق ✕</button>
+      <button onclick="closeFullscreenModal('complaint-fullscreen-modal')" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><h2>الشكاوى والمقترحات</h2><p>رأيك يصل إلى إدارة المملكة مباشرة</p></div></div><div class="sv-card"><div class="sv-field"><label>نوع الرسالة</label><div class="sv-seg"><label><input type="radio" name="complaint-kind" value="شكوى" checked><span>شكوى</span></label><label><input type="radio" name="complaint-kind" value="اقتراح"><span>اقتراح</span></label></div></div><div class="sv-field"><label>التفاصيل</label><textarea id="complaint-text" maxlength="1000" placeholder="اكتب التفاصيل هنا..."></textarea></div><button type="button" class="sv-btn" onclick="sendComplaintEmail()">إرسال الرسالة</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
@@ -391,7 +391,7 @@
   <div id="social-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>🌐 حسابات المملكة الربطخشاوية</h3>
-      <button class="close-chat-btn" onclick="closeFullscreenModal('social-fullscreen-modal')">إغلاق ✕</button>
+      <button onclick="closeFullscreenModal('social-fullscreen-modal')" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><h2>حسابات المملكة</h2><p>تابع أخبارنا على حساباتنا الرسمية</p></div></div><div class="sv-accounts"><a class="sv-account x" href="https://x.com/RabatghashEN" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="M5 4l14 16M19 4 5 20"/></svg></span><span class="sv-who"><b>إكس (تويتر)</b><small dir="ltr">@RabatghashEN</small></span><em>متابعة</em></a><a class="sv-account ig" href="https://instagram.com/rabatghash" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><path d="M16.5 7.5h.01"/></svg></span><span class="sv-who"><b>إنستغرام</b><small dir="ltr">@rabatghash</small></span><em>متابعة</em></a><a class="sv-account tt" href="https://tiktok.com/@rabatghash" target="_blank" rel="noopener"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span><span class="sv-who"><b>تيك توك</b><small dir="ltr">@rabatghash</small></span><em>متابعة</em></a></div></div>
   </div>
@@ -399,13 +399,13 @@
   <div id="shura-fullscreen-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>🏛️ تقديم طلب رسمي للمملكة</h3>
-      <button class="close-chat-btn" onclick="closeFullscreenModal('shura-fullscreen-modal')">إغلاق ✕</button>
+      <button onclick="closeFullscreenModal('shura-fullscreen-modal')" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body sv-body"><div class="sv-hero"><span class="sv-icon"><svg viewBox="0 0 24 24"><path d="m3 9 9-6 9 6M5 10v9m4-9v9m6-9v9m4-9v9M3 21h18M2 10h20"/></svg></span><div><h2><span id="sv-join-title">طلب العضوية</span></h2><p><span id="sv-join-desc">قدّم طلبك للحصول على المواطنة الربطخشاوية</span></p></div></div><ol class="sv-steps"><li>املأ الطلب</li><li>أرسله بالبريد</li><li>انتظر رد المجلس</li></ol><div class="sv-card"><div class="sv-field"><label>الاسم الثلاثي</label><input type="text" id="shura-fullname" maxlength="80" placeholder="الاسم الثلاثي (مطلوب)"></div><div class="sv-field"><label>سبب الطلب والخبرات</label><textarea id="shura-reason" maxlength="1000" placeholder="سبب الطلب والخبرات..."></textarea></div><button type="button" class="sv-btn" onclick="sendShuraRequest()">إرسال الطلب</button><p class="sv-note">سيُفتح تطبيق البريد برسالة جاهزة، راجعها ثم اضغط إرسال.</p></div></div>
   </div>
 
   <div id="private-chat-modal" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closePrivateChat()" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><span class="chat-top-logo" id="private-chat-avatar" aria-hidden="true"></span></div>
+    <div class="modal-header chat-topbar"><button onclick="closePrivateChat()" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong id="private-chat-title">محادثة خاصة</strong><small id="private-chat-subtitle">محادثة خاصة</small></div><span class="chat-top-logo" id="private-chat-avatar" aria-hidden="true"></span></div>
     <div id="private-chat-box" class="chat-box-body" aria-live="polite"></div>
     <div id="private-editing-hint" class="chat-editing-hint"><span>✎ <span class="editing-hint-label">تعديل الرسالة</span></span><button type="button" aria-label="إلغاء التعديل" onclick="cancelChatEdit()">×</button></div>
     <div id="private-reply-preview" class="chat-reply-preview" hidden></div>
@@ -413,7 +413,7 @@
     <div class="chat-footer"><button type="button" class="chat-gif-btn" onclick="openKlipyPicker('private')" title="إرسال GIF">GIF</button><label class="img-upload-btn" title="إرفاق صورة" aria-label="إرفاق صورة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H10L8.5 6H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.5L14 4Z"></path><circle cx="12" cy="13" r="3.5"></circle></svg><input type="file" accept="image/*" style="display:none" onchange="sendPrivateImage(event)"></label><input type="text" id="private-chat-input" placeholder="اكتب رسالة خاصة…" onkeydown="if(event.key==='Enter')sendPrivateMessage()"><span id="private-recording-label" class="chat-recording-label">جارٍ تسجيل الرسالة</span><button type="button" class="chat-voice-btn" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية" onclick="toggleVoiceRecording('private')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"></path></svg></button><button type="button" class="btn chat-send-btn" aria-label="إرسال" title="إرسال" onclick="sendPrivateMessage()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg></button></div>
   </div>
   <div id="chat-modal-public" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closeChat('public')" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong>الدردشة العامة</strong><small>مجتمع المملكة الربطخشاوية</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
+    <div class="modal-header chat-topbar"><button onclick="closeChat('public')" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong>الدردشة العامة</strong><small>مجتمع المملكة الربطخشاوية</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
 
     <div id="chat-box-public" class="chat-box-body">
       <div class="chat-msg"><b>النظام:</b> أهلاً بك في الدردشة العامة للمملكة 👑</div>
@@ -433,7 +433,7 @@
   </div>
 
   <div id="chat-modal-shura" class="fullscreen-modal">
-    <div class="modal-header chat-topbar"><button class="chat-top-close" onclick="closeChat('shura')" aria-label="إغلاق">‹</button><div class="chat-top-title"><strong>مجلس الشورى</strong><small>المحادثة الخاصة بالأعضاء</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
+    <div class="modal-header chat-topbar"><button onclick="closeChat('shura')" class="rg-x" aria-label="إغلاق">✕</button><div class="chat-top-title"><strong>مجلس الشورى</strong><small>المحادثة الخاصة بالأعضاء</small></div><img class="chat-top-logo" src="assets/logo/logo.png" alt="شعار المملكة"></div>
 
     <div id="chat-box-shura" class="chat-box-body">
       <div class="chat-msg"><b>النظام:</b> مرحباً بكم أعضاء مجلس الشورى المحترمين 🏛️</div>
@@ -479,7 +479,7 @@
   <div id="leaderboard-modal" class="fullscreen-modal">
     <div class="modal-header">
       <h3>🏆 لوحة صدارة الألعاب والبطولات</h3>
-      <button class="close-chat-btn" onclick="closeLeaderboard()">إغلاق ✕</button>
+      <button onclick="closeLeaderboard()" class="rg-x" aria-label="إغلاق">✕</button>
     </div>
     <div class="modal-body" style="background: var(--bg-main);">
       <h4 style="color:var(--primary); margin-bottom: 14px; font-weight:700;">ترتيب اللاعبين المواطنين · أفضل النتائج والبطولة الأسبوعية</h4>
@@ -488,13 +488,13 @@
   </div>
 
   <div id="feed-image-viewer" class="fullscreen-modal feed-image-viewer" onclick="if(event.target===this)closeFeedImage()">
-    <div class="modal-header"><strong>عرض الصورة</strong><button type="button" class="close-chat-btn" onclick="saveChatImage(event)">حفظ الصورة</button><button type="button" class="close-chat-btn" onclick="closeFeedImage()">إغلاق ✕</button></div>
+    <div class="modal-header"><strong>عرض الصورة</strong><button type="button" class="close-chat-btn" onclick="saveChatImage(event)">حفظ الصورة</button><button type="button" onclick="closeFeedImage()" class="rg-x" aria-label="إغلاق">✕</button></div>
     <div class="modal-body"><img id="feed-image-viewer-img" alt="صورة من منشورات المجتمع"></div>
   </div>
 
   <div id="chat-image-viewer" class="chat-image-viewer" role="dialog" aria-modal="true" aria-label="عرض الصورة" onclick="if(event.target===this)closeChatImage()">
     <div class="chat-image-viewer-toolbar">
-      <button type="button" onclick="closeChatImage()" aria-label="إغلاق">✕</button>
+      <button type="button" onclick="closeChatImage()" class="rg-x" aria-label="إغلاق">✕</button>
       <button type="button" class="chat-image-viewer-save" onclick="saveChatImage(event)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5M12 15V3"></path></svg><span id="chat-image-save-label">حفظ الصورة</span></button>
     </div>
     <img id="chat-image-viewer-img" alt="صورة من المحادثة">
@@ -1346,8 +1346,7 @@ localStorage.removeItem('rg_dm_token');
       replay.style.cssText='min-height:46px;padding:0 22px;border-radius:13px;font-weight:900;';
       replay.onclick=()=>{ closeGameResult(); if(replayAction && typeof window[replayAction]==='function') window[replayAction](); };
       const close = document.createElement('button');
-      close.type='button'; close.textContent='إغلاق';
-      close.style.cssText='min-height:46px;padding:0 22px;border-radius:13px;border:1px solid var(--border-color);background:var(--bg-main);color:var(--text-main);font-weight:800;';
+      close.type='button'; close.textContent='✕'; close.className='rg-x'; close.setAttribute('aria-label','إغلاق');
       close.onclick=closeGameResult;
       actions.append(replay,close); card.append(h,p,actions); modal.appendChild(card);
       modal.style.display='flex';
@@ -1919,6 +1918,8 @@ localStorage.removeItem('rg_dm_token');
   <script>
     const RG_API_BASE = "https://rabatghash.onrender.com";
     const socket = io(RG_API_BASE, {
+      // يرسل رمز الجلسة مع كل اتصال حتى يعرف السيرفر المستخدم قبل أي رسالة أو منشور.
+      auth: cb => cb({ token: localStorage.getItem('rg_dm_token') || '' }),
       // ابدأ بالـ polling الأكثر تحملاً للشبكات المتقطعة ثم ارفع الاتصال إلى WebSocket.
       transports: ['polling', 'websocket'],
       upgrade: true,
@@ -2695,6 +2696,17 @@ function cancelChatEdit(type) {
     let privatePeer = null;
     let privateAuth = false;
     let privatePassword = '';
+    function requireRelogin() {
+      ['saved_user','saved_role','saved_is_citizen','rg_dm_token'].forEach(k => localStorage.removeItem(k));
+      isCitizenUser = false;
+      sessionStorage.setItem('rg_session_expired', '1');
+      location.reload();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!sessionStorage.getItem('rg_session_expired')) return;
+      sessionStorage.removeItem('rg_session_expired');
+      setTimeout(() => showAppNotice('انتهت الجلسة، سجّل الدخول مرة ثانية.'), 300);
+    });
     function authenticatePrivate(callback) {
   const finish = ok => { if (typeof callback === 'function') callback(!!ok); };
   if (!isCitizenUser || !currentUser || !socket?.connected) {
@@ -2709,6 +2721,7 @@ function cancelChatEdit(type) {
   if (!payload) {
     privateAuth = false;
     finish(false);
+    requireRelogin();
     return;
   }
   let settled = false;
@@ -2732,6 +2745,9 @@ function cancelChatEdit(type) {
       // احتفظ بالرمز عند أخطاء الشبكة أو الخادم المؤقتة، ولا تعتبرها تسجيل خروج.
       if (!privateAuth && token && /invalid|expired|غير صالح|منتهي/i.test(String(res?.error || ''))) {
         localStorage.removeItem('rg_dm_token');
+        finish(false);
+        requireRelogin();
+        return;
       }
       finish(privateAuth);
     });
@@ -2995,6 +3011,12 @@ Object.assign(APP_TRANSLATIONS, {
 });
 
 // Added translations for the community feed and new accessible controls.
+Object.assign(APP_TRANSLATIONS,{
+'🏛️ تقديم طلب رسمي للمملكة':'🏛️ Submit an official request to the Kingdom','تقديم طلب رسمي للمملكة':'Submit an official request to the Kingdom',
+'أهلاً بك في المجلس العام للمملكة':'Welcome to the Kingdom public chat','مرحباً بكم أعضاء مجلس الشورى المحترمين':'Welcome, honorable Shura Council members',
+'لوحة صدارة الألعاب والبطولات':'Games & tournaments leaderboard','الأكثر تداولاً من KLIPY':'Trending on KLIPY','إضافة GIF':'Add GIF','البحث عن GIF':'Search GIFs','ابحث عن GIF...':'Search GIFs...'
+});
+APP_TRANSLATIONS['أهلاً بك في الدردشة العامة للمملكة']='Welcome to the Kingdom public chat';
 Object.assign(APP_TRANSLATIONS, {
   "نبض المجتمع":"Community Pulse",
   "مساحة تجمع أخبار المملكة وأفكار المواطنين وإنجازاتهم.":"A space for Kingdom news, citizens’ ideas and achievements.",
@@ -3125,6 +3147,7 @@ const APP_DYNAMIC_TRANSLATIONS=[
   [/^انتهى الوقت! عدد النقرات: (\d+)$/, 'Time is up! Total taps: $1'],
   [/^طابق الرموز المتشابهة! \(الوقت: (\d+) ثانية\)$/, 'Match the identical symbols! (Time: $1 seconds)'],
   [/^أحسنت! فزت في لعبة الذاكرة خلال (\d+) ثانية 🎉$/, 'Well done! You won the memory game in $1 seconds 🎉'],
+  [/^طابق الرموز المتشابهة! \(الوقت: (\d+) ثانية · المحاولات: (\d+)\)$/, 'Match the identical symbols! (Time: $1 seconds · Moves: $2)'],
   [/^أنت: (.+) \| النظام: (.+) -> (.*)$/, 'You: $1 | System: $2 -> $3']
 ];
 Object.assign(APP_TRANSLATIONS,{"شعار المملكة": "Kingdom emblem", "شعار": "Logo", "معاينة الصورة": "Image preview", "إزالة الصورة": "Remove image", "تصنيف المشاركة": "Post category", "سجّل الدخول كمواطن لتكتب المنشورات وتشارك بالتعليقات والتفاعلات.": "Sign in as a citizen to post, comment and react.", "ابحث في المنشورات...": "Search posts…", "الأحدث": "Latest", "ترتيب المنشورات": "Sort posts", "تحديث المنشورات": "Refresh posts", "تصفية المنشورات": "Filter posts", "الإعلانات": "Announcements", "النقاشات": "Discussions", "الإنجازات": "Achievements", "المحفوظات": "Saved", "جارٍ تحميل منشورات المجتمع...": "Loading community posts…", "حجر": "Rock", "ورقة": "Paper", "مقص": "Scissors", "يمكنك حفظ تقدّم الأذكار على هذا الجهاز والعودة إليه متى شئت.": "Your progress is saved on this device.", "تحديث الإشعارات": "Refresh notifications", "القائمة الجانبية": "Side menu", "التنقل الرئيسي": "Main navigation", "عرض الصورة": "View image", "صورة من منشورات المجتمع": "Community post image", "صورة من المحادثة": "Chat image", "سجّل الدخول كمواطن أولاً لتفعيل الإشعارات.": "Sign in as a citizen to enable notifications.", "هذا المتصفح لا يدعم إشعارات الويب.": "This browser does not support web notifications.", "لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.": "Notifications were not allowed. Enable them in browser settings.", "تم تفعيل إشعارات المتصفح بنجاح.": "Browser notifications enabled.", "ستصلك التنبيهات عبر هذا المتصفح": "You will get alerts in this browser", "تعذر تفعيل إشعارات المتصفح.": "Could not enable browser notifications.", "تعذر الاتصال بالسيرفر بعد الانتظار. تحقق من الاتصال وحاول مجدداً.": "Could not reach the server. Check your connection and try again.", "جارٍ الاتصال بالسيرفر...": "Connecting to the server…", "الرجاء كتابة تفاصيل الشكوى أو الاقتراح أولاً.": "Please write your complaint or suggestion first.", "الرجاء كتابة الاسم الكامل.": "Please enter your full name.", "الرجاء ملء كافة البيانات المطلوبة.": "Please fill in all required fields.", "الرجاء كتابة سبب ومبررات طلب الإشراف.": "Please explain why you are applying.", "لوحة الصدارة متاحة للمواطنين فقط": "The leaderboard is for citizens only", "حذف المشاركة": "Delete post", "حذف المشاركة؟": "Delete post?", "حذف المنشور": "Delete post", "حذف التعليق": "Delete comment", "حذف الرد": "Delete reply", "هل تريد حذف تعليقك؟": "Delete your comment?", "هل تريد حذف ردك؟": "Delete your reply?", "هذه الميزة متاحة للمواطنين المسجلين فقط.": "This feature is for registered citizens only.", "تم نشر مشاركتك في المجتمع.": "Your post was published.", "اكتب نصاً أو أرفق صورة قبل النشر.": "Write something or attach an image first.", "ترجمة إلى الإنجليزية": "Translate to English", "إخفاء الترجمة": "Hide translation", "إلغاء التثبيت": "Unpin", "تثبيت": "Pin", "الأكثر صلة": "Most relevant", "لا توجد ردود بعد.": "No replies yet.", "اكتب ردك...": "Write your reply…"});
@@ -3136,10 +3159,13 @@ function translateAppString(value){
   let result=String(value);
   let changed=false;
   const entries=Object.entries(APP_TRANSLATIONS)
-    .filter(([source])=>source.length>=3 && /[\\u0600-\\u06FF]/.test(source))
+    .filter(([source])=>source.length>=3 && /[\u0600-\u06FF]/.test(source))
     .sort((a,b)=>b[0].length-a[0].length);
   for(const [source,target] of entries){
-    if(result.includes(source)){result=result.split(source).join(target);changed=true;}
+    if(!result.includes(source))continue;
+    const word=new RegExp('(^|[^\\u0600-\\u06FF])'+source.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\u0600-\\u06FF])','g');
+    const next=result.replace(word,(_,before)=>before+target);
+    if(next!==result){result=next;changed=true;}
   }
   return changed?result:null;
 }
@@ -4023,7 +4049,7 @@ async function voteRgPoll(pollId){const selected=document.querySelector(`input[n
 async function createRgDocument(){const payload={title:document.getElementById('rg-doc-title')?.value||'',description:document.getElementById('rg-doc-desc')?.value||'',category:document.getElementById('rg-doc-category')?.value||'other',url:document.getElementById('rg-doc-url')?.value||''};const r=await rgEmit('document_create',payload);if(!r.ok)return showAppNotice(r.error);rgServiceState.documents.unshift(r.document);renderRgService('documents');showAppNotice('تمت إضافة الوثيقة.');}
 async function deleteRgDocument(documentId){if(!await appConfirm(rgT('هل تريد حذف هذه الوثيقة؟'),{title:appEnglish()?'Delete document?':'حذف الوثيقة؟',confirmText:appEnglish()?'Delete':'حذف'}))return;const r=await rgEmit('document_delete',{documentId});if(!r.ok)return showAppNotice(r.error);rgServiceState.documents=rgServiceState.documents.filter(x=>x._id!==documentId);renderRgService('documents');}
 async function markRgInboxRead(all,id){const r=await rgEmit('inbox_read',all?{all:true}:{notificationId:id});if(!r.ok)return showAppNotice(r.error);if(all)rgServiceState.inbox.forEach(x=>x.readAt=new Date());else{const item=rgServiceState.inbox.find(x=>x._id===id);if(item)item.readAt=new Date();}renderRgService('inbox');}
-function viewRgStory(id){const story=rgServiceState.stories.find(x=>String(x._id)===String(id));if(!story)return;const overlay=document.createElement('div');overlay.className='fullscreen-modal open';overlay.style.cssText='z-index:10050;display:flex;align-items:center;justify-content:center;padding:24px;background:#05070bea';overlay.innerHTML=`<button type="button" aria-label="${rgT('إغلاق')}" style="position:absolute;top:24px;inset-inline-end:20px;background:#ffffff22;color:white;border:0;border-radius:50%;width:42px;height:42px;font-size:24px" onclick="this.parentElement.remove()">×</button><div style="width:min(100%,520px);color:white;text-align:center">${story.image?`<img src="${story.image}" alt="" style="width:100%;max-height:70vh;object-fit:contain">`:''}<h3 style="margin:16px">${rgEsc(story.text)}</h3><p>${rgEsc(story.author)}</p></div>`;overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});document.body.appendChild(overlay);}
+function viewRgStory(id){const story=rgServiceState.stories.find(x=>String(x._id)===String(id));if(!story)return;const overlay=document.createElement('div');overlay.className='fullscreen-modal open';overlay.style.cssText='z-index:10050;display:flex;align-items:center;justify-content:center;padding:24px;background:#05070bea';overlay.innerHTML=`<button type="button" aria-label="${rgT('إغلاق')}" class="rg-x rg-x-on-dark" style="position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px" onclick="this.parentElement.remove()">✕</button><div style="width:min(100%,520px);color:white;text-align:center">${story.image?`<img src="${story.image}" alt="" style="width:100%;max-height:70vh;object-fit:contain">`:''}<h3 style="margin:16px">${rgEsc(story.text)}</h3><p>${rgEsc(story.author)}</p></div>`;overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});document.body.appendChild(overlay);}
 socket.on('story_created',story=>{if(!story?._id)return;rgServiceState.stories.unshift(story);if(rgServiceState.active==='stories')renderRgService('stories');});
 socket.on('calendar_changed',()=>{rgServiceState.loaded.calendar=false;if(rgServiceState.active==='calendar')loadRgService('calendar');});
 socket.on('poll_changed',()=>{rgServiceState.loaded.polls=false;if(rgServiceState.active==='polls')loadRgService('polls');});
@@ -4047,7 +4073,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
 </script>
 
   <div id="feed-compose-modal" class="fullscreen-modal feed-compose-modal" role="dialog" aria-modal="true" aria-labelledby="feed-compose-title">
-    <div class="modal-header feed-compose-header"><div><h3 id="feed-compose-title">إنشاء منشور</h3><small>شارك أفكارك مع المجتمع</small></div><button type="button" class="close-chat-btn" onclick="closeFeedComposerModal()" aria-label="إغلاق">إغلاق ×</button></div>
+    <div class="modal-header feed-compose-header"><div><h3 id="feed-compose-title">إنشاء منشور</h3><small>شارك أفكارك مع المجتمع</small></div><button type="button" onclick="closeFeedComposerModal()" class="rg-x" aria-label="إغلاق">✕</button></div>
     <div class="modal-body feed-compose-modal-body" id="feed-compose-modal-body"></div>
   </div>
 
@@ -4328,7 +4354,7 @@ socket.on('inbox_new',item=>{rgServiceState.inbox.unshift(item);updateInboxBadge
   const modal=$('feed-compose-modal'),head=modal&&modal.querySelector('.feed-compose-header');
   const pub=$('feed-publish-btn'),ta=$('feed-post-text'),prev=$('feed-image-preview');
   if(head&&pub){
-    const close=head.querySelector('.close-chat-btn');
+    const close=head.querySelector('.rg-x');
     if(close){close.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';close.setAttribute('aria-label','إغلاق');head.insertBefore(close,head.firstChild);}
     pub.textContent='نشر';pub.classList.add('x-post-btn');
   }
@@ -4390,7 +4416,7 @@ try{updateHomeComposeFab()}catch(e){}
 
 <div id="klipy-picker" class="klipy-picker" aria-hidden="true">
   <div class="klipy-picker-card" role="dialog" aria-modal="true" aria-label="البحث عن GIF">
-    <div class="klipy-picker-head"><strong>GIF</strong><button type="button" onclick="closeKlipyPicker()" aria-label="إغلاق">×</button></div>
+    <div class="klipy-picker-head"><strong>GIF</strong><button type="button" onclick="closeKlipyPicker()" class="rg-x" aria-label="إغلاق">✕</button></div>
     <div class="klipy-picker-search"><input id="klipy-search-input" type="search" placeholder="ابحث عن GIF..." onkeydown="if(event.key==='Enter')searchKlipyGifs()"><button type="button" onclick="searchKlipyGifs()">بحث</button></div>
     <div id="klipy-results" class="klipy-results"><p class="klipy-hint">الأكثر تداولاً من KLIPY</p></div>
     <div class="klipy-attribution">Search KLIPY · Powered by KLIPY</div>

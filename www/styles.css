@@ -9144,3 +9144,14 @@ img,video,canvas{max-width:100%}
   body .chat-footer .chat-gif-btn,body .chat-footer .img-upload-btn,body .chat-footer .chat-voice-btn,body .chat-footer .chat-send-btn{width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important}
   body .chat-footer input[type="text"]{min-width:0!important;padding-inline:8px!important;font-size:13px!important}
 }
+
+/* زر الإغلاق الموحد: X بدون خلفية، لونه حسب الثيم */
+html body button.rg-x{display:inline-grid!important;place-items:center;flex:0 0 auto;width:44px!important;height:44px!important;min-width:44px;min-height:44px!important;margin:0;padding:0!important;border:0!important;border-radius:50%;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--text-main)!important;font-size:24px!important;line-height:1!important;cursor:pointer}
+html body button.rg-x svg{width:24px;height:24px;margin:0}
+html body button.rg-x.rg-x-on-dark,html body [id*="image"] button.rg-x{color:#fff!important}
+/* الآيباد والشاشات الكبيرة: بدون خطوط جانبية، ورأس النوافذ قريب من الأعلى */
+@media (min-width:700px){
+  body #tab-feed.community-feed-section{border-inline:0!important}
+  body .fullscreen-modal{padding-top:max(12px,env(safe-area-inset-top))}
+}
+.side-menu:not(.open){box-shadow:none!important}
