@@ -29,7 +29,7 @@
   <meta name="theme-color" content="#f5f8f7">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="المملكة الإسلامية الربطخشاوية — مجتمع واحد، تاريخ واحد، راية واحدة.">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <title>IKR Service</title>
 
 <link rel="stylesheet" href="styles.css">
@@ -404,7 +404,7 @@
       </section>
       <section class="sv-card ap-section">
         <h4>اللون</h4>
-        <div class="ap-colors" role="radiogroup" aria-label="اللون"><button type="button" class="ap-color" role="radio" data-accent-choice="blue" style="--swatch:#668ba5" aria-label="أزرق" onclick="setAccent('blue')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="yellow" style="--swatch:#ffd400" aria-label="أصفر" onclick="setAccent('yellow')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="pink" style="--swatch:#f91880" aria-label="وردي" onclick="setAccent('pink')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="purple" style="--swatch:#7856ff" aria-label="بنفسجي" onclick="setAccent('purple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="orange" style="--swatch:#ff7a00" aria-label="برتقالي" onclick="setAccent('orange')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="green" style="--swatch:#00ba7c" aria-label="أخضر" onclick="setAccent('green')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button></div>
+        <div class="ap-colors" role="radiogroup" aria-label="اللون"><button type="button" class="ap-color" role="radio" data-accent-choice="blue" style="--swatch:#668ba5" aria-label="أزرق" onclick="setAccent('blue')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="yellow" style="--swatch:#a8925a" aria-label="أصفر" onclick="setAccent('yellow')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="pink" style="--swatch:#ab6c83" aria-label="وردي" onclick="setAccent('pink')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="purple" style="--swatch:#847cab" aria-label="بنفسجي" onclick="setAccent('purple')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="orange" style="--swatch:#ac7d5c" aria-label="برتقالي" onclick="setAccent('orange')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button><button type="button" class="ap-color" role="radio" data-accent-choice="green" style="--swatch:#5c917c" aria-label="أخضر" onclick="setAccent('green')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button></div>
       </section>
       <section class="ap-themes">
         <h4>الثيم</h4>
@@ -4687,6 +4687,34 @@ if(appEnglish())translateAppTree(document.body,'en');
   paint(rgApplyLook());
   if(typeof APP_TRANSLATIONS==='object')Object.assign(APP_TRANSLATIONS,{'العرض':'Appearance','حجم الخط واللون والثيم':'Font size, color and theme','حجم الخط':'Font size','اللون':'Color','الثيم':'Theme','المملكة':'Kingdom','هكذا ستظهر المنشورات والرسائل في التطبيق. حرّك الشريط لتختار الحجم المريح لك، مع':'This is how posts and messages will look in the app. Move the slider to pick a comfortable size, with','@المملكة':'@Kingdom','أزرق':'Blue','أصفر':'Yellow','وردي':'Pink','بنفسجي':'Purple','برتقالي':'Orange','أخضر':'Green'});
   try{if(appEnglish())translateAppTree(document.getElementById('appearance-modal'),'en'),translateAppTree(document.getElementById('appearance-card'),'en');}catch(e){}
+})();
+</script>
+<script id="chat-keyboard-fit">
+(function(){
+  const vv=window.visualViewport;
+  if(!vv)return;
+  const modals=[...document.querySelectorAll('#private-chat-modal,[id^="chat-modal-"]')];
+  let full=window.innerHeight, width=window.innerWidth;
+  function fit(){
+    if(window.innerWidth!==width){width=window.innerWidth;full=window.innerHeight;}
+    full=Math.max(full,window.innerHeight);
+    const keyboard=full-vv.height>120;
+    modals.forEach(m=>{
+      const box=m.querySelector('.chat-box-body');
+      const open=m.classList.contains('open');
+      const atBottom=box&&box.scrollHeight-box.scrollTop-box.clientHeight<90;
+      if(open&&keyboard){
+        // نحصر النافذة بالمساحة الظاهرة فوق الكيبورد فيبقى الاسم بمكانه
+        for(const [k,v] of [['top',vv.offsetTop+'px'],['height',vv.height+'px'],['min-height','0'],['bottom','auto']])m.style.setProperty(k,v,'important');
+      }else['top','height','min-height','bottom'].forEach(k=>m.style.removeProperty(k));
+      const had=m.classList.contains('kb-open');
+      if(had!==(open&&keyboard))m.classList.toggle('kb-open',open&&keyboard);
+      if(box&&open&&atBottom)box.scrollTop=box.scrollHeight;
+    });
+  }
+  vv.addEventListener('resize',fit);
+  vv.addEventListener('scroll',fit);
+  modals.forEach(m=>{let was=false;new MutationObserver(()=>{const now=m.classList.contains('open');if(now!==was){was=now;fit();}}).observe(m,{attributes:true,attributeFilter:['class']});});
 })();
 </script>
 </body>
