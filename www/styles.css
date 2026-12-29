@@ -9519,3 +9519,22 @@ html body #feed-compose-modal #feed-compose-modal-body #feed-composer>#feed-post
 
 /* إبعاد اختيار نوع المنشور عن الصورة */
 html body #feed-compose-modal #feed-composer>#feed-category-control{margin-inline-start:14px!important}
+
+/* قائمة الضغط المطول: حواف دائرية مهما كانت الخيارات الظاهرة */
+body .message-actions-sheet .message-action-item.is-first{border-top-left-radius:18px!important;border-top-right-radius:18px!important}
+body .message-actions-sheet .message-action-item.is-last{border-bottom-left-radius:18px!important;border-bottom-right-radius:18px!important;border-bottom:0!important}
+
+/* شريط الرد والتعديل بنفس تصميم خانة الكتابة */
+html:root body :is(#private-chat-modal,[id^="chat-modal-"]) :is(.chat-reply-preview,.chat-editing-hint){
+  --bar-w:min(900px,100% - 24px);
+  left:calc((100% - var(--bar-w))/2 + 56px)!important;right:auto!important;width:calc(var(--bar-w) - 56px)!important;margin:0!important;box-sizing:border-box;
+  bottom:calc(max(13px,env(safe-area-inset-bottom)) + 55px)!important;
+  min-height:48px;padding:5px 7px 5px 16px!important;direction:ltr;
+  border:1px solid var(--x-line)!important;border-radius:24px!important;background:var(--x-glass)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.5)!important;backdrop-filter:blur(22px) saturate(1.5)!important;box-shadow:0 8px 24px #0002!important}
+html:root body :is(#private-chat-modal,[id^="chat-modal-"]) :is(.chat-reply-preview,.chat-editing-hint)>:first-child{direction:rtl;flex:1;min-width:0;text-align:start}
+html:root body :is(#private-chat-modal,[id^="chat-modal-"]) :is(.chat-reply-preview,.chat-editing-hint) button{width:36px;height:36px;flex:0 0 36px;border:0!important;border-radius:50%}
+@media (max-width:600px){html:root body :is(#private-chat-modal,[id^="chat-modal-"]) :is(.chat-reply-preview,.chat-editing-hint){--bar-w:calc(100% - 18px)}}
+html:root body :is(#private-chat-modal,[id^="chat-modal-"]).kb-open :is(.chat-reply-preview,.chat-editing-hint){bottom:62px!important}
+body .message-actions-backdrop .message-actions-sheet{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:22px!important}
+body .message-actions-sheet :is(.message-reaction-row,.selected-reaction-details,.message-action-item){box-shadow:none!important}
