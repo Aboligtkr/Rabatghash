@@ -1074,7 +1074,7 @@
               showDashboard(res.user, res.role, true);
               if (typeof authenticatePrivate === 'function') authenticatePrivate();
               if (typeof requestCitizenProfiles === 'function') requestCitizenProfiles();
-              if (window.savedFcmToken && socket.connected) socket.emit('register_fcm_token', { token: window.savedFcmToken });
+              if (window.savedFcmToken && socket.connected) socket.emit('register_fcm_token', { token: window.savedFcmToken, chat: window.Capacitor?.getPlatform?.() === 'android' });
               if (typeof syncExistingBrowserPush === 'function') syncExistingBrowserPush();
               errorMsg.style.display = 'none';
             } else {
@@ -2000,7 +2000,7 @@ localStorage.removeItem('rg_dm_token');
           if (activeChatType === 'shura') requestChatHistory('shura');
           socket.emit('fetch_leaderboard');
           const token = (typeof cachedFcmToken !== 'undefined' && cachedFcmToken) || window.savedFcmToken;
-          if (token) socket.emit('register_fcm_token', { token });
+          if (token) socket.emit('register_fcm_token', { token, chat: window.Capacitor?.getPlatform?.() === 'android' });
           if (typeof syncExistingBrowserPush === 'function') syncExistingBrowserPush();
         });
       }
@@ -2948,7 +2948,7 @@ function cancelChatEdit(type) {
                     window.savedFcmToken = token.value;
                     console.log("تم استلام FCM Token بنجاح");
                     if (typeof socket !== 'undefined' && socket.connected && isCitizenUser && window.savedFcmToken) {
-                    socket.emit('register_fcm_token', { token: window.savedFcmToken });
+                    socket.emit('register_fcm_token', { token: window.savedFcmToken, chat: window.Capacitor?.getPlatform?.() === 'android' });
                     }
                 }
             });
